@@ -45,6 +45,16 @@ This is a fan-made tool, not affiliated with Digital Extremes.
 - "Vault" badge next to relics that are no longer obtainable as a reward (see below)
 - The Rotation column is hidden in categories that have no rotation (relics, sorties...)
 
+### Map
+
+- "Map" tab of the header: the Star Chart redrawn from the game, planet by planet, with mission nodes shown as small diamonds and gates leading to the neighbouring planets
+- Each planet is drawn over a sphere in its own color, as in the game
+- Click a mission node to see its drop tables right under the map
+- Search and Map share the same search bar, at the same place (3 characters minimum, AND / OR conditions). On the map it matches a loot, a mission name or a mission type such as Interception: it highlights the missions whose drop tables match and the planets and regions that contain them, and greys out the others; it stays active when you open a planet
+- Missions that are not drawn on the chart (Conclave, events) are listed under the map of their region, and the regions without a chart are opened from the "+ Other regions" button at the top right of the solar system view; Railjack has its own solar system with the seven Proxima regions and their missions, Höllvania has its own map, drawn from the NavNow screen, and Sanctuary, the Dark Refractory and Duviri show their missions as a row of tall cards, so every mission table can be reached
+- The address bar follows the map (`?view=map&region=...&node=...`)
+- The node positions were read by eye from in-game screenshots: the layout is close to the game but not exact, and new nodes need a manual update of `docs/starchart.js`
+
 ### Other
 
 - Dark and light themes
@@ -84,13 +94,14 @@ The site is made of static files only. There is no build step and no dependency,
 
 ```
 data-retriever.py                         # downloads the official page and writes docs/data/data.json
-tests/                                    # tests of the parser, the data history and the version numbers
+tests/                                    # tests of the parser, the data history, the Star Chart and the version numbers
 docs/                                     # served as is by GitHub Pages
 ├── index.html
 ├── styles.css
 ├── script.js                             # search, filters, sorting, pagination, saved searches
 ├── theme.js                              # applies the color theme before the first paint
 ├── version.js                            # version history shown in the header
+├── starchart.js                          # Star Chart layout (node positions and links), written by hand
 └── data/data.json                        # generated dataset
 .github/workflows/daily-data-update.yml   # refreshes the dataset every day
 ```

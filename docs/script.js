@@ -147,7 +147,23 @@
         versionDialog: document.getElementById('version-dialog'),
         versionClose: document.getElementById('version-close'),
         versionList: document.getElementById('version-list'),
-        themeToggle: document.getElementById('theme-toggle')
+        themeToggle: document.getElementById('theme-toggle'),
+        viewSearchTab: document.getElementById('view-search-tab'),
+        viewMapTab: document.getElementById('view-map-tab'),
+        viewSearch: document.getElementById('view-search'),
+        viewMap: document.getElementById('view-map'),
+        mapBack: document.getElementById('map-back'),
+        mapBackLabel: document.getElementById('map-back-label'),
+        mapTitle: document.getElementById('map-title'),
+        mapLegend: document.getElementById('map-legend'),
+        mapCanvas: document.getElementById('map-canvas'),
+        mapRegions: document.getElementById('map-regions'),
+        mapRegionsToggle: document.getElementById('map-regions-toggle'),
+        mapRegionsMenu: document.getElementById('map-regions-menu'),
+        mapRegionsList: document.getElementById('map-regions-list'),
+        viewTitle: document.getElementById('view-title'),
+        mapOffchart: document.getElementById('map-offchart'),
+        mapDetails: document.getElementById('map-details')
     };
 
     var DEFAULT_HINT = elements.hint.textContent;
@@ -171,7 +187,9 @@
         confirmDeleteAll: false, // premier clic sur « Delete all » effectué
         editingSaved: null,  // index de la sauvegarde en cours de renommage
         history: [],         // dernières recherches validées, la plus récente en tête
-        quietFocus: false    // vrai pendant un focus programmé qui ne doit pas ouvrir l'historique
+        quietFocus: false,   // vrai pendant un focus programmé qui ne doit pas ouvrir l'historique
+        view: 'search',      // vue affichée : 'search' ou 'map'
+        map: { region: null, node: null } // région (null : système solaire), node choisi
     };
 
     // --- Utilitaires -------------------------------------------------------
@@ -294,22 +312,35 @@
         return state.query.length >= MIN_QUERY_LENGTH;
     }
 
+    // Groupes de termes de la recherche en cours, recalculés à chaque
+    // rendu ; partagés par la vue Search et la carte.
+    var queryGroups = [];
+
+    function refreshQueryGroups() {
+        queryGroups = isSearching()
+            ? termGroups(state.query, activeConditions()).map(function (group) {
+                return group.map(function (term) {
+                    return term.toLowerCase();
+                });
+            })
+            : [];
+    }
+
+    // Chaque groupe doit avoir au moins un terme présent dans le texte.
+    function textMatches(text) {
+        return queryGroups.every(function (group) {
+            return group.some(function (term) {
+                return text.indexOf(term) !== -1;
+            });
+        });
+    }
+
     function filterRows(category) {
         if (!isSearching()) {
             return category.rows;
         }
-        // Chaque groupe doit avoir au moins un terme présent dans la ligne.
-        var groups = termGroups(state.query, activeConditions()).map(function (group) {
-            return group.map(function (term) {
-                return term.toLowerCase();
-            });
-        });
         return category.rows.filter(function (row) {
-            return groups.every(function (group) {
-                return group.some(function (term) {
-                    return row.searchText.indexOf(term) !== -1;
-                });
-            });
+            return textMatches(row.searchText);
         });
     }
 
@@ -402,7 +433,9 @@
 
     // --- Rendu d'une catégorie ---------------------------------------------
 
-    function renderHeaderCell(category, column, index, view) {
+    // « rerender » reconstruit la zone qui contient le tableau : les
+    // résultats de recherche par défaut, le panneau de la carte sinon.
+    function renderHeaderCell(category, column, index, view, rerender) {
         var header = document.createElement('th');
         header.scope = 'col';
         var sorted = view.sortIndex === index;
@@ -419,7 +452,7 @@
             view.ascending = sorted ? !view.ascending : true;
             view.sortIndex = index;
             view.page = 0;
-            renderResults();
+            rerender();
             // Le tableau est reconstruit : on rend le focus au même en-tête.
             var replacement = document.querySelector(
                 '[data-category="' + cssEscape(category.name) + '"] th:nth-child(' + (index + 1) + ') .sort-button'
@@ -439,7 +472,7 @@
         return String(value).replace(/["\\]/g, '\\$&');
     }
 
-    function renderPager(view, total, pageCount) {
+    function renderPager(view, total, pageCount, rerender) {
         var pager = createElement('div', 'pager');
         var first = view.page * PAGE_SIZE + 1;
         var last = Math.min(total, (view.page + 1) * PAGE_SIZE);
@@ -452,14 +485,14 @@
         previous.disabled = view.page === 0;
         previous.addEventListener('click', function () {
             view.page -= 1;
-            renderResults();
+            rerender();
         });
         var next = createElement('button', 'button button--outline', 'Next');
         next.type = 'button';
         next.disabled = view.page >= pageCount - 1;
         next.addEventListener('click', function () {
             view.page += 1;
-            renderResults();
+            rerender();
         });
         controls.appendChild(previous);
         controls.appendChild(createElement('span', null, 'Page ' + formatCount(view.page + 1) + ' / ' + formatCount(pageCount)));
@@ -468,7 +501,8 @@
         return pager;
     }
 
-    function renderCategory(category, rows) {
+    function renderCategory(category, rows, rerender) {
+        rerender = rerender || renderResults;
         var view = getView(category.name);
         var pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
         view.page = Math.min(Math.max(view.page, 0), pageCount - 1);
@@ -492,7 +526,7 @@
         var head = document.createElement('thead');
         var headRow = document.createElement('tr');
         category.columns.forEach(function (column, index) {
-            headRow.appendChild(renderHeaderCell(category, column, index, view));
+            headRow.appendChild(renderHeaderCell(category, column, index, view, rerender));
         });
         head.appendChild(headRow);
         table.appendChild(head);
@@ -510,7 +544,7 @@
         card.appendChild(scroll);
 
         if (pageCount > 1) {
-            card.appendChild(renderPager(view, rows.length, pageCount));
+            card.appendChild(renderPager(view, rows.length, pageCount, rerender));
         }
         return card;
     }
@@ -608,6 +642,7 @@
     // Recherche lancée par un clic sur un nom de source ou de loot : toutes
     // les catégories sont de nouveau interrogées pour lister ses sources.
     function searchFor(value) {
+        showView('search');
         elements.search.value = value;
         state.query = value.trim().toLowerCase();
         state.activeCategory = null;
@@ -663,6 +698,7 @@
 
     function render() {
         elements.loader.hidden = true;
+        refreshQueryGroups();
         var counts = {};
         filtered = {};
         state.categories.forEach(function (category) {
@@ -680,6 +716,9 @@
         syncSaveButton();
         renderCategoryOptions(counts);
         renderResults();
+        if (state.view === 'map') {
+            renderMap();
+        }
         syncUrl();
     }
 
@@ -884,10 +923,37 @@
         state.activeCategory = state.categories.some(function (item) {
             return item.name === category;
         }) ? category : null;
+        readMapUrl(params);
+    }
+
+    // Lu une première fois avant le chargement des données, pour dessiner
+    // la carte sans attendre, puis à nouveau une fois les missions connues
+    // (une région sans carte n'existe qu'à travers elles).
+    function readMapUrl(params) {
+        if (params.get('view') !== 'map') {
+            return;
+        }
+        state.view = 'map';
+        var region = params.get('region');
+        state.map.region = region !== null && mapRegion(region) ? region : null;
+        var node = params.get('node');
+        state.map.node = state.map.region !== null && node !== null ? node : null;
     }
 
     function syncUrl() {
         var params = new URLSearchParams();
+        if (state.view === 'map') {
+            // La vue carte a sa propre adresse : région et node choisis.
+            params.set('view', 'map');
+            if (state.map.region !== null) {
+                params.set('region', state.map.region);
+            }
+            if (state.map.node !== null) {
+                params.set('node', state.map.node);
+            }
+            writeUrl(params);
+            return;
+        }
         var query = elements.search.value.trim();
         if (query) {
             params.set('q', query);
@@ -898,6 +964,10 @@
         if (state.activeCategory !== null) {
             params.set('category', state.activeCategory);
         }
+        writeUrl(params);
+    }
+
+    function writeUrl(params) {
         var search = params.toString();
         try {
             window.history.replaceState(null, '', window.location.pathname + (search ? '?' + search : ''));
@@ -2239,6 +2309,901 @@
         setupDialogDismiss(elements.changesDialog, elements.changesClose);
     }
 
+    // --- Vues et carte (Star Chart) -----------------------------------------
+    //
+    // La carte vient de docs/starchart.js : positions relevées sur des
+    // captures du jeu, figées dans le code. Les tables de loot viennent de
+    // la catégorie des missions, dont chaque source s'écrit
+    // « Planète/Node (Type) ». Le lien entre les deux se fait par le nom,
+    // sans tenir compte de la casse (la page officielle écrit « StöFler »).
+
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var SYSTEM_REGION = 'System';
+    var EVENTS_REGION = 'Events';
+    var OTHER_REGION = 'Other';   // missions sans planète (« Recall: Ten-Zero... »)
+    var MAP_LABEL_ROOM = 340;   // place à droite des nodes pour leur nom
+    var MAP_PADDING = 60;
+    // Régions sans carte affichées en rangée de cartes verticales, comme
+    // l'écran de sélection du jeu (Recall du Dark Refractory, Onslaught,
+    // modes de Duviri).
+    var MAP_CARD_REGIONS = ['sanctuary', 'dark refractory, deimos', 'duviri'];
+    var MAP_MIN_WIDTH = 1400;   // cadrage minimal : une région de quelques nodes
+                                // (Höllvania) garde l'échelle des autres planètes
+    var MAP_SUN = [960, 530];   // centre du système sur la capture du jeu
+    var MAP_ORBIT_MERGE = 40;
+
+    var mapIndex = null;        // index des missions par région puis par node
+
+    function starchart() {
+        var chart = window.STARCHART;
+        return chart && chart.regions && typeof chart.regions === 'object' ? chart.regions : {};
+    }
+
+    function chartRegion(name) {
+        return name !== SYSTEM_REGION && Object.prototype.hasOwnProperty.call(starchart(), name)
+            ? starchart()[name] : null;
+    }
+
+    function mapKey(value) {
+        return String(value).trim().toLowerCase();
+    }
+
+    // "Lua/Circulus (Survival) Extra" -> { region: 'Lua', node: 'Circulus' }
+    // "Event: Sedna/X (Defense)"      -> { region: 'Events', node: 'Sedna/X' }
+    // "Recall: Ten-Zero Week 1"       -> { region: 'Other', node: 'Recall: Ten-Zero Week 1' }
+    function parseMissionSource(source) {
+        var text = String(source).trim();
+        var match = /^([^/]+)\/(.+)$/.exec(text);
+        if (!match) {
+            var name = text.replace(/\s*\([^()]*\)(\s+Extra)?\s*$/, '').trim();
+            return name ? { region: OTHER_REGION, node: name, search: name } : null;
+        }
+        var region = match[1].trim();
+        var node = match[2].replace(/\s*\([^()]*\)(\s+Extra)?\s*$/, '').trim();
+        // Texte qui retrouve toutes les variantes du node dans la recherche.
+        var search = region + '/' + node;
+        if (/^Event:/.test(region)) {
+            node = region.replace(/^Event:\s*/, '') + '/' + node;
+            region = EVENTS_REGION;
+        }
+        return { region: region, node: node, search: search };
+    }
+
+    function missionCategory() {
+        for (var i = 0; i < state.categories.length; i += 1) {
+            if (/^Missions:?$/.test(state.categories[i].name)) {
+                return state.categories[i];
+            }
+        }
+        return null;
+    }
+
+    function buildMapIndex() {
+        var index = {};
+        var category = missionCategory();
+        if (category === null) {
+            return index;
+        }
+        category.rows.forEach(function (row) {
+            var parsed = parseMissionSource(row.Source);
+            if (parsed === null) {
+                return;
+            }
+            var regionKey = mapKey(parsed.region);
+            var region = index[regionKey] || (index[regionKey] = { name: parsed.region, nodes: {} });
+            var nodeKey = mapKey(parsed.node);
+            var node = region.nodes[nodeKey]
+                || (region.nodes[nodeKey] = { name: parsed.node, search: parsed.search, sources: {}, order: [] });
+            if (!node.sources[row.Source]) {
+                node.sources[row.Source] = [];
+                node.order.push(row.Source);
+            }
+            node.sources[row.Source].push(row);
+        });
+        moveSourcedNodes(index);
+        attachPlaceTables(index);
+        return index;
+    }
+
+    // Une région dessinée avec "source" (Earth Proxima, source Earth) prend
+    // dans la région source les nodes qu'elle dessine : Bendar Cluster quitte
+    // la liste hors carte d'Earth pour la carte d'Earth Proxima.
+    function moveSourcedNodes(index) {
+        var chart = starchart();
+        Object.keys(chart).forEach(function (name) {
+            var region = chart[name];
+            if (!region || typeof region.source !== 'string' || !Array.isArray(region.nodes)) {
+                return;
+            }
+            var from = index[mapKey(region.source)];
+            if (!from) {
+                return;
+            }
+            region.nodes.forEach(function (node) {
+                var key = mapKey(node[0]);
+                if (node[1] !== 'mission' || !from.nodes[key]) {
+                    return;
+                }
+                var to = index[mapKey(name)] || (index[mapKey(name)] = { name: name, nodes: {} });
+                to.nodes[key] = from.nodes[key];
+                delete from.nodes[key];
+            });
+        });
+    }
+
+    // Une région à lieux (Höllvania) rattache à chaque lieu les tables des
+    // missions qui s'y jouent : Rhu Manor reçoit « Exterminate: Techrot ».
+    function attachPlaceTables(index) {
+        var chart = starchart();
+        Object.keys(chart).forEach(function (name) {
+            var tables = chart[name].tables;
+            var region = index[mapKey(name)];
+            if (!tables || typeof tables !== 'object' || !region) {
+                return;
+            }
+            Object.keys(tables).forEach(function (place) {
+                var entry = region.nodes[mapKey(place)]
+                    || { name: place, search: name + '/' + place, sources: {}, order: [] };
+                var extra = '\n' + (name + '/' + place).toLowerCase();
+                function attach(source, rows) {
+                    if (entry.sources[source]) {
+                        return;
+                    }
+                    entry.sources[source] = rows;
+                    entry.order.push(source);
+                    // La vue Search trouve aussi ces lignes par le lieu :
+                    // « old konderuk » remonte Hell-Scrub: Techrot.
+                    rows.forEach(function (row) {
+                        if (row.searchText.indexOf(extra) === -1) {
+                            row.searchText += extra;
+                        }
+                    });
+                }
+                (Array.isArray(tables[place]) ? tables[place] : []).forEach(function (table) {
+                    var from = region.nodes[mapKey(table)];
+                    if (from && from !== entry) {
+                        from.order.forEach(function (source) {
+                            attach(source, from.sources[source]);
+                        });
+                        delete region.nodes[mapKey(table)];
+                        return;
+                    }
+                    // Table hors de la catégorie Missions (Faceoff dans
+                    // Dynamic Location Rewards) : la source et ses variantes.
+                    var prefix = mapKey(table);
+                    state.categories.forEach(function (category) {
+                        var found = {};
+                        var order = [];
+                        category.rows.forEach(function (row) {
+                            var key = mapKey(row.Source);
+                            if (key === prefix || key.indexOf(prefix + ' (') === 0) {
+                                if (!found[row.Source]) {
+                                    found[row.Source] = [];
+                                    order.push(row.Source);
+                                }
+                                found[row.Source].push(row);
+                            }
+                        });
+                        order.forEach(function (source) {
+                            // Les données ne donnent pas le nom de la mission :
+                            // no_mission_type, ou la seule variante (« Steel
+                            // Path », « Winner »). Le nom de la source le donne.
+                            var variant = /\(([^)]*)\)\s*$/.exec(source);
+                            found[source].forEach(function (row) {
+                                var type = row['Mission Type'];
+                                if (type === undefined || PLACEHOLDER_VALUES.indexOf(type) !== -1
+                                    || (variant && type === variant[1])) {
+                                    row['Mission Type'] = source;
+                                }
+                                // Colonne Mission de la vue Search : le lieu,
+                                // au format des missions (« Höllvania/Lower
+                                // Verhvod (Steel Path) »). Fait après le
+                                // classement : les tables gardent leur nom.
+                                row.Source = name + '/' + place + (variant ? ' (' + variant[1] + ')' : '');
+                            });
+                            attach(source, found[source]);
+                        });
+                    });
+                });
+                if (entry.order.length > 0) {
+                    region.nodes[mapKey(place)] = entry;
+                }
+            });
+        });
+    }
+
+    // Région dessinée comme le système solaire (null : le système solaire).
+    function isSystemView(name) {
+        if (name === null) {
+            return true;
+        }
+        var region = chartRegion(name);
+        return !!region && region.system === true;
+    }
+
+    // Région où ramène le bouton retour : null pour le système solaire.
+    function parentRegion(name) {
+        var region = name === null ? null : chartRegion(name);
+        return region && typeof region.parent === 'string' ? region.parent : null;
+    }
+
+    function indexedRegion(name) {
+        return mapIndex && name !== null ? mapIndex[mapKey(name)] || null : null;
+    }
+
+    function indexedNode(region, node) {
+        var entry = indexedRegion(region);
+        return entry ? entry.nodes[mapKey(node)] || null : null;
+    }
+
+    // Une région existe si elle a une carte ou des missions dans les données.
+    function mapRegion(name) {
+        return chartRegion(name) !== null || indexedRegion(name) !== null;
+    }
+
+    // Planètes de la vue système dans l'ordre de la carte, puis les régions
+    // sans carte (Duviri, Veil Proxima, événements...) par ordre alphabétique.
+    function mapRegionList() {
+        var system = starchart()[SYSTEM_REGION];
+        var names = system && Array.isArray(system.nodes) ? system.nodes.map(function (node) {
+            return node[0];
+        }).filter(function (name) {
+            return chartRegion(name) !== null;
+        }) : [];
+        var known = {};
+        names.forEach(function (name) {
+            known[mapKey(name)] = true;
+        });
+        // Une région rattachée à un parent (Veil Proxima) s'ouvre depuis
+        // celui-ci ; une région dessinée hors système (Railjack) s'ajoute.
+        var chart = starchart();
+        Object.keys(chart).forEach(function (name) {
+            if (typeof chart[name].parent === 'string') {
+                known[mapKey(name)] = true;
+            }
+        });
+        var extra = [];
+        Object.keys(mapIndex || {}).forEach(function (key) {
+            if (!known[key]) {
+                known[key] = true;
+                extra.push(mapIndex[key].name);
+            }
+        });
+        Object.keys(chart).forEach(function (name) {
+            if (name !== SYSTEM_REGION && chart[name].offchart === true && !known[mapKey(name)]) {
+                known[mapKey(name)] = true;
+                extra.push(name);
+            }
+        });
+        extra.sort(function (a, b) {
+            return a.localeCompare(b);
+        });
+        return { charted: names, extra: extra };
+    }
+
+    // Classe de teinte d'une planète : « Kuva Fortress » -> « planet-kuva-fortress ».
+    // Une région sans teinte définie garde la teinte neutre.
+    function planetToneClass(name) {
+        return 'planet-' + String(name).replace(/ Proxima$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    // --- Recherche dans la carte ---
+    // Une planète ou une région correspond si son nom contient le texte
+    // cherché, ou si l'un de ses nodes correspond (voir nodeEntryMatches).
+
+    // La carte suit la barre commune, avec les règles de la vue Search :
+    // 3 caractères minimum et conditions AND / OR.
+    function mapSearching() {
+        return isSearching();
+    }
+
+    function nameMatches(name) {
+        return textMatches(mapKey(name));
+    }
+
+    // Un node correspond comme une ligne de la vue Search : le texte doit
+    // figurer dans le nom de la source (node et type de mission, « Planète/
+    // Node (Interception) ») ou dans un loot de ses tables.
+    function nodeEntryMatches(entry) {
+        if (nameMatches(entry.name)) {
+            return true;
+        }
+        return entry.order.some(function (source) {
+            return entry.sources[source].some(function (row) {
+                return textMatches(row.searchText);
+            });
+        });
+    }
+
+    function nodeMatches(regionName, name) {
+        if (nameMatches(name)) {
+            return true;
+        }
+        var entry = indexedNode(regionName, name);
+        return !!entry && nodeEntryMatches(entry);
+    }
+
+    // Nombre de missions indexées d'une région (celles qui ont une table)
+    // qui répondent à la recherche : même base que le total hors recherche.
+    function matchingMissionCount(name) {
+        var entry = indexedRegion(name);
+        return entry ? Object.keys(entry.nodes).filter(function (key) {
+            return nodeEntryMatches(entry.nodes[key]);
+        }).length : 0;
+    }
+
+    // Pendant une recherche, seul le nombre de missions qui correspondent.
+    function missionCountLabel(name, total) {
+        var count = mapSearching() ? matchingMissionCount(name) : total;
+        return count + (count === 1 ? ' mission' : ' missions');
+    }
+
+    function regionMatches(name) {
+        if (nameMatches(name)) {
+            return true;
+        }
+        var region = chartRegion(name);
+        var charted = region && Array.isArray(region.nodes) && region.nodes.some(function (node) {
+            if (node[1] === 'planet' && region.system === true) {
+                return regionMatches(node[0]);
+            }
+            return node[1] === 'mission' && nameMatches(node[0]);
+        });
+        if (charted) {
+            return true;
+        }
+        var entry = indexedRegion(name);
+        return !!entry && Object.keys(entry.nodes).some(function (key) {
+            return nodeEntryMatches(entry.nodes[key]);
+        });
+    }
+
+    // Classe de surlignage : vide hors recherche, sinon correspondance ou grisé.
+    function matchClass(matched) {
+        if (!mapSearching()) {
+            return '';
+        }
+        return matched ? ' is-match' : ' is-dimmed';
+    }
+
+    function svgElement(tag, attributes, className) {
+        var element = document.createElementNS(SVG_NS, tag);
+        Object.keys(attributes || {}).forEach(function (name) {
+            element.setAttribute(name, String(attributes[name]));
+        });
+        if (className) {
+            element.setAttribute('class', className);
+        }
+        return element;
+    }
+
+    function svgLabel(text, x, y, className) {
+        var label = svgElement('text', { x: x, y: y }, className || 'map-label');
+        label.textContent = text;
+        return label;
+    }
+
+    // Groupe cliquable : bouton accessible au clavier.
+    function svgButton(className, label, data) {
+        var group = svgElement('g', { tabindex: 0, role: 'button', 'aria-label': label }, className);
+        Object.keys(data).forEach(function (name) {
+            group.setAttribute('data-' + name, data[name]);
+        });
+        return group;
+    }
+
+    function diamond(x, y, size, className) {
+        return svgElement('rect', {
+            x: x - size / 2,
+            y: y - size / 2,
+            width: size,
+            height: size,
+            transform: 'rotate(45 ' + x + ' ' + y + ')'
+        }, className);
+    }
+
+    // Vue système : une liaison entre deux planètes reliées par une porte
+    // « To … ». Elle se déduit des portes, sans être saisie une seconde fois.
+    function systemLinks() {
+        var links = [];
+        var seen = {};
+        Object.keys(starchart()).forEach(function (name) {
+            var region = chartRegion(name);
+            (region && Array.isArray(region.nodes) ? region.nodes : []).forEach(function (node) {
+                if (node[1] !== 'junction' || chartRegion(node[0]) === null) {
+                    return;
+                }
+                var key = [name, node[0]].sort().join('\n');
+                if (!seen[key]) {
+                    seen[key] = true;
+                    links.push([name, node[0]]);
+                }
+            });
+        });
+        return links;
+    }
+
+    var MAP_ARC_BEND = 0.18;          // bombement des liaisons, en part de leur longueur
+    var MAP_ARC_OUTSIDE = 0.4;        // facteur hors de la sphère (liaisons vers les portes)
+
+    // Courbe de Bézier quadratique de from à to, bombée à l'opposé du centre.
+    function arcPath(from, to, center) {
+        var mx = (from.x + to.x) / 2;
+        var my = (from.y + to.y) / 2;
+        var length = Math.sqrt(Math.pow(to.x - from.x, 2) + Math.pow(to.y - from.y, 2));
+        var dx = mx - center.x;
+        var dy = my - center.y;
+        var distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 1 || length < 1) {
+            return 'M' + from.x + ',' + from.y + ' L' + to.x + ',' + to.y;
+        }
+        var bend = length * MAP_ARC_BEND * (distance > center.r ? MAP_ARC_OUTSIDE : 1);
+        var cx = Math.round(mx + dx / distance * bend);
+        var cy = Math.round(my + dy / distance * bend);
+        return 'M' + from.x + ',' + from.y + ' Q' + cx + ',' + cy + ' ' + to.x + ',' + to.y;
+    }
+
+    function renderMapCanvas(regionName) {
+        var canvas = elements.mapCanvas;
+        while (canvas.firstChild) {
+            canvas.removeChild(canvas.firstChild);
+        }
+        var region = regionName === null ? starchart()[SYSTEM_REGION] : chartRegion(regionName);
+        var nodes = region && Array.isArray(region.nodes) ? region.nodes : [];
+        elements.mapCanvas.parentNode.hidden = nodes.length === 0;
+        if (nodes.length === 0) {
+            return 0;
+        }
+
+        var positions = {};
+        var minX = Infinity;
+        var minY = Infinity;
+        var maxX = -Infinity;
+        var maxY = -Infinity;
+        nodes.forEach(function (node) {
+            positions[node[0]] = { x: node[2], y: node[3] };
+            minX = Math.min(minX, node[2]);
+            minY = Math.min(minY, node[3]);
+            maxX = Math.max(maxX, node[2]);
+            maxY = Math.max(maxY, node[3]);
+        });
+        var system = isSystemView(regionName);
+        var sphere = !system && Array.isArray(region.planet) && region.planet.length === 3 ? region.planet : null;
+        // Vue système : noms centrés au-dessus des planètes, donc marges
+        // égales à gauche et à droite. Vue planète : noms à droite des nodes.
+        var left = minX - (system ? MAP_PADDING * 2 : MAP_PADDING);
+        var right = maxX + (system ? MAP_PADDING * 2 : MAP_LABEL_ROOM);
+        var top = minY - MAP_PADDING - (system ? 40 : 0);
+        var bottom = maxY + MAP_PADDING;
+        if (sphere) {
+            // La sphère entière reste visible.
+            left = Math.min(left, sphere[0] - sphere[2] - MAP_PADDING / 2);
+            right = Math.max(right, sphere[0] + sphere[2] + MAP_PADDING / 2);
+            top = Math.min(top, sphere[1] - sphere[2] - MAP_PADDING / 2);
+            bottom = Math.max(bottom, sphere[1] + sphere[2] + MAP_PADDING / 2);
+        }
+        if (!system && Array.isArray(region.roads)) {
+            region.roads.forEach(function (road) {
+                road.forEach(function (point) {
+                    // Petite marge : le trait du bord reste entier.
+                    left = Math.min(left, point[0] - 10);
+                    right = Math.max(right, point[0] + 10);
+                    top = Math.min(top, point[1] - 10);
+                    bottom = Math.max(bottom, point[1] + 10);
+                });
+            });
+        }
+        if (right - left < MAP_MIN_WIDTH) {
+            var extra = (MAP_MIN_WIDTH - (right - left)) / 2;
+            left -= extra;
+            right += extra;
+        }
+        canvas.setAttribute('viewBox', left + ' ' + top + ' ' + (right - left) + ' ' + (bottom - top));
+        canvas.setAttribute('class', 'map-canvas' + (system ? '' : ' ' + planetToneClass(regionName))
+            + (mapSearching() ? ' map-canvas--searching' : ''));
+
+        // Vue système : une orbite en pointillés par planète autour du
+        // soleil, comme en fond de la carte du jeu. Deux planètes à moins
+        // de MAP_ORBIT_MERGE du centre l'une de l'autre partagent l'orbite.
+        if (system) {
+            var orbits = svgElement('g', {}, 'map-orbits');
+            var radii = nodes.map(function (node) {
+                return Math.round(Math.sqrt(Math.pow(node[2] - MAP_SUN[0], 2) + Math.pow(node[3] - MAP_SUN[1], 2)));
+            }).sort(function (a, b) {
+                return a - b;
+            });
+            var last = -Infinity;
+            radii.forEach(function (radius) {
+                if (radius - last >= MAP_ORBIT_MERGE) {
+                    orbits.appendChild(svgElement('circle', { cx: MAP_SUN[0], cy: MAP_SUN[1], r: radius }, 'map-orbit'));
+                    last = radius;
+                }
+            });
+            orbits.appendChild(svgElement('circle', { cx: MAP_SUN[0], cy: MAP_SUN[1], r: 10 }, 'map-sun'));
+            canvas.appendChild(orbits);
+        }
+
+        // Rues de la ville (Höllvania), au style des orbites de la vue système.
+        if (!system && Array.isArray(region.roads)) {
+            var roads = svgElement('g', {}, 'map-orbits');
+            region.roads.forEach(function (road) {
+                roads.appendChild(svgElement('polyline', {
+                    points: road.map(function (point) {
+                        return point[0] + ',' + point[1];
+                    }).join(' ')
+                }, 'map-orbit'));
+            });
+            canvas.appendChild(roads);
+        }
+
+        // Sphère de la planète en fond, comme sur la carte du jeu.
+        if (sphere) {
+            canvas.appendChild(svgElement('circle', { cx: sphere[0], cy: sphere[1], r: sphere[2] }, 'map-sphere'));
+        }
+
+        // Vue planète : liaisons en arcs comme dans le jeu. Le milieu de chaque
+        // liaison est repoussé loin du centre de la sphère (ou de la moyenne
+        // des nodes sans sphère), comme un cercle tracé sur la planète ; hors
+        // de la sphère, vers une porte, l'arc est presque droit.
+        var center = sphere ? { x: sphere[0], y: sphere[1], r: sphere[2] } : null;
+        if (!center && !system) {
+            center = { x: 0, y: 0, r: Infinity };
+            nodes.forEach(function (node) {
+                center.x += node[2] / nodes.length;
+                center.y += node[3] / nodes.length;
+            });
+        }
+        var links = svgElement('g', {}, 'map-links');
+        (regionName === null ? systemLinks() : Array.isArray(region.links) ? region.links : []).forEach(function (link) {
+            var from = positions[link[0]];
+            var to = positions[link[1]];
+            if (!from || !to) {
+                return;
+            }
+            if (system) {
+                links.appendChild(svgElement('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y }, 'map-link'));
+                return;
+            }
+            links.appendChild(svgElement('path', { d: arcPath(from, to, center) }, 'map-link'));
+        });
+        canvas.appendChild(links);
+
+        var withLoot = 0;
+        nodes.forEach(function (node) {
+            var name = node[0];
+            var kind = node[1];
+            var x = node[2];
+            var y = node[3];
+            var group;
+            if (kind === 'planet') {
+                var count = indexedRegion(name) ? Object.keys(indexedRegion(name).nodes).length : 0;
+                group = svgButton('map-planet ' + planetToneClass(name) + matchClass(regionMatches(name)),
+                    name + ', open the planet', { 'map-region': name });
+                group.appendChild(svgElement('circle', { cx: x, cy: y, r: 26 }, 'map-planet__body'));
+                // Comme dans le jeu : nom au-dessus de la planète, centré.
+                group.appendChild(svgLabel(name, x, y - 40, 'map-label map-label--planet'));
+                if (count > 0) {
+                    group.appendChild(svgLabel(missionCountLabel(name, count), x, y + 52, 'map-label map-label--muted map-label--centered'));
+                }
+            } else if (kind === 'junction') {
+                group = svgButton('map-junction' + matchClass(regionMatches(name)), 'Go to ' + name, { 'map-region': name });
+                group.appendChild(diamond(x, y, 30, 'map-junction__outer'));
+                group.appendChild(diamond(x, y, 14, 'map-junction__inner'));
+                group.appendChild(svgLabel('To ' + name, x + 30, y + 8, 'map-label map-label--junction'));
+            } else if (kind === 'hub') {
+                group = svgElement('g', {}, 'map-hub' + matchClass(nameMatches(name)));
+                group.appendChild(svgElement('circle', { cx: x, cy: y, r: 6 }, 'map-hub__dot'));
+                group.appendChild(svgLabel(name, x + 18, y + 7, 'map-label map-label--muted'));
+            } else {
+                var entry = indexedNode(regionName, name);
+                if (entry) {
+                    withLoot += 1;
+                }
+                var selected = state.map.node !== null && mapKey(state.map.node) === mapKey(name);
+                group = svgButton('map-node' + (entry ? '' : ' map-node--empty') + (selected ? ' is-selected' : '')
+                    + matchClass(nodeMatches(regionName, name)),
+                    name + (entry ? ', show its drop tables' : ', no drop table'), { 'map-node': name });
+                group.appendChild(svgElement('circle', { cx: x, cy: y, r: 22 }, 'map-node__halo'));
+                group.appendChild(diamond(x, y, 16, 'map-node__shape'));
+                group.appendChild(svgLabel(name, x + 20, y + 8));
+            }
+            canvas.appendChild(group);
+        });
+        return withLoot;
+    }
+
+    // Liste déroulante des régions sans carte, sur la vue système
+    // seulement : les planètes s'ouvrent depuis la carte.
+    // Bouton « + » en haut à droite de la vue système : il ouvre la liste des
+    // régions sans carte. Chaque ligne porte data-map-region, comme les
+    // planètes, et passe donc par handleMapAction.
+    function renderMapRegions() {
+        var extra = mapRegionList().extra;
+        elements.mapRegions.hidden = state.map.region !== null || extra.length === 0;
+        if (elements.mapRegions.hidden) {
+            setMapRegionsMenu(false);
+        }
+        clear(elements.mapRegionsList);
+        var searching = mapSearching();
+        extra.forEach(function (name) {
+            var item = createElement('li');
+            var row = createElement('button', 'history__row map-regions__row'
+                + (searching ? (regionMatches(name) ? ' is-match' : ' is-dimmed') : ''));
+            row.type = 'button';
+            row.setAttribute('data-map-region', name);
+            row.appendChild(createElement('span', 'history__text', name));
+            item.appendChild(row);
+            elements.mapRegionsList.appendChild(item);
+        });
+    }
+
+    function setMapRegionsMenu(open) {
+        elements.mapRegionsMenu.hidden = !open;
+        elements.mapRegionsToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        elements.mapRegionsToggle.classList.toggle('is-active', open);
+    }
+
+    // Missions de la région absentes de la carte : Railjack, Conclave,
+    // modes de Duviri, événements... Elles restent accessibles ici.
+    function renderMapOffchart() {
+        clear(elements.mapOffchart);
+        var entry = indexedRegion(state.map.region);
+        var region = state.map.region === null ? null : chartRegion(state.map.region);
+        var charted = {};
+        if (region && Array.isArray(region.nodes)) {
+            region.nodes.forEach(function (node) {
+                if (node[1] === 'mission') {
+                    charted[mapKey(node[0])] = true;
+                }
+            });
+        }
+        var names = entry ? Object.keys(entry.nodes).filter(function (key) {
+            return !charted[key];
+        }).map(function (key) {
+            return entry.nodes[key].name;
+        }).sort(function (a, b) {
+            return a.localeCompare(b);
+        }) : [];
+        elements.mapOffchart.hidden = names.length === 0;
+        if (names.length === 0) {
+            return;
+        }
+        var cards = !region && MAP_CARD_REGIONS.indexOf(mapKey(state.map.region || '')) !== -1;
+        elements.mapOffchart.classList.toggle('map-offchart--cards', cards);
+        if (cards) {
+            renderMapCards(names);
+            return;
+        }
+        elements.mapOffchart.appendChild(createElement('p', 'map-offchart__title',
+            region && region.places === true
+                ? 'Missions of ' + state.map.region + ' by type, played in rotating districts'
+                : region ? 'Other missions of ' + state.map.region + ', not drawn on the Star Chart' : 'Missions'));
+        var list = createElement('div', 'map-offchart__list');
+        names.forEach(function (name) {
+            var selected = state.map.node !== null && mapKey(state.map.node) === mapKey(name);
+            var button = createElement('button', 'map-offchart__node' + (selected ? ' is-selected' : '') + matchClass(nodeMatches(state.map.region, name)));
+            button.type = 'button';
+            button.setAttribute('data-map-node', name);
+            button.appendChild(createElement('span', 'map-offchart__mark'));
+            button.appendChild(createElement('span', null, name));
+            list.appendChild(button);
+        });
+        elements.mapOffchart.appendChild(list);
+    }
+
+    function renderMapDetails() {
+        clear(elements.mapDetails);
+        if (state.map.region === null || state.map.node === null) {
+            return;
+        }
+        var entry = indexedNode(state.map.region, state.map.node);
+        var card = createElement('section', 'card map-node-card');
+        var header = createElement('div', 'map-node-card__header');
+        var title = createElement('h2', null, state.map.region === EVENTS_REGION
+            ? 'Event: ' + state.map.node
+            : state.map.region === OTHER_REGION ? state.map.node : state.map.region + '/' + state.map.node);
+        header.appendChild(title);
+        card.appendChild(header);
+        if (mapIndex === null) {
+            card.appendChild(renderState('Loading drop tables…', null));
+            elements.mapDetails.appendChild(card);
+            return;
+        }
+        if (!entry) {
+            var places = chartRegion(state.map.region);
+            card.appendChild(places && places.places === true
+                ? renderState('No drop table for this place',
+                    'The official drop tables list no reward for the mission played here.')
+                : renderState('No drop table for this node',
+                    'The official drop tables list no reward for this mission, which is usual for Capture, Exterminate or Assassination nodes.'));
+            elements.mapDetails.appendChild(card);
+            return;
+        }
+        // Pas de carte de titre ici : l'en-tête de chaque table porte déjà le
+        // nom complet du node (« Mars/Martialis (Defense) »).
+        var category = missionCategory();
+        // Une table par variante du node : la colonne Mission y serait redondante.
+        var columns = category.columns.filter(function (column) {
+            return column.key !== 'Source';
+        });
+        entry.order.forEach(function (source) {
+            elements.mapDetails.appendChild(renderCategory({ name: source, columns: columns },
+                entry.sources[source], renderMapDetails));
+        });
+    }
+
+    function renderMap() {
+        var region = state.map.region;
+        // Retour à la vue système, affiché seulement hors de celle-ci.
+        // Retour au parent : Railjack pour une région Proxima.
+        elements.mapBack.hidden = region === null;
+        elements.mapBackLabel.textContent = parentRegion(region) || 'Solar system';
+        elements.mapTitle.textContent = region === null ? 'Solar system' : region;
+        // Badge à la teinte de la planète ; neutre pour une région sans teinte.
+        elements.mapTitle.className = 'map-heading__title' + (region === null
+            ? '' : ' badge badge--tone ' + planetToneClass(region));
+        var withLoot = renderMapCanvas(region);
+        var entry = indexedRegion(region);
+        if (mapIndex === null) {
+            elements.mapLegend.textContent = 'Loading drop tables…';
+        } else if (isSystemView(region)) {
+            elements.mapLegend.textContent = '';
+        } else {
+            var total = entry ? Object.keys(entry.nodes).length : 0;
+            elements.mapLegend.textContent = mapSearching()
+                ? missionCountLabel(region, total)
+                : chartRegion(region)
+                    ? withLoot + ' nodes with drop tables on the chart, ' + total + ' in total'
+                    : total + (total === 1 ? ' mission' : ' missions');
+        }
+        renderMapRegions();
+        renderMapOffchart();
+        renderMapDetails();
+    }
+
+    function selectMapRegion(name) {
+        state.map.region = name;
+        state.map.node = null;
+        renderMap();
+        syncUrl();
+    }
+
+    // Une carte par mission : cadre doré et nom sur deux lignes sous le
+    // cadre (« RECALL: » puis « HUNHULLUS »), comme dans le jeu.
+    function renderMapCards(names) {
+        var row = createElement('div', 'map-cards');
+        names.forEach(function (name) {
+            var selected = state.map.node !== null && mapKey(state.map.node) === mapKey(name);
+            var button = createElement('button', 'map-cardnode' + (selected ? ' is-selected' : '')
+                + matchClass(nodeMatches(state.map.region, name)));
+            button.type = 'button';
+            button.setAttribute('data-map-node', name);
+            var frame = createElement('span', 'map-cardnode__frame');
+            frame.appendChild(createElement('span', 'map-cardnode__mark'));
+            button.appendChild(frame);
+            var label = createElement('span', 'map-cardnode__label');
+            var split = name.indexOf(': ');
+            if (split !== -1) {
+                label.appendChild(createElement('span', 'map-cardnode__kicker', name.slice(0, split + 1)));
+                label.appendChild(createElement('span', null, name.slice(split + 2)));
+            } else {
+                label.appendChild(createElement('span', null, name));
+            }
+            button.appendChild(label);
+            row.appendChild(button);
+        });
+        elements.mapOffchart.appendChild(row);
+    }
+
+    function selectMapNode(name) {
+        state.map.node = name;
+        renderMap();
+        syncUrl();
+        // Le focus reste sur le node choisi, reconstruit avec la carte.
+        var replacement = document.querySelector('#view-map [data-map-node="' + cssEscape(name) + '"]');
+        if (replacement) {
+            replacement.focus({ preventScroll: true });
+        }
+        if (elements.mapDetails.firstChild) {
+            elements.mapDetails.firstChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function showView(view, initial) {
+        state.view = view === 'map' ? 'map' : 'search';
+        var map = state.view === 'map';
+        elements.viewSearch.hidden = map;
+        elements.viewMap.hidden = !map;
+        elements.viewTitle.textContent = map ? 'Star Chart' : 'Find where it drops';
+        elements.viewSearchTab.classList.toggle('is-active', !map);
+        elements.viewMapTab.classList.toggle('is-active', map);
+        if (map) {
+            elements.viewMapTab.setAttribute('aria-current', 'page');
+            elements.viewSearchTab.removeAttribute('aria-current');
+            renderMap();
+        } else {
+            elements.viewSearchTab.setAttribute('aria-current', 'page');
+            elements.viewMapTab.removeAttribute('aria-current');
+        }
+        if (!initial) {
+            syncUrl();
+        }
+    }
+
+    // Clic ou touche Entrée / Espace sur un élément de la carte.
+    function handleMapAction(target) {
+        var regionTarget = target.closest('[data-map-region]');
+        if (regionTarget) {
+            selectMapRegion(regionTarget.getAttribute('data-map-region'));
+            return true;
+        }
+        var nodeTarget = target.closest('[data-map-node]');
+        if (nodeTarget) {
+            selectMapNode(nodeTarget.getAttribute('data-map-node'));
+            return true;
+        }
+        return false;
+    }
+
+    function setupMap() {
+        elements.viewSearchTab.addEventListener('click', function () {
+            showView('search');
+        });
+        elements.viewMapTab.addEventListener('click', function () {
+            showView('map');
+        });
+        elements.mapRegionsToggle.addEventListener('click', function () {
+            var open = elements.mapRegionsMenu.hidden;
+            setMapRegionsMenu(open);
+            if (open && elements.mapRegionsList.firstChild) {
+                elements.mapRegionsList.querySelector('button').focus();
+            }
+        });
+        // Fermeture par un clic hors du menu ou par Échap.
+        document.addEventListener('click', function (event) {
+            if (!elements.mapRegionsMenu.hidden && !elements.mapRegions.contains(event.target)) {
+                setMapRegionsMenu(false);
+            }
+        });
+        elements.mapRegions.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !elements.mapRegionsMenu.hidden) {
+                setMapRegionsMenu(false);
+                elements.mapRegionsToggle.focus();
+            }
+        });
+        elements.mapBack.addEventListener('click', function () {
+            selectMapRegion(parentRegion(state.map.region));
+        });
+        elements.viewMap.addEventListener('click', function (event) {
+            var target = event.target;
+            if (!(target instanceof Element) || elements.mapDetails.contains(target)) {
+                return;
+            }
+            handleMapAction(target);
+        });
+        elements.mapCanvas.addEventListener('keydown', function (event) {
+            if ((event.key === 'Enter' || event.key === ' ') && event.target instanceof Element
+                && handleMapAction(event.target)) {
+                event.preventDefault();
+            }
+        });
+        // Tables du node : mêmes interactions que dans les résultats.
+        elements.mapDetails.addEventListener('click', function (event) {
+            var target = event.target;
+            if (!(target instanceof Element)) {
+                return;
+            }
+            var trackButton = target.closest('[data-track-action]');
+            if (trackButton) {
+                handleTrackClick(trackButton);
+                return;
+            }
+            if (target.classList.contains('cell-link')) {
+                searchFor(target.textContent);
+            }
+        });
+    }
+
     function renderUpdateTime(data) {
         var timers = data[TIMERS_KEY];
         var value = Array.isArray(timers) && timers[0] ? timers[0]['Update Data Set Date'] : null;
@@ -2319,8 +3284,10 @@
                 elements.changesCount.textContent = String(state.changes.length);
                 elements.changesButton.hidden = false;
                 renderUpdateTime(data);
+                mapIndex = buildMapIndex();
                 readUrl();
                 render();
+                showView(state.view, true);
             })
             .catch(function (error) {
                 console.error('Error while loading data:', error);
@@ -2336,6 +3303,11 @@
         setupTracker();
         setupChanges();
         setupHistory();
+        setupMap();
+        readMapUrl(new URLSearchParams(window.location.search));
+        if (state.view === 'map') {
+            showView('map', true);
+        }
 
         elements.search.addEventListener('input', debounce(function () {
             if (state.categories.length === 0) {
@@ -2405,6 +3377,7 @@
             if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey
                 && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.changesDialog.open && !elements.settingsDialog.open) {
                 event.preventDefault();
+                showView('search');
                 elements.search.focus();
             }
         });

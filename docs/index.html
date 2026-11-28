@@ -23,6 +23,16 @@
                     </svg>
                     <span class="brand__name">Warframe Drop Search</span>
                 </a>
+                <nav class="view-tabs" aria-label="Views">
+                    <button id="view-search-tab" class="header-tab is-active" type="button" aria-controls="view-search" aria-current="page">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                        <span class="saved-button__label">Search</span>
+                    </button>
+                    <button id="view-map-tab" class="header-tab header-tab--joined" type="button" aria-controls="view-map">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 3 3-3 3-3-3z"/><path d="m5 12 3 3-3 3-3-3z"/><path d="m19 12 3 3-3 3-3-3z"/><path d="M10.5 7.5 6.5 13.5M13.5 7.5l4 6M8 15h8"/></svg>
+                        <span class="saved-button__label">Map</span>
+                    </button>
+                </nav>
                 <button id="saved-button" class="header-tab" type="button" aria-haspopup="dialog" title="Saved searches">
                     <svg class="icon icon--bookmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
                     <span class="saved-button__label">Saved</span>
@@ -37,7 +47,7 @@
             <div class="site-header__meta">
                 <button id="changes-button" class="button button--outline button--badge" type="button" aria-haspopup="dialog" title="Show the days when the drop tables changed" hidden>
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4h4"/></svg>
-                    <span>Changes</span>
+                    <span class="changes-button__label">Changes</span>
                     <span id="changes-count" class="count-pill">0</span>
                 </button>
                 <span id="update-time" class="badge badge--outline" hidden></span>
@@ -54,12 +64,13 @@
     </header>
 
     <main class="container">
+        <!-- Titre et barre de recherche communs aux vues Search et Map : même
+             position, même requête ; seul le titre change d'une vue à l'autre. -->
         <section class="hero">
-            <h1>Find where it drops</h1>
-            <p class="hero__lead">Search every official Warframe drop table by loot or by source: missions, relics, bounties, enemies and more.</p>
+            <h1 id="view-title">Find where it drops</h1>
         </section>
 
-        <section class="card search-card" aria-label="Search and filters">
+        <section id="search-card" class="card search-card" aria-label="Search and filters">
             <div class="search-grid">
                 <div class="search-grid__main">
                     <label class="field-label" for="searchBar">Loot or source name</label>
@@ -96,12 +107,46 @@
             <p id="search-hint" class="field-hint">Type at least 3 characters, or pick a category to browse it entirely. Click any source or loot name in the results to search for it. Use AND to narrow the results and OR to add an alternative to the previous term, up to 5 conditions.</p>
         </section>
 
+        <div id="view-search">
         <div id="loader" class="loader" role="status" hidden>
             <span class="loader__spinner" aria-hidden="true"></span>
             <span class="loader__label">Searching…</span>
         </div>
         <p id="summary" class="summary" role="status" aria-live="polite"></p>
         <div id="results" class="results"></div>
+        </div>
+
+        <div id="view-map" hidden>
+            <section class="card map-card" aria-label="Star Chart">
+                <!-- En-tête intégré à la carte : retour en haut à gauche, nom de la
+                     région au centre, régions sans carte en haut à droite. -->
+                <div class="map-heading">
+                    <button id="map-back" class="chip chip--back" type="button" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                        <span id="map-back-label">Solar system</span>
+                    </button>
+                    <div class="map-heading__center">
+                        <h2 id="map-title" class="map-heading__title" tabindex="-1">Solar system</h2>
+                        <span id="map-legend" class="map-heading__legend"></span>
+                    </div>
+                    <div id="map-regions" class="map-regions">
+                        <button id="map-regions-toggle" class="chip chip--add" type="button" title="Regions off the Star Chart" aria-expanded="false" aria-controls="map-regions-menu">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                            <span>Other regions</span>
+                        </button>
+                        <div id="map-regions-menu" class="history map-regions__menu" hidden>
+                            <p class="history__title">Off the Star Chart</p>
+                            <ul id="map-regions-list" class="history__list"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-scroll">
+                    <svg id="map-canvas" class="map-canvas" role="group" aria-labelledby="map-title"></svg>
+                </div>
+                <div id="map-offchart" class="map-offchart" hidden></div>
+            </section>
+            <div id="map-details" class="results map-details"></div>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -202,6 +247,7 @@
     </dialog>
 
     <script src="version.js"></script>
+    <script src="starchart.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

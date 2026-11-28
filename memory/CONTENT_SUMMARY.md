@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.4.0**
+**Version courante : 0.5.0**
 
 ## Objet du projet
 
@@ -22,6 +22,7 @@ Le site est publié via GitHub Pages à l'adresse `https://theoooooo.github.io/w
 data-retriever.py                         # Extraction de la page officielle vers JSON
 tests/
 ├── test_data_retriever.py                # Tests du parseur et de l'historique des données
+├── test_starchart.py                     # Cohérence de la carte relevée (liaisons, portes, planètes)
 └── test_version_consistency.py           # Cohérence docs/version.js <-> cette mémoire
 docs/                                     # Racine servie telle quelle par GitHub Pages
 ├── index.html                            # Page unique
@@ -29,6 +30,7 @@ docs/                                     # Racine servie telle quelle par GitHu
 ├── styles.css                            # Tokens de thème et styles
 ├── theme.js                              # Applique le thème avant le premier rendu
 ├── version.js                            # Historique des versions affiché dans l'interface
+├── starchart.js                          # Carte du jeu (positions, liaisons), saisie à la main
 ├── favicon.svg
 └── data/data.json                        # Jeu de données généré (~12,8 Mo, ~53 000 lignes)
 memory/CONTENT_SUMMARY.md                 # Mémoire et historique des versions
@@ -92,6 +94,8 @@ Règles d'extraction à connaître :
 - **Tracker** : onglet « Tracker » du header. Un loot se suit depuis le bouton cible à droite de son nom dans un tableau ; il affiche alors « − quantité + » sur toutes ses lignes. À 0 il reste suivi par défaut ; l'option « Remove tracked items at 0 » le retire automatiquement. Hors de cette option, la suppression n'est possible que dans la fenêtre du tracker (une par une ou « Delete all »), qui a aussi un champ de filtre. Le préfixe de quantité est retiré du nom (`100X Oxium` et `200X Oxium` partagent le compteur `Oxium`). Les reliques se suivent aussi depuis la colonne source du tableau Relics, un compteur par raffinement ; `(Intact)` et l'absence de raffinement désignent le même élément. 30 au plus.
 - **Changements de données** : bouton « Changes » à gauche de la date de mise à jour. Affiche les changements d'une date à la fois, la plus récente par défaut, en tableaux au format des résultats précédés d'une colonne `+` (ligne ajoutée) ou `−` (ligne retirée). Un bouton à côté du titre ouvre un calendrier où seuls les jours ayant des changements sont sélectionnables.
 - **Options** : bouton à gauche de la bascule de thème. Une option à ce jour, sous forme d'interrupteur : retrait automatique des éléments suivis arrivés à 0 (désactivé par défaut).
+- **Vues Search et Map** : deux onglets en tête du header, « Search » puis « Map ». L'adresse suit la vue (`?view=map&region=&node=`).
+- **Carte (Map)** : vue système avec les planètes, puis une vue par planète avec ses nodes en losanges, ses liaisons et ses portes « To … » vers les planètes voisines. Un clic sur un node affiche ses tables de loot sous la carte (une par variante, triables, avec le tracker). Chaque planète est dessinée sur une sphère à sa teinte, et la vue système colore chaque planète de la même teinte. Les missions absentes de la carte (Conclave, événements, « Recall: Ten-Zero ») sont listées sous la carte de leur région ; les régions hors Star Chart s'ouvrent par le bouton « + Other regions » (rempli à la couleur principale) en haut à droite de la vue système, qui déplie une liste en dessous. Höllvania a sa carte, relevée sur l'écran NavNow : rues en pointillés au style des orbites (`"roads"`), 9 lieux en losanges et 2 hubs (Höllvania Central Mall, Backroom), sans liaison. Les nodes sont des lieux (`"places": true`) ; les tables officielles étant nommées par type de mission, le champ `"tables"` (donné par l'utilisateur d'après le jeu) rattache chaque type à son lieu au chargement (`attachPlaceTables`) : Old Konderuk = Hell-Scrub: Techrot, Mischta Ramparts = Hell-Scrub: Scaldra, Köbinn West = Legacyte Harvest, Victory Plaza = Assassinate: H-09 Tank, Mausoleum East = Exterminate: Scaldra, Rhu Manor = Exterminate: Techrot. Le nom du lieu est aussi ajouté au texte de recherche de ces lignes : « old konderuk » trouve Hell-Scrub: Techrot dans la vue Search comme sur la carte. Verhvod District = Faceoff: Squad VS Squad et Lower Verhvod = Faceoff: Single Squad : ces tables sont dans la catégorie Dynamic Location Rewards, donc un nom de `"tables"` absent des missions de la région est cherché dans toutes les catégories, variantes comprises (Steel Path, Winner). Pour ces lignes hors Missions, la colonne Mission de la vue Search affiche le lieu (« Höllvania/Lower Verhvod (Steel Path) », `row.Source` réécrit après le classement de la carte) et Mission Type le nom de la table (« Faceoff: Single Squad (Steel Path) »), les données n'en donnant pas. Solstice Square a sa propre table. Railjack (entrée de « + Other regions », à la place de Veil Proxima) est une vue système à part : orbites, Dry Dock et 7 planètes Proxima, chacune avec sa carte relevée sur les captures du jeu (sphère, nodes, hubs Kronia Relay, Orcus Relay, Pontis Tower, Free Flight ; pas de liaison). Les tables des missions Railjack sont rangées sous la planète d'origine (« Earth/Bendar Cluster ») : le champ `"source"` d'une région Proxima fait passer ces nodes de la région source à la région Proxima lors de la construction de l'index (`moveSourcedNodes`), et `"parent"` règle le bouton retour (Proxima → Railjack → Solar system). Sanctuary, Dark Refractory et Duviri s'affichent en rangée de cartes verticales de largeur fixe (cadre doré, nom sous le cadre, inspiré de l'écran Recall du jeu, sans image du jeu), construites depuis les missions des données (`MAP_CARD_REGIONS` dans `docs/script.js`). Les régions de quelques nodes sont cadrées sur 1400 px minimum pour garder l'échelle des autres. La barre de recherche est commune aux vues Search et Map : même élément, même position, même requête, mêmes règles (3 caractères minimum, conditions AND / OR) ; seul le titre change (« Find where it drops » / « Star Chart »), la catégorie reste visible. La carte n'a pas de barre propre : le bouton « ← Solar system » est en haut à gauche de la carte, le nom de la région au centre, le bouton « + Other regions » en haut à droite. Sur la carte, elle met en évidence les planètes, régions, portes et missions qui correspondent comme dans la vue Search : texte présent dans le nom de la source (node, type de mission comme Interception) ou dans un loot de ses tables ; une planète ou une région ressort si l'un de ses nodes correspond. Elle grise les autres, reste active d’une région à l’autre et remplace les compteurs de missions (sous chaque planète et dans la légende) par le nombre de missions qui correspondent. Le nom de la région est affiché au-dessus de la carte, sans rien recouvrir ; un bouton « ← Solar system » n'apparaît que hors de la vue système. Toutes les lignes de la catégorie Missions sont ainsi atteignables.
 - **Header** : onglets « Saved » et « Tracker » sur toute la hauteur, actifs tant que leur fenêtre est ouverte ; bouton « Changes », date de dernière mise à jour, version (cliquable, ouvre l'historique des versions), bascule de thème sombre ou clair.
 
 Stockage côté navigateur, sans aucun envoi à un tiers :
@@ -105,6 +109,14 @@ Stockage côté navigateur, sans aucun envoi à un tiers :
 | `theme` | localStorage | Thème choisi |
 
 Les cookies sont limités au chemin du site, durent 400 jours, sont en `SameSite=Lax` (et `Secure` en https) et plafonnés à environ 3 800 octets chacun. Leur contenu est revalidé à chaque lecture.
+
+## Carte du jeu (`docs/starchart.js`)
+
+Les positions ont été relevées à l'œil sur 21 captures d'écran du jeu en 1920×1080 (2026-11-28), une par planète plus la vue système ; les coordonnées sont les pixels de ces captures. Aucune source publique ne fournit ces positions (recherche faite : wiki officiel, `warframe-worldstate-data`, Public Export). Chaque région liste ses nodes `[nom, type, x, y]` (types `mission`, `junction`, `hub`, `planet`) et ses liaisons par nom. Une porte porte le nom de la région visée.
+
+Le lien avec les tables se fait par le nom, sans tenir compte de la casse : la source `Planète/Node (Type)` est découpée en retirant la dernière parenthèse et le suffixe ` Extra`. Les sources `Event: X/...` sont regroupées dans la région `Events`, les sources sans planète dans `Other`. Un node de la carte sans table (Capture, Exterminate...) est affiché en gris.
+
+Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `docs/starchart.js` à la main puis lancer les tests. Un node absent du fichier reste accessible dans la liste sous la carte.
 
 ## Déploiement et automatisation
 
@@ -120,10 +132,35 @@ Les cookies sont limités au chemin du site, durent 400 jours, sont en `SameSite
 - Le parseur ignore en silence une ligne dont il ne reconnaît pas la forme à l'intérieur d'une table reconnue ; c'est ainsi que les rotations de « Dynamic Location Rewards » ont été perdues avant correction.
 - Dans « Dynamic Location Rewards », la parenthèse du nom n'est pas toujours un type de mission (`Void Storm (Earth)` donne `Earth`).
 - Le favicon est un SVG seul : Safari ne l'affiche pas.
+- La carte est approximative (relevé à l'œil ; liaisons des vues planète en arcs calculés — Bézier bombée à l'opposé du centre de la sphère, `arcPath` — et non relevées une à une) et ne suit pas les mises à jour du jeu : un nouveau node n'y apparaît qu'après modification manuelle de `docs/starchart.js`. Quelques liaisons peu visibles sur les captures ont pu être mal lues.
+- La carte n'a ni zoom ni déplacement : elle s'adapte à la largeur et défile horizontalement sous 720 px.
 
 ---
 
 # Historique des versions
+
+## Version 0.5.0 — 2026-11-28 19:10
+
+Vue carte du jeu, séparée de la recherche.
+
+### Ajouté
+- Onglets « Search » et « Map » en tête du header ; chaque vue a sa propre adresse.
+- Vue « Map » : Star Chart redessinée d'après des captures du jeu (19 planètes et la vue système), nodes en losanges, liaisons en arcs comme dans le jeu et portes vers les planètes voisines.
+- Un clic sur un node affiche ses tables de loot sous la carte, avec tri, pagination et tracker.
+- Teinte propre à chaque planète : badge du nom de la région, planètes de la vue système et sphère de fond des vues planète (`"planet": [x, y, rayon]` dans `docs/starchart.js`).
+- Bouton « + Other regions » en haut à droite de la vue système : régions hors Star Chart.
+- Railjack : vue système à part avec les 7 régions Proxima et leurs cartes ; les missions Railjack quittent leur planète d'origine pour leur région Proxima.
+- Höllvania : plan de la ville (rues en pointillés), 9 lieux et 2 hubs ; chaque lieu reçoit la table de la mission qui s'y joue, Faceoff compris (catégorie Dynamic Location Rewards), et la recherche trouve ces tables par le nom du lieu.
+- Sanctuary, Dark Refractory et Duviri : missions en rangée de cartes verticales.
+- Liste des missions hors carte de chaque région.
+- `docs/starchart.js` : la carte, saisie à la main.
+- `tests/test_starchart.py` : cohérence de la carte (nodes bien formés, liaisons valides, portes de retour, vue système, régions Proxima rattachées à Railjack, tables des lieux et des régions hors carte présentes dans les données).
+
+### Modifié
+- La barre de recherche est commune aux vues Search et Map, à la même place : sur la carte, elle met en évidence planètes, régions et missions (loot, nom, type de mission, conditions AND / OR), grise le reste et ramène les compteurs de missions aux seules correspondances.
+- La description sous le titre de la vue Search est retirée.
+- Le tri et la pagination d'un tableau reconstruisent la zone qui le contient (résultats ou panneau de la carte).
+- Un clic sur un nom dans un tableau, ou le raccourci « / », ramène à la vue Search.
 
 ## Version 0.4.0 — 2026-11-15 19:20
 

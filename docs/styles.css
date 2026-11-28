@@ -42,6 +42,27 @@
     --tone-rotation-a: #b9a2f8;
     --tone-rotation-b: #f5a65e;
     --tone-rotation-c: #f47f86;
+
+    /* Planètes : teinte dominante de chaque planète dans le jeu */
+    --planet-mercury: #e0a060;
+    --planet-venus: #f0c060;
+    --planet-earth: #6fa8f0;
+    --planet-lua: #b8bcc8;
+    --planet-mars: #f07a5a;
+    --planet-phobos: #c49ac8;
+    --planet-deimos: #e0605a;
+    --planet-ceres: #c8a07a;
+    --planet-jupiter: #e8a070;
+    --planet-europa: #d8c08a;
+    --planet-saturn: #e8c47a;
+    --planet-uranus: #7fd8e8;
+    --planet-neptune: #7f9cff;
+    --planet-pluto: #b0a8c8;
+    --planet-sedna: #d88a70;
+    --planet-eris: #6fd8b8;
+    --planet-void: #e8e4c0;
+    --planet-kuva-fortress: #f07f6a;
+    --planet-zariman: #5fe0e0;
 }
 
 :root[data-theme="light"] {
@@ -75,6 +96,26 @@
     --tone-rotation-a: #5b3fb5;
     --tone-rotation-b: #a3500a;
     --tone-rotation-c: #b3262b;
+
+    --planet-mercury: #8a4f12;
+    --planet-venus: #8a6300;
+    --planet-earth: #1d5fbf;
+    --planet-lua: #555b6b;
+    --planet-mars: #b0341a;
+    --planet-phobos: #7a3f80;
+    --planet-deimos: #a1231d;
+    --planet-ceres: #7a5530;
+    --planet-jupiter: #9a4f1c;
+    --planet-europa: #7d6420;
+    --planet-saturn: #8a6510;
+    --planet-uranus: #0e7488;
+    --planet-neptune: #2b45b8;
+    --planet-pluto: #5a4f80;
+    --planet-sedna: #93402a;
+    --planet-eris: #11795c;
+    --planet-void: #6e6a3a;
+    --planet-kuva-fortress: #a52a1a;
+    --planet-zariman: #0b7478;
 }
 
 *,
@@ -313,12 +354,6 @@ a {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-}
-
-.hero__lead {
-    max-width: 44rem;
-    margin: 0.75rem 0 0;
-    color: var(--muted-foreground);
 }
 
 /* --- Carte ------------------------------------------------------------- */
@@ -1961,3 +1996,663 @@ tr:hover .track:not(.track--on) .track__button,
         transition: none !important;
     }
 }
+
+/* --- Vues Search / Map -------------------------------------------------- */
+
+.view-tabs {
+    display: flex;
+    align-self: stretch;
+}
+
+/* Dans le groupe des vues, aucun écart à compenser : la marge négative
+   de .header-tab--joined ferait chevaucher Map sur Search. */
+.view-tabs .header-tab--joined {
+    margin-left: 0;
+}
+
+/* Saved suit Map sans espace : un seul filet entre les deux. */
+.view-tabs + .header-tab {
+    margin-left: -0.75rem;
+    border-left: 0;
+}
+
+/* Petits écrans : le header garde sa hauteur d'une ligne. Les onglets
+   se resserrent et les éléments secondaires du bloc de droite se masquent
+   (la date de mise à jour reste dans le titre du bouton Changes). */
+@media (max-width: 639px) {
+    .site-header__meta {
+        gap: 0.25rem;
+    }
+
+    .header-tab {
+        gap: 0.375rem;
+        padding: 0 0.625rem;
+    }
+
+}
+
+@media (max-width: 699px) {
+    #version-button {
+        display: none;
+    }
+}
+
+/* --- Carte -------------------------------------------------------------- */
+
+.map-card {
+    margin-top: 1.25rem;   /* même écart que le résumé de la vue Search */
+    padding: 0;
+    overflow: hidden;
+}
+
+.map-regions {
+    position: relative;
+    grid-column: 3;
+    justify-self: end;   /* toujours en haut à droite */
+}
+
+/* Bouton « + Other regions », de la hauteur du badge du nom de la région. */
+.map-heading .chip--add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.875rem 0.125rem 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.map-heading .chip--add .icon {
+    stroke-width: 3;
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Rempli à la couleur principale pour se détacher du fond de la carte. */
+#map-regions-toggle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow);
+}
+
+#map-regions-toggle:hover,
+#map-regions-toggle:focus-visible,
+#map-regions-toggle.is-active {
+    background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+}
+
+/* Menu sous le bouton, aligné sur son bord droit. */
+.map-regions__menu {
+    left: auto;
+    right: 0;
+    min-width: 13rem;
+}
+
+.map-regions__menu[hidden] {
+    display: none;
+}
+
+.map-regions__row.is-match {
+    color: var(--primary);
+}
+
+.map-regions__row.is-dimmed {
+    opacity: 0.45;
+}
+
+.map-regions[hidden] {
+    display: none;
+}
+
+/* Nom de la région, au-dessus de la carte : il ne recouvre rien. */
+/* Ligne en haut de la carte : retour à gauche, nom au centre, régions à
+   droite. Les colonnes latérales sont égales pour garder le nom centré. */
+.map-heading {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.75rem 0.75rem 0;
+    background: var(--background);
+}
+
+/* Mêmes mesures que le badge du nom de la région, à sa gauche. */
+.map-heading .chip--back {
+    grid-column: 1;
+    justify-self: start;
+    padding: 0.125rem 0.875rem 0.125rem 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.map-heading .chip--back .icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.map-heading__center {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.map-heading__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.map-heading__title.badge {
+    padding: 0.125rem 0.875rem;
+    font-size: 0.9375rem;
+}
+
+.map-heading__legend {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.map-heading__legend:empty {
+    display: none;
+}
+
+/* La carte garde une largeur lisible sur mobile : défilement horizontal. */
+.map-scroll {
+    overflow-x: auto;
+    background:
+        radial-gradient(ellipse at 50% 45%, var(--glow-alt), transparent 65%),
+        var(--background);
+}
+
+.map-canvas {
+    display: block;
+    width: 100%;
+    min-width: 720px;
+    height: auto;
+    max-height: 72vh;
+}
+
+.map-link {
+    fill: none;   /* les arcs sont des path */
+    stroke: var(--muted-foreground);
+    stroke-width: 2;
+    opacity: 0.45;
+}
+
+.map-label {
+    fill: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Le nom d'une planète, d'une porte ou d'une mission est cliquable comme
+   son symbole ; celui d'un hub reste inerte. */
+.map-hub .map-label {
+    pointer-events: none;
+}
+
+.map-label--planet,
+.map-label--centered {
+    text-anchor: middle;
+}
+
+.map-label--planet {
+    font-size: 22px;
+    letter-spacing: 0.12em;
+}
+
+.map-label--junction {
+    fill: var(--muted-foreground);
+}
+
+.map-label--muted {
+    fill: var(--muted-foreground);
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.map-node,
+.map-junction,
+.map-planet {
+    cursor: pointer;
+    outline: none;
+}
+
+.map-node__halo {
+    fill: transparent;
+}
+
+.map-node__shape {
+    fill: var(--foreground);
+    stroke: var(--background);
+    stroke-width: 3;
+    transition: fill 0.15s ease;
+}
+
+.map-node--empty .map-node__shape {
+    fill: var(--muted-foreground);
+}
+
+.map-node--empty .map-label {
+    fill: var(--muted-foreground);
+}
+
+.map-node:hover .map-node__shape,
+.map-node:focus-visible .map-node__shape,
+.map-node.is-selected .map-node__shape {
+    fill: var(--primary);
+}
+
+.map-node:hover .map-label,
+.map-node:focus-visible .map-label,
+.map-node.is-selected .map-label {
+    fill: var(--primary);
+}
+
+.map-node:focus-visible .map-node__halo,
+.map-node.is-selected .map-node__halo {
+    fill: var(--glow);
+    stroke: var(--primary);
+    stroke-width: 2;
+}
+
+.map-junction__outer {
+    fill: var(--card);
+    stroke: var(--foreground);
+    stroke-width: 3;
+}
+
+.map-junction__inner {
+    fill: none;
+    stroke: var(--foreground);
+    stroke-width: 3;
+}
+
+.map-junction:hover .map-junction__outer,
+.map-junction:hover .map-junction__inner,
+.map-junction:focus-visible .map-junction__outer,
+.map-junction:focus-visible .map-junction__inner {
+    stroke: var(--primary);
+}
+
+.map-junction:hover .map-label,
+.map-junction:focus-visible .map-label {
+    fill: var(--primary);
+}
+
+.map-hub__dot {
+    fill: var(--muted-foreground);
+}
+
+.map-planet__body {
+    fill: color-mix(in srgb, var(--tone, var(--primary)) 18%, var(--background));
+    stroke: var(--tone, var(--primary));
+    stroke-width: 2;
+    transition: fill 0.15s ease;
+}
+
+.map-planet:hover .map-planet__body,
+.map-planet:focus-visible .map-planet__body {
+    fill: color-mix(in srgb, var(--tone, var(--primary)) 35%, var(--background));
+    stroke-width: 4;
+}
+
+.map-planet:hover .map-label--planet,
+.map-planet:focus-visible .map-label--planet {
+    fill: var(--tone, var(--primary));
+}
+
+/* Nom de la planète dans la barre : badge à la teinte de la planète. */
+/* Régions sans carte (Duviri, Events...) : teinte neutre. :where() la
+   laisse sans poids, pour que la classe de la planète la remplace. */
+:where(.map-heading__title.badge--tone) {
+    --tone: var(--muted-foreground);
+}
+
+.planet-mercury { --tone: var(--planet-mercury); }
+.planet-venus { --tone: var(--planet-venus); }
+.planet-earth { --tone: var(--planet-earth); }
+.planet-lua { --tone: var(--planet-lua); }
+.planet-mars { --tone: var(--planet-mars); }
+.planet-phobos { --tone: var(--planet-phobos); }
+.planet-deimos { --tone: var(--planet-deimos); }
+.planet-ceres { --tone: var(--planet-ceres); }
+.planet-jupiter { --tone: var(--planet-jupiter); }
+.planet-europa { --tone: var(--planet-europa); }
+.planet-saturn { --tone: var(--planet-saturn); }
+.planet-uranus { --tone: var(--planet-uranus); }
+.planet-neptune { --tone: var(--planet-neptune); }
+.planet-pluto { --tone: var(--planet-pluto); }
+.planet-sedna { --tone: var(--planet-sedna); }
+.planet-eris { --tone: var(--planet-eris); }
+.planet-void { --tone: var(--planet-void); }
+.planet-kuva-fortress { --tone: var(--planet-kuva-fortress); }
+.planet-zariman { --tone: var(--planet-zariman); }
+
+/* Navigation : « Solar system » puis les régions sans carte */
+
+/* Vue système : orbites en pointillés autour du soleil, en fond. */
+.map-orbit {
+    fill: none;
+    stroke: var(--muted-foreground);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+    stroke-linecap: round;
+    opacity: 0.45;
+}
+
+.map-sun {
+    fill: var(--primary);
+    opacity: 0.6;
+}
+
+/* Sphère de la planète derrière ses nodes, à sa teinte. */
+.map-sphere {
+    fill: color-mix(in srgb, var(--tone, var(--muted-foreground)) 16%, transparent);
+    stroke: color-mix(in srgb, var(--tone, var(--muted-foreground)) 45%, transparent);
+    stroke-width: 2;
+}
+
+.chip {
+    padding: 0.125rem 0.5rem;
+    line-height: 1.4;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+    background: var(--accent);
+}
+
+.chip:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+.chip--back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-left: 0.375rem;
+}
+
+.chip--back[hidden] {
+    display: none;
+}
+
+.chip--back .icon {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.chip.is-active {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary);
+}
+
+/* Missions hors carte */
+
+.map-offchart {
+    padding: 0.875rem 1rem 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.map-offchart__title {
+    margin: 0 0 0.625rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+}
+
+.map-offchart__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.25rem 0.75rem;
+}
+
+.map-offchart__node {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.375rem;
+    border: 0;
+    border-radius: calc(var(--radius) - 4px);
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.map-offchart__node:hover,
+.map-offchart__node.is-selected {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.map-offchart__node:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.map-offchart__mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    flex-shrink: 0;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+/* Régions en cartes verticales (Sanctuary, Dark Refractory) : largeur fixe,
+   cadre doré à double filet, nom sous le cadre. */
+.map-offchart--cards {
+    padding: 2rem 1rem 2.25rem;
+    border-top: 0;
+    background:
+        radial-gradient(ellipse at 50% 40%, var(--glow-alt), transparent 70%),
+        var(--background);
+}
+
+.map-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.map-cardnode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 12rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--foreground);
+    font: inherit;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.map-cardnode__frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 15rem;
+    border: 2px solid color-mix(in srgb, var(--primary) 70%, transparent);
+    border-radius: 1.25rem 1.25rem 0.5rem 0.5rem;
+    background:
+        radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in srgb, var(--primary) 8%, var(--card)), var(--card));
+    box-shadow:
+        inset 0 0 0 4px var(--card),
+        inset 0 0 0 5px color-mix(in srgb, var(--primary) 45%, transparent),
+        var(--shadow);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+/* Grand losange en filigrane, rappel des nodes de la carte. */
+.map-cardnode__mark {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    transform: rotate(45deg);
+}
+
+.map-cardnode__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.375rem 1rem 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.map-cardnode__kicker::before {
+    content: "";
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.45rem;
+    border-top: 2px solid var(--primary);
+    border-left: 2px solid var(--primary);
+    transform: translateY(0.1rem) rotate(45deg);
+}
+
+.map-cardnode:hover .map-cardnode__frame,
+.map-cardnode:focus-visible .map-cardnode__frame,
+.map-cardnode.is-selected .map-cardnode__frame {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.map-cardnode.is-selected .map-cardnode__label,
+.map-cardnode.is-match .map-cardnode__label {
+    color: var(--primary);
+}
+
+.map-cardnode:focus-visible {
+    outline: none;
+}
+
+.map-cardnode:focus-visible .map-cardnode__frame {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+}
+
+.map-cardnode.is-dimmed {
+    opacity: 0.3;
+}
+
+/* Tables du node choisi */
+
+.map-details {
+    margin-top: 1rem;
+}
+
+.map-node-card {
+    padding: 0.875rem 1rem;
+}
+
+.map-node-card__header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.map-node-card__header h2 {
+    margin: 0;
+    font-size: 1.0625rem;
+}
+
+.map-node-card .state {
+    margin-top: 0.75rem;
+}
+
+/* Largeurs intermédiaires : le header reste sur une ligne. Le nom du site
+   cède sa place en premier (le logo reste), puis la date de mise à jour. */
+.brand__name {
+    white-space: nowrap;
+}
+
+.site-header__meta {
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 1279px) {
+    .brand__name,
+    #update-time {
+        display: none;
+    }
+}
+
+@media (max-width: 899px) {
+    .header-tab .count-pill,
+    .changes-button__label,
+    #changes-count {
+        display: none;
+    }
+}
+
+/* Recherche dans la carte : correspondances en évidence, le reste grisé. */
+.map-canvas--searching .map-link {
+    opacity: 0.15;
+}
+
+.map-canvas .is-dimmed,
+.map-offchart__node.is-dimmed {
+    opacity: 0.25;
+}
+
+.map-planet.is-match .map-planet__body {
+    stroke: var(--primary);
+    stroke-width: 4;
+}
+
+.map-node.is-match .map-node__shape,
+.map-node.is-match .map-label,
+.map-junction.is-match .map-label,
+.map-hub.is-match .map-label,
+.map-planet.is-match .map-label--planet,
+.map-offchart__node.is-match {
+    fill: var(--primary);
+    color: var(--primary);
+}
+
+.map-node.is-match .map-node__halo {
+    fill: var(--glow);
+}
+
+.map-junction.is-match .map-junction__outer,
+.map-junction.is-match .map-junction__inner {
+    stroke: var(--primary);
+}
+

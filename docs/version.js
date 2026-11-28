@@ -6,6 +6,11 @@
 // si les deux divergent.
 window.APP_VERSIONS = [
     {
+        version: '0.5.0',
+        date: '2026-11-28',
+        summary: 'Map view: the Star Chart redrawn from the game, with Search and Map tabs sharing one search bar that highlights matching planets and missions. Click a node to see its drop tables. Railjack, Höllvania, Sanctuary, the Dark Refractory and Duviri have their own maps.'
+    },
+    {
         version: '0.4.0',
         date: '2026-11-15',
         summary: 'OR conditions next to AND: an OR is an alternative to the previous term, and the label of a condition switches between the two.'
