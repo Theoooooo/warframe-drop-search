@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.5.0**
+**Version courante : 0.6.0**
 
 ## Objet du projet
 
@@ -116,6 +116,12 @@ Les positions ont été relevées à l'œil sur 21 captures d'écran du jeu en 1
 
 Le lien avec les tables se fait par le nom, sans tenir compte de la casse : la source `Planète/Node (Type)` est découpée en retirant la dernière parenthèse et le suffixe ` Extra`. Les sources `Event: X/...` sont regroupées dans la région `Events`, les sources sans planète dans `Other`. Un node de la carte sans table (Capture, Exterminate...) est affiché en gris.
 
+Un monde ouvert reçoit une catégorie entière de primes via la clé `bounties` de sa région : `{"Plains of Eidolon": "Cetus Bounty Rewards"}` (Earth), Orb Vallis (Venus) et Cambion Drift (Deimos). Le node doit être de type `mission` pour être cliquable ; il affiche une table par niveau de prime, avec les colonnes des primes. Les lieux de vie (Cetus, Fortuna, Necralisk, Sanctum Anatomica, Iron Wake, E Prime, Yuvan Peak) sont des `hub`, non cliquables.
+
+Une région avec `cards` (Duviri) remplace ses missions par des cartes : chaque carte liste les préfixes des sources qu'elle regroupe, toutes catégories confondues.
+
+Tau est un aperçu d'une extension pas encore sortie, relevé sur un build de développement montré en Devstream : clé `upcoming` (date de sortie) sur Tau et ses planètes, noms inconnus `??? #n` (le suffixe est masqué à l'affichage). À la sortie : remplacer les `???` par les vrais noms, ajuster les positions sur des captures du jeu, nommer ou retirer les planètes `body` (sans nom ni carte) puis retirer `upcoming`, ce qui réactive le contrôle des tables dans les tests.
+
 Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `docs/starchart.js` à la main puis lancer les tests. Un node absent du fichier reste accessible dans la liste sous la carte.
 
 ## Déploiement et automatisation
@@ -138,6 +144,33 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 ---
 
 # Historique des versions
+
+## Version 0.6.0 — 2026-11-30 16:25
+
+Les mondes ouverts de la carte affichent leurs tables de primes, et le retour à la vue système est plus visible.
+
+### Ajouté
+- Un clic sur Plains of Eidolon (Earth) affiche les tables de primes de Cetus, une par niveau de prime.
+- Un clic sur Orb Vallis (Venus) affiche les tables de primes d'Orb Vallis.
+- Un clic sur Cambion Drift (Deimos) affiche les tables de primes de Cambion Drift.
+- Les vues planète affichent en fond les orbites en pointillés de la vue système, avec la courbure qu'elles auraient si l'on zoomait sur la planète ; l'orbite de la planète passe par son centre.
+- La vue Duviri affiche trois cartes : Isleweaver (Duviri Murmur Invasion Rewards), The Circuit (tous les tiers Duviri/Endless et Duviri/The Circuit) et Full Experience (Duviri Full Experience et Duviri Static Undercroft Portal). Les récompenses répétées du Circuit et la source « Duviri Circuit » n'y figurent pas et restent trouvables dans la vue Search.
+- La carte Isleweaver de Duviri a un intérieur rose, comme dans le jeu (clé `cardThemes` de `docs/starchart.js`).
+- Nouvelle région Descendia (menu « Other regions ») : une carte The Descendia regroupe toutes les tables « The Descendia: … » de Dynamic Location Rewards (récompenses communes à rares, arcanes Infernum, Steel Essence, Roathe).
+- Les cartes de la Dark Refractory (missions de The Perita Rebellion) prennent les couleurs du système Tau et affichent son double soleil.
+- La carte de Zariman dessine en fond la silhouette du vaisseau, relevée sur une capture du jeu.
+- Aperçu du système Tau (extension annoncée pour le 9 décembre 2026), ouvert depuis « Other regions » : vue système avec ses deux soleils, le relais Natahgasa, Perita, Fornax et deux planètes sans nom pas encore accessibles, carte de Perita (hub World-Seeder Oasis) et de Fornax (triangle, hubs Lastbloom Lounge et Manifold 90-8F), relevées sur les images du Devstream 199. Les missions encore inconnues s'affichent « ??? » et un clic indique que la région n'est pas encore sortie.
+- Des tests vérifient que chaque monde ouvert pointe vers une catégorie de primes existante et que les lieux de vie restent non cliquables.
+
+### Modifié
+- Le bouton de retour de la carte passe en haut à droite, juste à gauche de « Other regions », et prend la couleur principale du site au lieu d'un contour gris, pour être repéré plus facilement.
+- Cetus, Iron Wake, E Prime et Yuvan Peak (Earth) ainsi que Sanctum Anatomica (Deimos) sont désormais des lieux non cliquables, comme Fortuna et Necralisk, puisqu'ils n'ont pas de table de loot propre.
+
+### Supprimé
+[Aucun]
+
+### Corrigé
+[Aucun]
 
 ## Version 0.5.0 — 2026-11-28 19:10
 

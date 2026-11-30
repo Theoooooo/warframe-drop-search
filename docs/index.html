@@ -10,10 +10,17 @@
     <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    <a class="skip-link" href="#searchBar">Skip to search</a>
+<body aria-busy="true">
+    <!-- Premier chargement : le voile et « inert » bloquent toute la page
+         (clic, clavier) jusqu'à l'arrivée des données. Retirés par script.js. -->
+    <div id="boot" class="boot" role="status">
+        <span class="loader__spinner" aria-hidden="true"></span>
+        <span class="boot__label">Loading drop tables…</span>
+    </div>
 
-    <header class="site-header">
+    <a class="skip-link" href="#searchBar" inert>Skip to search</a>
+
+    <header class="site-header" inert>
         <div class="container site-header__inner">
             <div class="site-header__lead">
                 <a class="brand" href="./" aria-label="Warframe Drop Search, home">
@@ -63,7 +70,7 @@
         </div>
     </header>
 
-    <main class="container">
+    <main class="container" inert>
         <!-- Titre et barre de recherche communs aux vues Search et Map : même
              position, même requête ; seul le titre change d'une vue à l'autre. -->
         <section class="hero">
@@ -118,25 +125,27 @@
 
         <div id="view-map" hidden>
             <section class="card map-card" aria-label="Star Chart">
-                <!-- En-tête intégré à la carte : retour en haut à gauche, nom de la
-                     région au centre, régions sans carte en haut à droite. -->
+                <!-- En-tête intégré à la carte : nom de la région au centre, retour et
+                     régions sans carte en haut à droite. -->
                 <div class="map-heading">
-                    <button id="map-back" class="chip chip--back" type="button" hidden>
-                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
-                        <span id="map-back-label">Solar system</span>
-                    </button>
                     <div class="map-heading__center">
                         <h2 id="map-title" class="map-heading__title" tabindex="-1">Solar system</h2>
                         <span id="map-legend" class="map-heading__legend"></span>
                     </div>
-                    <div id="map-regions" class="map-regions">
-                        <button id="map-regions-toggle" class="chip chip--add" type="button" title="Regions off the Star Chart" aria-expanded="false" aria-controls="map-regions-menu">
-                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-                            <span>Other regions</span>
+                    <div class="map-heading__actions">
+                        <button id="map-back" class="chip chip--back" type="button" hidden>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                            <span id="map-back-label">Solar system</span>
                         </button>
-                        <div id="map-regions-menu" class="history map-regions__menu" hidden>
-                            <p class="history__title">Off the Star Chart</p>
-                            <ul id="map-regions-list" class="history__list"></ul>
+                        <div id="map-regions" class="map-regions">
+                            <button id="map-regions-toggle" class="chip chip--add" type="button" title="Regions off the Star Chart" aria-expanded="false" aria-controls="map-regions-menu">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                <span>Other regions</span>
+                            </button>
+                            <div id="map-regions-menu" class="history map-regions__menu" hidden>
+                                <p class="history__title">Off the Star Chart</p>
+                                <ul id="map-regions-list" class="history__list"></ul>
+                            </div>
                         </div>
                     </div>
                 </div>

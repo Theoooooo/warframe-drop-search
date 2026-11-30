@@ -131,6 +131,7 @@
         hint: document.getElementById('search-hint'),
         category: document.getElementById('category-select'),
         loader: document.getElementById('loader'),
+        boot: document.getElementById('boot'),
         summary: document.getElementById('summary'),
         results: document.getElementById('results'),
         updateTime: document.getElementById('update-time'),
@@ -2326,11 +2327,17 @@
     // Régions sans carte affichées en rangée de cartes verticales, comme
     // l'écran de sélection du jeu (Recall du Dark Refractory, Onslaught,
     // modes de Duviri).
-    var MAP_CARD_REGIONS = ['sanctuary', 'dark refractory, deimos', 'duviri'];
+    var MAP_CARD_REGIONS = ['sanctuary', 'dark refractory, deimos'];
+    // Thème des cartes d'une région : la Dark Refractory (The Perita
+    // Rebellion) reprend les couleurs et le double soleil de Tau.
+    var MAP_CARD_THEMES = { 'dark refractory, deimos': 'tau' };
     var MAP_MIN_WIDTH = 1400;   // cadrage minimal : une région de quelques nodes
                                 // (Höllvania) garde l'échelle des autres planètes
     var MAP_SUN = [960, 530];   // centre du système sur la capture du jeu
+    var MAP_SUN_RADIUS = 24;
     var MAP_ORBIT_MERGE = 40;
+    var MAP_PLANET_BODY = 26;   // rayon d'une planète dans la vue système
+    var MAP_DEFAULT_SPHERE = 300; // zoom d'une vue sans sphère (Void, Zariman)
 
     var mapIndex = null;        // index des missions par région puis par node
 
@@ -2402,7 +2409,98 @@
         });
         moveSourcedNodes(index);
         attachPlaceTables(index);
+        attachBountyTables(index);
+        attachCardGroups(index);
         return index;
+    }
+
+    // "cards" (Duviri) : les missions de la région sont remplacées par des
+    // cartes qui regroupent les sources dont le nom commence par l'un des
+    // préfixes, dans toutes les catégories. Les lignes restent intactes.
+    function attachCardGroups(index) {
+        var chart = starchart();
+        Object.keys(chart).forEach(function (name) {
+            var cards = chart[name].cards;
+            if (!cards || typeof cards !== 'object') {
+                return;
+            }
+            var nodes = {};
+            Object.keys(cards).forEach(function (card) {
+                var prefixes = (Array.isArray(cards[card]) ? cards[card] : []).map(function (prefix) {
+                    return String(prefix).toLowerCase();
+                });
+                var entry = { name: card, search: name + '/' + card, sources: {}, order: [] };
+                // Sans rotation (Descendia) : colonnes des missions sans Rotation.
+                if (chart[name].noRotation === true && missionCategory()) {
+                    entry.columns = missionCategory().columns.filter(function (column) {
+                        return column.key !== 'Source' && column.kind !== 'rotation';
+                    });
+                }
+                state.categories.forEach(function (category) {
+                    category.rows.forEach(function (row) {
+                        var source = String(row.Source).toLowerCase();
+                        var wanted = prefixes.some(function (prefix) {
+                            return source.indexOf(prefix) === 0;
+                        });
+                        if (!wanted) {
+                            return;
+                        }
+                        if (!entry.sources[row.Source]) {
+                            entry.sources[row.Source] = [];
+                            entry.order.push(row.Source);
+                        }
+                        entry.sources[row.Source].push(row);
+                    });
+                });
+                if (entry.order.length > 0) {
+                    nodes[mapKey(card)] = entry;
+                }
+            });
+            index[mapKey(name)] = { name: name, nodes: nodes };
+        });
+    }
+
+    // Un monde ouvert (Plains of Eidolon) reçoit toute une catégorie de
+    // primes (Cetus Bounty Rewards), une table par niveau de prime. Les
+    // lignes restent intactes : la vue Search les affiche telles quelles.
+    function attachBountyTables(index) {
+        var chart = starchart();
+        Object.keys(chart).forEach(function (name) {
+            var bounties = chart[name].bounties;
+            if (!bounties || typeof bounties !== 'object') {
+                return;
+            }
+            Object.keys(bounties).forEach(function (place) {
+                var wanted = mapKey(String(bounties[place]).replace(/:$/, ''));
+                var category = null;
+                state.categories.forEach(function (candidate) {
+                    if (mapKey(candidate.name.replace(/:$/, '')) === wanted) {
+                        category = candidate;
+                    }
+                });
+                if (category === null) {
+                    return;
+                }
+                var entry = { name: place, search: name + '/' + place, sources: {}, order: [],
+                    // Colonnes de la famille Primes, sans Bounty : redondante
+                    // avec le titre de chaque table.
+                    columns: category.columns.filter(function (column) {
+                        return column.key !== 'Source';
+                    }) };
+                category.rows.forEach(function (row) {
+                    if (!entry.sources[row.Source]) {
+                        entry.sources[row.Source] = [];
+                        entry.order.push(row.Source);
+                    }
+                    entry.sources[row.Source].push(row);
+                });
+                if (entry.order.length === 0) {
+                    return;
+                }
+                var region = index[mapKey(name)] || (index[mapKey(name)] = { name: name, nodes: {} });
+                region.nodes[mapKey(place)] = entry;
+            });
+        });
     }
 
     // Une région dessinée avec "source" (Earth Proxima, source Earth) prend
@@ -2677,9 +2775,27 @@
         return element;
     }
 
+    // « ??? #2 » -> « ??? » : le suffixe ne sert qu'à rendre unique un nom
+    // inconnu d'une région pas encore sortie (Tau).
+    function displayName(name) {
+        return String(name).replace(/\s+#\d+$/, '');
+    }
+
+    // Texte centré : le letter-spacing s'ajoute aussi après la dernière
+    // lettre et décale le mot vers la gauche. dx le compense (moitié de
+    // l'espacement de styles.css : 0.12em pour les planètes, 0.06em sinon).
+    var CENTERED_LABEL_SHIFT = { 'map-label--planet': '0.06em', 'map-label--centered': '0.03em' };
+
     function svgLabel(text, x, y, className) {
         var label = svgElement('text', { x: x, y: y }, className || 'map-label');
-        label.textContent = text;
+        Object.keys(CENTERED_LABEL_SHIFT).some(function (name) {
+            if ((' ' + (className || '') + ' ').indexOf(' ' + name + ' ') !== -1) {
+                label.setAttribute('dx', CENTERED_LABEL_SHIFT[name]);
+                return true;
+            }
+            return false;
+        });
+        label.textContent = displayName(text);
         return label;
     }
 
@@ -2743,6 +2859,15 @@
         return 'M' + from.x + ',' + from.y + ' Q' + cx + ',' + cy + ' ' + to.x + ',' + to.y;
     }
 
+    // Arc du cercle "ring" (rayon, centré sur la sphère) entre deux missions
+    // posées dessus (Perita) : chemin le plus court autour du centre.
+    function ringPath(from, to, center, radius) {
+        // Sens horaire (repère SVG, y vers le bas) si le produit vectoriel est positif.
+        var cross = (from.x - center.x) * (to.y - center.y) - (from.y - center.y) * (to.x - center.x);
+        return 'M' + from.x + ',' + from.y + ' A' + radius + ',' + radius
+            + ' 0 0 ' + (cross > 0 ? 1 : 0) + ' ' + to.x + ',' + to.y;
+    }
+
     function renderMapCanvas(regionName) {
         var canvas = elements.mapCanvas;
         while (canvas.firstChild) {
@@ -2760,8 +2885,10 @@
         var minY = Infinity;
         var maxX = -Infinity;
         var maxY = -Infinity;
+        var kinds = {};
         nodes.forEach(function (node) {
             positions[node[0]] = { x: node[2], y: node[3] };
+            kinds[node[0]] = node[1];
             minX = Math.min(minX, node[2]);
             minY = Math.min(minY, node[3]);
             maxX = Math.max(maxX, node[2]);
@@ -2782,6 +2909,15 @@
             top = Math.min(top, sphere[1] - sphere[2] - MAP_PADDING / 2);
             bottom = Math.max(bottom, sphere[1] + sphere[2] + MAP_PADDING / 2);
         }
+        var hull = !system && Array.isArray(region.hull) && region.hull.length >= 3 ? region.hull : null;
+        if (hull) {
+            hull.forEach(function (point) {
+                left = Math.min(left, point[0] - 10);
+                right = Math.max(right, point[0] + 10);
+                top = Math.min(top, point[1] - 10);
+                bottom = Math.max(bottom, point[1] + 10);
+            });
+        }
         if (!system && Array.isArray(region.roads)) {
             region.roads.forEach(function (road) {
                 road.forEach(function (point) {
@@ -2792,6 +2928,24 @@
                     bottom = Math.max(bottom, point[1] + 10);
                 });
             });
+        }
+        // "centered" : cadre symétrique autour de la sphère ou de la coque,
+        // malgré la place réservée aux noms à droite des nodes.
+        if (region.centered === true && (sphere || hull)) {
+            var middleX = sphere ? sphere[0] : 0;
+            var middleY = sphere ? sphere[1] : 0;
+            if (!sphere) {
+                var xs = hull.map(function (point) { return point[0]; });
+                var ys = hull.map(function (point) { return point[1]; });
+                middleX = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+                middleY = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+            }
+            var halfWidth = Math.max(middleX - left, right - middleX);
+            var halfHeight = Math.max(middleY - top, bottom - middleY);
+            left = middleX - halfWidth;
+            right = middleX + halfWidth;
+            top = middleY - halfHeight;
+            bottom = middleY + halfHeight;
         }
         if (right - left < MAP_MIN_WIDTH) {
             var extra = (MAP_MIN_WIDTH - (right - left)) / 2;
@@ -2806,21 +2960,79 @@
         // soleil, comme en fond de la carte du jeu. Deux planètes à moins
         // de MAP_ORBIT_MERGE du centre l'une de l'autre partagent l'orbite.
         if (system) {
+            // Soleils propres à la vue (Tau), sinon celui du système solaire.
+            // Les orbites tournent autour du premier.
+            var suns = region && Array.isArray(region.suns) && region.suns.length > 0
+                ? region.suns : [[MAP_SUN[0], MAP_SUN[1], MAP_SUN_RADIUS]];
+            var sun = suns[0];
             var orbits = svgElement('g', {}, 'map-orbits');
             var radii = nodes.map(function (node) {
-                return Math.round(Math.sqrt(Math.pow(node[2] - MAP_SUN[0], 2) + Math.pow(node[3] - MAP_SUN[1], 2)));
+                return Math.round(Math.sqrt(Math.pow(node[2] - sun[0], 2) + Math.pow(node[3] - sun[1], 2)));
             }).sort(function (a, b) {
                 return a - b;
             });
             var last = -Infinity;
             radii.forEach(function (radius) {
                 if (radius - last >= MAP_ORBIT_MERGE) {
-                    orbits.appendChild(svgElement('circle', { cx: MAP_SUN[0], cy: MAP_SUN[1], r: radius }, 'map-orbit'));
+                    orbits.appendChild(svgElement('circle', { cx: sun[0], cy: sun[1], r: radius }, 'map-orbit'));
                     last = radius;
                 }
             });
-            orbits.appendChild(svgElement('circle', { cx: MAP_SUN[0], cy: MAP_SUN[1], r: 10 }, 'map-sun'));
+            // Soleils dessinés d'après la capture (Tau) : blanc bleuté et halo
+            // cyan ; les autres gardent la teinte dorée, avec le même halo.
+            var starClass = region && suns === region.suns ? 'map-sun map-sun--star' : 'map-sun';
+            suns.forEach(function (star) {
+                orbits.appendChild(svgElement('circle', { cx: star[0], cy: star[1], r: star[2] }, starClass));
+            });
             canvas.appendChild(orbits);
+        }
+
+        // Vue planète : les orbites de la vue système, vues comme par un zoom
+        // sur la planète. Le facteur est le rapport entre la sphère et le
+        // disque de la planète dans la vue système ; le soleil et les rayons
+        // sont projetés avec lui, ce qui garde la vraie courbure des orbites.
+        // Sans sphère (Void, Zariman, Kuva Fortress, Eris) : centre moyen des
+        // nodes et sphère de taille courante.
+        if (!system && nodes.length > 0) {
+            var systemNodes = (starchart()[SYSTEM_REGION] || {}).nodes || [];
+            var here = null;
+            systemNodes.forEach(function (node) {
+                if (node[1] === 'planet' && node[0] === regionName) {
+                    here = node;
+                }
+            });
+            if (here !== null) {
+                var anchor = sphere ? [sphere[0], sphere[1], sphere[2]] : [0, 0, MAP_DEFAULT_SPHERE];
+                if (!sphere) {
+                    nodes.forEach(function (node) {
+                        anchor[0] += node[2] / nodes.length;
+                        anchor[1] += node[3] / nodes.length;
+                    });
+                }
+                var zoom = anchor[2] / MAP_PLANET_BODY;
+                var sunX = anchor[0] + (MAP_SUN[0] - here[2]) * zoom;
+                var sunY = anchor[1] + (MAP_SUN[1] - here[3]) * zoom;
+                var distance = function (node) {
+                    return Math.sqrt(Math.pow(node[2] - MAP_SUN[0], 2) + Math.pow(node[3] - MAP_SUN[1], 2));
+                };
+                // L'orbite de la planète passe par son centre ; les autres
+                // suivent la fusion de la vue système, sans doublon proche.
+                var own = distance(here);
+                var planetOrbits = svgElement('g', {}, 'map-orbits');
+                planetOrbits.appendChild(svgElement('circle', { cx: sunX, cy: sunY, r: own * zoom }, 'map-orbit'));
+                var previous = -Infinity;
+                systemNodes.filter(function (node) {
+                    return node[1] === 'planet';
+                }).map(distance).sort(function (a, b) {
+                    return a - b;
+                }).forEach(function (radius) {
+                    if (radius - previous >= MAP_ORBIT_MERGE && Math.abs(radius - own) >= MAP_ORBIT_MERGE) {
+                        planetOrbits.appendChild(svgElement('circle', { cx: sunX, cy: sunY, r: radius * zoom }, 'map-orbit'));
+                        previous = radius;
+                    }
+                });
+                canvas.appendChild(planetOrbits);
+            }
         }
 
         // Rues de la ville (Höllvania), au style des orbites de la vue système.
@@ -2834,6 +3046,15 @@
                 }, 'map-orbit'));
             });
             canvas.appendChild(roads);
+        }
+
+        // Coque du vaisseau en fond (Zariman), au style des sphères.
+        if (hull) {
+            canvas.appendChild(svgElement('polygon', {
+                points: hull.map(function (point) {
+                    return point[0] + ',' + point[1];
+                }).join(' ')
+            }, 'map-sphere map-hull'));
         }
 
         // Sphère de la planète en fond, comme sur la carte du jeu.
@@ -2864,7 +3085,16 @@
                 links.appendChild(svgElement('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y }, 'map-link'));
                 return;
             }
-            links.appendChild(svgElement('path', { d: arcPath(from, to, center) }, 'map-link'));
+            var d;
+            if (typeof region.ring === 'number' && sphere) {
+                // Vers un hub : trait droit ; entre missions : arc de l'anneau.
+                d = kinds[link[0]] === 'hub' || kinds[link[1]] === 'hub'
+                    ? 'M' + from.x + ',' + from.y + ' L' + to.x + ',' + to.y
+                    : ringPath(from, to, center, region.ring);
+            } else {
+                d = arcPath(from, to, center);
+            }
+            links.appendChild(svgElement('path', { d: d }, 'map-link'));
         });
         canvas.appendChild(links);
 
@@ -2879,7 +3109,7 @@
                 var count = indexedRegion(name) ? Object.keys(indexedRegion(name).nodes).length : 0;
                 group = svgButton('map-planet ' + planetToneClass(name) + matchClass(regionMatches(name)),
                     name + ', open the planet', { 'map-region': name });
-                group.appendChild(svgElement('circle', { cx: x, cy: y, r: 26 }, 'map-planet__body'));
+                group.appendChild(svgElement('circle', { cx: x, cy: y, r: MAP_PLANET_BODY }, 'map-planet__body'));
                 // Comme dans le jeu : nom au-dessus de la planète, centré.
                 group.appendChild(svgLabel(name, x, y - 40, 'map-label map-label--planet'));
                 if (count > 0) {
@@ -2890,6 +3120,10 @@
                 group.appendChild(diamond(x, y, 30, 'map-junction__outer'));
                 group.appendChild(diamond(x, y, 14, 'map-junction__inner'));
                 group.appendChild(svgLabel('To ' + name, x + 30, y + 8, 'map-label map-label--junction'));
+            } else if (kind === 'body') {
+                // Planète sans nom ni carte (Tau) : dessinée, pas cliquable.
+                group = svgElement('g', {}, 'map-body');
+                group.appendChild(svgElement('circle', { cx: x, cy: y, r: MAP_PLANET_BODY }, 'map-planet__body'));
             } else if (kind === 'hub') {
                 group = svgElement('g', {}, 'map-hub' + matchClass(nameMatches(name)));
                 group.appendChild(svgElement('circle', { cx: x, cy: y, r: 6 }, 'map-hub__dot'));
@@ -2902,7 +3136,7 @@
                 var selected = state.map.node !== null && mapKey(state.map.node) === mapKey(name);
                 group = svgButton('map-node' + (entry ? '' : ' map-node--empty') + (selected ? ' is-selected' : '')
                     + matchClass(nodeMatches(regionName, name)),
-                    name + (entry ? ', show its drop tables' : ', no drop table'), { 'map-node': name });
+                    displayName(name) + (entry ? ', show its drop tables' : ', no drop table'), { 'map-node': name });
                 group.appendChild(svgElement('circle', { cx: x, cy: y, r: 22 }, 'map-node__halo'));
                 group.appendChild(diamond(x, y, 16, 'map-node__shape'));
                 group.appendChild(svgLabel(name, x + 20, y + 8));
@@ -2917,12 +3151,16 @@
     // Bouton « + » en haut à droite de la vue système : il ouvre la liste des
     // régions sans carte. Chaque ligne porte data-map-region, comme les
     // planètes, et passe donc par handleMapAction.
+    var menuRegion = null;      // région affichée au dernier rendu du menu
+
     function renderMapRegions() {
         var extra = mapRegionList().extra;
-        elements.mapRegions.hidden = state.map.region !== null || extra.length === 0;
-        if (elements.mapRegions.hidden) {
+        // Toujours affiché ; le menu se ferme quand on change de région.
+        elements.mapRegions.hidden = extra.length === 0;
+        if (elements.mapRegions.hidden || state.map.region !== menuRegion) {
             setMapRegionsMenu(false);
         }
+        menuRegion = state.map.region;
         clear(elements.mapRegionsList);
         var searching = mapSearching();
         extra.forEach(function (name) {
@@ -2968,10 +3206,14 @@
         if (names.length === 0) {
             return;
         }
-        var cards = !region && MAP_CARD_REGIONS.indexOf(mapKey(state.map.region || '')) !== -1;
-        elements.mapOffchart.classList.toggle('map-offchart--cards', cards);
+        var grouped = region && region.cards && typeof region.cards === 'object';
+        var cards = grouped || (!region && MAP_CARD_REGIONS.indexOf(mapKey(state.map.region || '')) !== -1);
+        elements.mapOffchart.classList.toggle('map-offchart--cards', !!cards);
         if (cards) {
-            renderMapCards(names);
+            // Cartes définies dans starchart.js : dans leur ordre.
+            renderMapCards(grouped ? Object.keys(region.cards).filter(function (card) {
+                return !!entry && !!entry.nodes[mapKey(card)];
+            }) : names);
             return;
         }
         elements.mapOffchart.appendChild(createElement('p', 'map-offchart__title',
@@ -3001,7 +3243,7 @@
         var header = createElement('div', 'map-node-card__header');
         var title = createElement('h2', null, state.map.region === EVENTS_REGION
             ? 'Event: ' + state.map.node
-            : state.map.region === OTHER_REGION ? state.map.node : state.map.region + '/' + state.map.node);
+            : state.map.region === OTHER_REGION ? state.map.node : state.map.region + '/' + displayName(state.map.node));
         header.appendChild(title);
         card.appendChild(header);
         if (mapIndex === null) {
@@ -3011,6 +3253,12 @@
         }
         if (!entry) {
             var places = chartRegion(state.map.region);
+            if (places && typeof places.upcoming === 'string') {
+                card.appendChild(renderState('Not released yet',
+                    'This region arrives on ' + places.upcoming + '. Its drop tables will appear once they are published.'));
+                elements.mapDetails.appendChild(card);
+                return;
+            }
             card.appendChild(places && places.places === true
                 ? renderState('No drop table for this place',
                     'The official drop tables list no reward for the mission played here.')
@@ -3023,7 +3271,8 @@
         // nom complet du node (« Mars/Martialis (Defense) »).
         var category = missionCategory();
         // Une table par variante du node : la colonne Mission y serait redondante.
-        var columns = category.columns.filter(function (column) {
+        // Un monde ouvert porte ses propres colonnes (Stage, Reward...).
+        var columns = entry.columns || category.columns.filter(function (column) {
             return column.key !== 'Source';
         });
         entry.order.forEach(function (source) {
@@ -3040,8 +3289,9 @@
         elements.mapBackLabel.textContent = parentRegion(region) || 'Solar system';
         elements.mapTitle.textContent = region === null ? 'Solar system' : region;
         // Badge à la teinte de la planète ; neutre pour une région sans teinte.
-        elements.mapTitle.className = 'map-heading__title' + (region === null
-            ? '' : ' badge badge--tone ' + planetToneClass(region));
+        // Vue système : badge à la couleur du soleil (doré ; cyan pour Tau).
+        elements.mapTitle.className = 'map-heading__title badge badge--tone '
+            + (region === null ? 'sun-tone' : planetToneClass(region));
         var withLoot = renderMapCanvas(region);
         var entry = indexedRegion(region);
         if (mapIndex === null) {
@@ -3052,7 +3302,7 @@
             var total = entry ? Object.keys(entry.nodes).length : 0;
             elements.mapLegend.textContent = mapSearching()
                 ? missionCountLabel(region, total)
-                : chartRegion(region)
+                : chartRegion(region) && !chartRegion(region).cards
                     ? withLoot + ' nodes with drop tables on the chart, ' + total + ' in total'
                     : total + (total === 1 ? ' mission' : ' missions');
         }
@@ -3071,15 +3321,28 @@
     // Une carte par mission : cadre doré et nom sur deux lignes sous le
     // cadre (« RECALL: » puis « HUNHULLUS »), comme dans le jeu.
     function renderMapCards(names) {
-        var row = createElement('div', 'map-cards');
+        var theme = MAP_CARD_THEMES[mapKey(state.map.region || '')] || null;
+        // Thème d'une carte précise (Isleweaver), défini dans starchart.js.
+        var chartEntry = chartRegion(state.map.region);
+        var cardThemes = chartEntry && chartEntry.cardThemes && typeof chartEntry.cardThemes === 'object'
+            ? chartEntry.cardThemes : {};
+        var row = createElement('div', 'map-cards' + (theme ? ' map-cards--' + theme : ''));
         names.forEach(function (name) {
             var selected = state.map.node !== null && mapKey(state.map.node) === mapKey(name);
-            var button = createElement('button', 'map-cardnode' + (selected ? ' is-selected' : '')
+            var cardTheme = typeof cardThemes[name] === 'string' && /^[a-z0-9-]+$/.test(cardThemes[name])
+                ? ' map-cardnode--' + cardThemes[name] : '';
+            var button = createElement('button', 'map-cardnode' + cardTheme + (selected ? ' is-selected' : '')
                 + matchClass(nodeMatches(state.map.region, name)));
             button.type = 'button';
             button.setAttribute('data-map-node', name);
             var frame = createElement('span', 'map-cardnode__frame');
-            frame.appendChild(createElement('span', 'map-cardnode__mark'));
+            if (theme === 'tau') {
+                // Grand et petit soleil, comme dans le ciel de Tau.
+                frame.appendChild(createElement('span', 'map-cardnode__sun'));
+                frame.appendChild(createElement('span', 'map-cardnode__sun map-cardnode__sun--small'));
+            } else {
+                frame.appendChild(createElement('span', 'map-cardnode__mark'));
+            }
             button.appendChild(frame);
             var label = createElement('span', 'map-cardnode__label');
             var split = name.indexOf(': ');
@@ -3167,6 +3430,8 @@
         });
         elements.mapRegions.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && !elements.mapRegionsMenu.hidden) {
+                // Traité ici : la touche ne fait pas aussi reculer la carte.
+                event.preventDefault();
                 setMapRegionsMenu(false);
                 elements.mapRegionsToggle.focus();
             }
@@ -3265,7 +3530,21 @@
 
     // --- Chargement --------------------------------------------------------
 
+    // Voile du premier chargement : toute la page est inerte (ni clic ni
+    // clavier) tant que les données ne sont pas arrivées.
+    function setBooting(booting) {
+        elements.boot.hidden = !booting;
+        document.body.setAttribute('aria-busy', booting ? 'true' : 'false');
+        ['.skip-link', '.site-header', 'main'].forEach(function (selector) {
+            var element = document.querySelector(selector);
+            if (element) {
+                element.inert = booting;
+            }
+        });
+    }
+
     function load() {
+        setBooting(true);
         renderLoading();
         window.fetch(DATA_URL)
             .then(function (response) {
@@ -3288,9 +3567,11 @@
                 readUrl();
                 render();
                 showView(state.view, true);
+                setBooting(false);
             })
             .catch(function (error) {
                 console.error('Error while loading data:', error);
+                setBooting(false);
                 renderLoadError();
             });
     }
@@ -3379,6 +3660,16 @@
                 event.preventDefault();
                 showView('search');
                 elements.search.focus();
+            }
+            // Échap ou Retour arrière sur la carte : comme le bouton retour
+            // (Perita -> Tau -> Solar system). Pas pendant une saisie, un
+            // dialogue ou avec le menu des régions ouvert.
+            if ((event.key === 'Escape' || event.key === 'Backspace') && !typing && !event.defaultPrevented
+                && !event.ctrlKey && !event.metaKey && !event.altKey
+                && state.view === 'map' && state.map.region !== null && elements.mapRegionsMenu.hidden
+                && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.changesDialog.open && !elements.settingsDialog.open) {
+                event.preventDefault();
+                selectMapRegion(parentRegion(state.map.region));
             }
         });
 
