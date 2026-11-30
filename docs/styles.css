@@ -2692,7 +2692,13 @@ tr:hover .track:not(.track--on) .track__button,
         0 0 4px var(--star-glow);
 }
 
-/* Carte Isleweaver (Duviri) : cadre doré, intérieur rose comme en jeu. */
+/* Carte Isleweaver (Duviri) : toute la carte au thème rose. --primary devient
+   le rose pour le cadre, le libellé, le kicker et l'état sélectionné ; le fond
+   garde un dégradé léger, rose en haut, avec un halo clair au centre. */
+.map-cardnode--isleweaver {
+    --primary: var(--isleweaver-glow);
+}
+
 .map-cardnode--isleweaver .map-cardnode__frame {
     background:
         radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--isleweaver-glow) 55%, transparent), transparent 60%),

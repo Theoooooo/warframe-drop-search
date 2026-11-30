@@ -839,7 +839,7 @@ window.STARCHART = {
                 ["??? #1", "mission", 739, 429],
                 ["??? #2", "mission", 699, 525],
                 ["??? #3", "mission", 695, 609],
-                ["World-Seeder Oasis", "hub", 962, 537],
+                ["World-Seeder Oasis", "hub", 963, 580],
                 ["??? #4", "mission", 1185, 426],
                 ["??? #5", "mission", 1227, 524],
                 ["??? #6", "mission", 1231, 609]

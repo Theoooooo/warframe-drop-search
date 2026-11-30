@@ -155,11 +155,11 @@ Les mondes ouverts de la carte affichent leurs tables de primes, et le retour à
 - Un clic sur Cambion Drift (Deimos) affiche les tables de primes de Cambion Drift.
 - Les vues planète affichent en fond les orbites en pointillés de la vue système, avec la courbure qu'elles auraient si l'on zoomait sur la planète ; l'orbite de la planète passe par son centre.
 - La vue Duviri affiche trois cartes : Isleweaver (Duviri Murmur Invasion Rewards), The Circuit (tous les tiers Duviri/Endless et Duviri/The Circuit) et Full Experience (Duviri Full Experience et Duviri Static Undercroft Portal). Les récompenses répétées du Circuit et la source « Duviri Circuit » n'y figurent pas et restent trouvables dans la vue Search.
-- La carte Isleweaver de Duviri a un intérieur rose, comme dans le jeu (clé `cardThemes` de `docs/starchart.js`).
+- La carte Isleweaver de Duviri prend entièrement le thème rose du jeu : intérieur, cadre, titre et état sélectionné (clé `cardThemes` de `docs/starchart.js`).
 - Nouvelle région Descendia (menu « Other regions ») : une carte The Descendia regroupe toutes les tables « The Descendia: … » de Dynamic Location Rewards (récompenses communes à rares, arcanes Infernum, Steel Essence, Roathe).
 - Les cartes de la Dark Refractory (missions de The Perita Rebellion) prennent les couleurs du système Tau et affichent son double soleil.
 - La carte de Zariman dessine en fond la silhouette du vaisseau, relevée sur une capture du jeu.
-- Aperçu du système Tau (extension annoncée pour le 9 décembre 2026), ouvert depuis « Other regions » : vue système avec ses deux soleils, le relais Natahgasa, Perita, Fornax et deux planètes sans nom pas encore accessibles, carte de Perita (hub World-Seeder Oasis) et de Fornax (triangle, hubs Lastbloom Lounge et Manifold 90-8F), relevées sur les images du Devstream 199. Les missions encore inconnues s'affichent « ??? » et un clic indique que la région n'est pas encore sortie.
+- Aperçu du système Tau (extension annoncée pour le 9 décembre 2026), ouvert depuis « Other regions » : vue système avec ses deux soleils, le relais Natahgasa, Perita, Fornax et deux planètes sans nom pas encore accessibles, carte de Perita (hub World-Seeder Oasis au centre de la planète) et de Fornax (triangle, hubs Lastbloom Lounge et Manifold 90-8F), relevées sur les images du Devstream 199. Les missions encore inconnues s'affichent « ??? » et un clic indique que la région n'est pas encore sortie.
 - Des tests vérifient que chaque monde ouvert pointe vers une catégorie de primes existante et que les lieux de vie restent non cliquables.
 
 ### Modifié
