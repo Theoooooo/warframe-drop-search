@@ -6,6 +6,11 @@
 // si les deux divergent.
 window.APP_VERSIONS = [
     {
+        version: '0.6.0',
+        date: '2026-11-30',
+        summary: 'Map: Plains of Eidolon, Orb Vallis and Cambion Drift show their bounty reward tables. Planet views show the dotted solar system orbits behind them, curved as if zoomed in. The Zariman and Kuva Fortress maps show the ship outline; the Kuva Fortress moves to the top left of the solar system, as in the game. Duviri shows three cards: Isleweaver (fully pink), The Circuit and Full Experience. New Descendia region with four red cards: Rewards, Infernum 6 and 13, Infernum 20 and Roathe. Dark Refractory cards take the Tau colours and twin suns. Preview of the Tau system (due 9 December) from Other regions, with its two suns, the Natahgasa relay and Perita (World-Seeder Oasis at its centre) and Fornax maps; unknown missions show as ???. Settlements (Cetus, Fortuna, Necralisk, Sanctum Anatomica, Iron Wake, E Prime, Yuvan Peak) are no longer clickable, Chrysalith is a hub too. Jordas Golem and Mutalist Alad V (Eris) show their assassination tables, and the back button stands out more.'
+    },
+    {
         version: '0.5.0',
         date: '2026-11-28',
         summary: 'Map view: the Star Chart redrawn from the game, with Search and Map tabs sharing one search bar that highlights matching planets and missions. Click a node to see its drop tables. Railjack, Höllvania, Sanctuary, the Dark Refractory and Duviri have their own maps.'

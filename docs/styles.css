@@ -63,6 +63,15 @@
     --planet-void: #e8e4c0;
     --planet-kuva-fortress: #f07f6a;
     --planet-zariman: #5fe0e0;
+    --planet-tau: var(--star-glow);   /* halo des soleils de Tau */
+    --star-core: #eef9ff;
+    --star-glow: #5fd4f0;
+    --isleweaver-glow: #f4a3b8;
+    --isleweaver-deep: #8e1f38;
+    --descendia-glow: #f26a5c;
+    --descendia-deep: #8a1414;
+    --planet-perita: #8fc98a;
+    --planet-fornax: #8fa3c8;
 }
 
 :root[data-theme="light"] {
@@ -116,6 +125,15 @@
     --planet-void: #6e6a3a;
     --planet-kuva-fortress: #a52a1a;
     --planet-zariman: #0b7478;
+    --planet-tau: var(--star-glow);   /* halo des soleils de Tau */
+    --star-core: #d8f3fc;
+    --star-glow: #1592b8;
+    --isleweaver-glow: #c2405e;
+    --isleweaver-deep: #7a1830;
+    --descendia-glow: #c8261c;
+    --descendia-deep: #7a0e0e;
+    --planet-perita: #3f7a3a;
+    --planet-fornax: #3d5480;
 }
 
 *,
@@ -904,6 +922,27 @@ a {
     border-top-color: var(--primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+}
+
+/* Voile du premier chargement, au-dessus de toute la page. */
+.boot {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    background: color-mix(in srgb, var(--background) 82%, transparent);
+    backdrop-filter: blur(3px);
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+    cursor: progress;
+}
+
+.boot[hidden] {
+    display: none;
 }
 
 @keyframes spin {
@@ -2039,16 +2078,34 @@ tr:hover .track:not(.track--on) .track__button,
 
 /* --- Carte -------------------------------------------------------------- */
 
+/* Pas d'overflow: hidden, qui couperait le menu « Other regions » : les
+   coins arrondis sont portés par l'en-tête et par le bas de la carte. */
 .map-card {
     margin-top: 1.25rem;   /* même écart que le résumé de la vue Search */
     padding: 0;
-    overflow: hidden;
+}
+
+.map-card > .map-heading {
+    border-radius: calc(var(--radius) + 0.25rem) calc(var(--radius) + 0.25rem) 0 0;
+}
+
+.map-card > .map-scroll:last-child,
+.map-card > .map-scroll:has(+ .map-offchart[hidden]),
+.map-card > .map-offchart {
+    border-radius: 0 0 calc(var(--radius) + 0.25rem) calc(var(--radius) + 0.25rem);
+}
+
+/* Haut à droite : retour juste à gauche de « Other regions ». */
+.map-heading__actions {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: start;
+    gap: 0.5rem;
 }
 
 .map-regions {
     position: relative;
-    grid-column: 3;
-    justify-self: end;   /* toujours en haut à droite */
 }
 
 /* Bouton « + Other regions », de la hauteur du badge du nom de la région. */
@@ -2088,6 +2145,7 @@ tr:hover .track:not(.track--on) .track__button,
     left: auto;
     right: 0;
     min-width: 13rem;
+    z-index: 30;   /* au-dessus de la carte et de ses tables */
 }
 
 .map-regions__menu[hidden] {
@@ -2107,7 +2165,7 @@ tr:hover .track:not(.track--on) .track__button,
 }
 
 /* Nom de la région, au-dessus de la carte : il ne recouvre rien. */
-/* Ligne en haut de la carte : retour à gauche, nom au centre, régions à
+/* Ligne en haut de la carte : nom au centre, retour et régions à
    droite. Les colonnes latérales sont égales pour garder le nom centré. */
 .map-heading {
     display: grid;
@@ -2120,12 +2178,18 @@ tr:hover .track:not(.track--on) .track__button,
 
 /* Mêmes mesures que le badge du nom de la région, à sa gauche. */
 .map-heading .chip--back {
-    grid-column: 1;
-    justify-self: start;
     padding: 0.125rem 0.875rem 0.125rem 0.625rem;
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.5;
+    /* Contraste franc : couleur primaire au lieu de la bordure grise. */
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 14%, transparent);
+    color: var(--primary);
+}
+
+.map-heading .chip--back:hover {
+    background: color-mix(in srgb, var(--primary) 24%, transparent);
 }
 
 .map-heading .chip--back .icon {
@@ -2206,6 +2270,8 @@ tr:hover .track:not(.track--on) .track__button,
     text-anchor: middle;
 }
 
+/* Si un letter-spacing change ici ou sur .map-label, ajuster
+   CENTERED_LABEL_SHIFT dans script.js (moitié de l'espacement). */
 .map-label--planet {
     font-size: 22px;
     letter-spacing: 0.12em;
@@ -2338,6 +2404,10 @@ tr:hover .track:not(.track--on) .track__button,
 .planet-void { --tone: var(--planet-void); }
 .planet-kuva-fortress { --tone: var(--planet-kuva-fortress); }
 .planet-zariman { --tone: var(--planet-zariman); }
+.planet-tau { --tone: var(--planet-tau); }
+.sun-tone { --tone: var(--primary); }
+.planet-perita { --tone: var(--planet-perita); }
+.planet-fornax { --tone: var(--planet-fornax); }
 
 /* Navigation : « Solar system » puis les régions sans carte */
 
@@ -2351,9 +2421,26 @@ tr:hover .track:not(.track--on) .track__button,
     opacity: 0.45;
 }
 
+/* Soleil : cœur clair, bordure et halo à la teinte dorée du site. */
 .map-sun {
-    fill: var(--primary);
-    opacity: 0.6;
+    fill: color-mix(in srgb, var(--primary) 35%, #fffbea);
+    stroke: var(--primary);
+    stroke-width: 3;
+    filter: drop-shadow(0 0 14px var(--primary)) drop-shadow(0 0 5px var(--primary));
+}
+
+/* Soleils de Tau : cœur blanc bleuté, halo cyan comme dans le jeu. */
+.map-sun--star {
+    fill: var(--star-core);
+    stroke: var(--star-glow);
+    filter: drop-shadow(0 0 18px var(--star-glow)) drop-shadow(0 0 6px var(--star-glow));
+}
+
+/* Planète sans nom ni carte (Tau) : grisée, pas cliquable. */
+.map-body .map-planet__body {
+    fill: color-mix(in srgb, var(--muted-foreground) 14%, var(--background));
+    stroke: var(--muted-foreground);
+    opacity: 0.55;
 }
 
 /* Sphère de la planète derrière ses nodes, à sa teinte. */
@@ -2361,6 +2448,10 @@ tr:hover .track:not(.track--on) .track__button,
     fill: color-mix(in srgb, var(--tone, var(--muted-foreground)) 16%, transparent);
     stroke: color-mix(in srgb, var(--tone, var(--muted-foreground)) 45%, transparent);
     stroke-width: 2;
+}
+
+.map-hull {
+    stroke-linejoin: round;
 }
 
 .chip {
@@ -2568,6 +2659,75 @@ tr:hover .track:not(.track--on) .track__button,
 
 .map-cardnode.is-dimmed {
     opacity: 0.3;
+}
+
+/* Cartes au thème de Tau (Dark Refractory) : --primary devient le cyan des
+   soleils de Tau pour toutes les règles des cartes ci-dessus. */
+.map-cards--tau {
+    --primary: var(--star-glow);
+}
+
+.map-cards--tau .map-cardnode__frame {
+    background:
+        radial-gradient(ellipse at 50% 32%, color-mix(in srgb, var(--star-glow) 30%, transparent), transparent 62%),
+        linear-gradient(180deg, color-mix(in srgb, var(--star-glow) 14%, var(--card)), var(--card));
+}
+
+.map-cardnode__sun {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid var(--star-glow);
+    border-radius: 50%;
+    background: var(--star-core);
+    box-shadow: 0 0 22px 6px color-mix(in srgb, var(--star-glow) 70%, transparent),
+        0 0 6px var(--star-glow);
+    transform: translate(-50%, -50%);
+}
+
+.map-cardnode__sun--small {
+    top: 52%;
+    left: 72%;
+    width: 1.5rem;
+    height: 1.5rem;
+    box-shadow: 0 0 12px 3px color-mix(in srgb, var(--star-glow) 70%, transparent),
+        0 0 4px var(--star-glow);
+}
+
+/* Cartes à thème (clé « cardThemes » de starchart.js) : chaque thème donne
+   sa lueur et sa teinte foncée, les règles communes font le reste. --primary
+   prend la lueur pour le cadre, le libellé, le kicker et l'état sélectionné ;
+   le fond garde un dégradé léger avec un halo clair au centre.
+   Isleweaver (Duviri) en rose, The Descendia en rouge. */
+.map-cardnode--isleweaver {
+    --card-theme-glow: var(--isleweaver-glow);
+    --card-theme-deep: var(--isleweaver-deep);
+}
+
+.map-cardnode--descendia {
+    --card-theme-glow: var(--descendia-glow);
+    --card-theme-deep: var(--descendia-deep);
+}
+
+.map-cardnode--isleweaver,
+.map-cardnode--descendia {
+    --primary: var(--card-theme-glow);
+}
+
+.map-cardnode--isleweaver .map-cardnode__frame,
+.map-cardnode--descendia .map-cardnode__frame {
+    background:
+        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--card-theme-glow) 55%, transparent), transparent 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--card-theme-deep) 22%, var(--card)), var(--card));
+}
+
+.map-cardnode--isleweaver .map-cardnode__mark,
+.map-cardnode--descendia .map-cardnode__mark {
+    border-color: var(--card-theme-glow);
+    background: color-mix(in srgb, var(--card-theme-glow) 35%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--card-theme-glow) 60%, transparent);
 }
 
 /* Tables du node choisi */

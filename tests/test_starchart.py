@@ -50,7 +50,7 @@ class StarchartFileTest(unittest.TestCase):
                 # Une vue système (System, Railjack) montre des planètes, et
                 # Railjack aussi un hub (Dry Dock).
                 system = region == SYSTEM or data.get("system")
-                expected = {"planet"} if region == SYSTEM else {"planet", "hub"} if system else KINDS
+                expected = {"planet"} if region == SYSTEM else {"planet", "hub", "body"} if system else KINDS
                 self.assertIn(kind, expected, f"{region}/{name}")
                 self.assertTrue(name.strip() == name and name, f"{region}: bad name {name!r}")
                 self.assertTrue(0 <= x <= SCREEN[0] and 0 <= y <= SCREEN[1], f"{region}/{name} off screen")
@@ -85,6 +85,66 @@ class StarchartFileTest(unittest.TestCase):
                     self.assertTrue(0 <= x <= SCREEN[0] and 0 <= y <= SCREEN[1], f"{region}: road off screen")
         self.assertTrue(found, "no road to check")
 
+    def test_hulls_are_polygons_on_screen(self):
+        hulls = {r: v["hull"] for r, v in self.planets.items() if "hull" in v}
+        self.assertIn("Zariman", hulls, "no hull to check")
+        for region, hull in hulls.items():
+            self.assertGreaterEqual(len(hull), 3, f"{region}: hull is not a polygon")
+            for x, y in hull:
+                self.assertTrue(0 <= x <= SCREEN[0] and 0 <= y <= SCREEN[1], f"{region}: hull off screen")
+
+    def test_ring_missions_sit_on_the_ring_inside_the_sphere(self):
+        # « ring » : les arcs entre missions suivent ce cercle ; une mission
+        # hors du cercle casserait le tracé.
+        rings = {r: v for r, v in self.planets.items() if "ring" in v}
+        self.assertIn("Perita", rings, "no ring to check")
+        for region, data in rings.items():
+            x0, y0, radius = data["planet"]
+            self.assertLess(data["ring"], radius, f"{region}: ring outside the sphere")
+            for name, kind, x, y in data["nodes"]:
+                if kind == "mission":
+                    distance = ((x - x0) ** 2 + (y - y0) ** 2) ** 0.5
+                    self.assertAlmostEqual(distance, data["ring"], delta=1.5, msg=f"{region}/{name} off the ring")
+
+    def test_cards_gather_existing_sources(self):
+        # « cards » : chaque préfixe doit retrouver au moins une source des
+        # données, sinon la carte s'afficherait vide.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        sources = {str(r.get("Source", "")).lower() for c in data_file.values()
+                   if isinstance(c, list) for r in c if isinstance(r, dict)}
+        cards = {r: v["cards"] for r, v in self.planets.items() if "cards" in v}
+        self.assertEqual(list(cards.get("Duviri", {})), ["Isleweaver", "The Circuit", "Full Experience"])
+        self.assertEqual(list(cards.get("Descendia", {})), ["Rewards", "Infernum 6 and 13", "Infernum 20", "Roathe"])
+        # « cardThemes » : chaque thème vise une carte existante, avec un nom
+        # de classe CSS valide.
+        css = (Path(__file__).resolve().parent.parent / "docs" / "styles.css").read_text(encoding="utf-8")
+        for region, data in self.planets.items():
+            for card, theme in data.get("cardThemes", {}).items():
+                self.assertIn(card, data.get("cards", {}), f"{region}: theme for unknown card {card}")
+                self.assertRegex(theme, r"^[a-z0-9-]+$", f"{region}/{card}: bad theme {theme}")
+                # Un thème sans règle CSS laisserait la carte sans thème.
+                self.assertIn(f".map-cardnode--{theme} ", css, f"{region}/{card}: no CSS for theme {theme}")
+        self.assertEqual(self.planets["Duviri"].get("cardThemes"), {"Isleweaver": "isleweaver"})
+        self.assertEqual(set(self.planets["Descendia"].get("cardThemes", {}).values()), {"descendia"})
+        self.assertEqual(set(self.planets["Descendia"]["cardThemes"]), set(cards["Descendia"]))
+        # « noRotation » ne doit masquer aucune rotation réelle.
+        for region, data in self.planets.items():
+            if not data.get("noRotation"):
+                continue
+            prefixes = [p.lower() for group in data.get("cards", {}).values() for p in group]
+            rotations = {str(r.get("Rotation")) for c in data_file.values() if isinstance(c, list)
+                         for r in c if isinstance(r, dict)
+                         and any(str(r.get("Source", "")).lower().startswith(p) for p in prefixes)}
+            self.assertTrue(rotations, f"{region}: no row to check")
+            self.assertEqual(rotations, {"no_rotation"}, f"{region}: hides real rotations")
+        for region, groups in cards.items():
+            self.assertEqual(self.planets[region]["nodes"], [], f"{region}: cards and nodes together")
+            for card, prefixes in groups.items():
+                self.assertTrue(prefixes, f"{region}/{card}: no source")
+                for prefix in prefixes:
+                    self.assertTrue(any(s.startswith(prefix.lower()) for s in sources),
+                                    f"{region}/{card}: no source starts with {prefix!r}")
+
     def test_planet_spheres_are_on_screen(self):
         for region, data in self.planets.items():
             if "planet" not in data:
@@ -116,6 +176,25 @@ class StarchartFileTest(unittest.TestCase):
                     if kind == "planet":
                         self.assertEqual(children.get(name), region, f"{region}/{name} has no map with this parent")
 
+    def test_descendia_cards_split_every_table_exactly_once(self):
+        # Une carte par catégorie de loot : chaque table « The Descendia: »
+        # des données tombe dans une carte et une seule (ni perdue, ni en
+        # double), et chaque carte reçoit au moins une table.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        sources = {str(r.get("Source", "")) for c in data_file.values()
+                   if isinstance(c, list) for r in c if isinstance(r, dict)}
+        tables = sorted(s for s in sources if s.lower().startswith("the descendia:"))
+        self.assertGreater(len(tables), 1, "no Descendia table to check")
+        cards = self.planets["Descendia"]["cards"]
+        used = {card: 0 for card in cards}
+        for table in tables:
+            hits = [card for card, prefixes in cards.items()
+                    if any(table.lower().startswith(p.lower()) for p in prefixes)]
+            self.assertEqual(len(hits), 1, f"{table} lands in {hits}")
+            used[hits[0]] += 1
+        for card, count in used.items():
+            self.assertGreater(count, 0, f"Descendia/{card} gets no table")
+
     def test_offchart_missions_match_a_drop_table(self):
         # Une région hors carte n'a que ses noms pour retrouver ses tables :
         # chaque mission doit correspondre à une source « Région/Nom (Type) ».
@@ -130,7 +209,9 @@ class StarchartFileTest(unittest.TestCase):
             region, _, rest = row["Source"].partition("/")
             node = re.sub(r"\s*\([^)]*\)\s*$", "", re.sub(r" Extra$", "", rest))
             sources.add((region.lower(), node.lower()))
-        offchart = {r: v for r, v in self.planets.items() if v.get("offchart")}
+        # Une région pas encore sortie (Tau) n'a pas de table : voir
+        # test_upcoming_regions_are_dated_and_unknown_names_are_placeholders.
+        offchart = {r: v for r, v in self.planets.items() if v.get("offchart") and "upcoming" not in v}
         self.assertTrue(offchart, "no offchart region to check")
         for region, data in offchart.items():
             source = data.get("source", region).lower()
@@ -153,6 +234,78 @@ class StarchartFileTest(unittest.TestCase):
             else:
                 for name in missions:
                     self.assertTrue(name in matched, f"{region}/{name} has no drop table")
+
+    def test_bounties_link_a_clickable_node_to_an_existing_category(self):
+        # « bounties » : le monde ouvert doit être un node cliquable de sa
+        # région et la catégorie doit exister dans les données, sinon le node
+        # s'afficherait sans table.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        categories = {name.rstrip(":") for name in data_file}
+        expected = {
+            ("Earth", "Plains of Eidolon"): "Cetus Bounty Rewards",
+            ("Venus", "Orb Vallis"): "Orb Vallis Bounty Rewards",
+            ("Deimos", "Cambion Drift"): "Cambion Drift Bounty Rewards",
+        }
+        found = {}
+        for region, data in self.planets.items():
+            kinds = {n[0]: n[1] for n in data["nodes"]}
+            for place, category in data.get("bounties", {}).items():
+                self.assertEqual(kinds.get(place), "mission", f"{region}/{place} is not clickable")
+                self.assertIn(category, categories, f"{region}/{place}: unknown category {category}")
+                self.assertTrue(data_file[category + ":"], f"{category} has no row")
+                found[(region, place)] = category
+        self.assertEqual(found, expected)
+        # Une catégorie n'est rattachée qu'à un seul lieu.
+        self.assertEqual(len(set(found.values())), len(found))
+
+    def test_settlements_are_not_clickable(self):
+        # Hubs et lieux sans table propre : un clic n'y montrerait rien.
+        settlements = {
+            "Earth": ["Cetus", "Iron Wake", "E Prime", "Yuvan Peak"],
+            "Venus": ["Fortuna"],
+            "Deimos": ["Necralisk", "Sanctum Anatomica"],
+        }
+        for region, names in settlements.items():
+            kinds = {n[0]: n[1] for n in self.planets[region]["nodes"]}
+            for name in names:
+                self.assertEqual(kinds.get(name), "hub", f"{region}/{name} should be a hub")
+
+    def test_upcoming_regions_are_dated_and_unknown_names_are_placeholders(self):
+        # « upcoming » exempte une région du contrôle des tables : il doit
+        # rester une vraie date, et les noms inconnus « ??? » n'existent que
+        # dans ces régions (sinon un node sans table passerait inaperçu).
+        upcoming = {r: v for r, v in self.planets.items() if "upcoming" in v}
+        self.assertEqual(set(upcoming), {"Tau", "Perita", "Fornax"})
+        for region, data in upcoming.items():
+            self.assertRegex(data["upcoming"], r"^\d{4}-\d{2}-\d{2}$", f"{region}: bad date")
+            parent = data.get("parent")
+            if parent is not None:
+                self.assertIn("upcoming", self.planets[parent], f"{region}: released parent {parent}")
+        for region, data in self.planets.items():
+            for name, *_rest in data["nodes"]:
+                if name.startswith("???"):
+                    self.assertIn("upcoming", data, f"{region}/{name}: placeholder outside an upcoming region")
+                    self.assertRegex(name, r"^\?\?\?( #\d+)?$", f"{region}: bad placeholder {name}")
+
+    def test_system_suns_are_on_screen(self):
+        found = False
+        for region, data in self.regions.items():
+            for x, y, radius in data.get("suns", []):
+                found = True
+                self.assertTrue(data.get("system"), f"{region}: sun outside a system view")
+                self.assertTrue(0 <= x <= SCREEN[0] and 0 <= y <= SCREEN[1], f"{region}: sun off screen")
+                self.assertGreater(radius, 0, f"{region}: sun without size")
+        self.assertTrue(found, "no sun to check")
+
+    def test_bodies_are_unnamed_and_only_in_system_views(self):
+        # Une planète décorative n'a ni carte ni nom : « ??? #n », dans une
+        # vue système.
+        for region, data in self.planets.items():
+            for name, kind, _x, _y in data["nodes"]:
+                if kind == "body":
+                    self.assertTrue(data.get("system"), f"{region}/{name}: body outside a system view")
+                    self.assertNotIn(name, self.planets, f"{region}/{name}: body with a map")
+                    self.assertTrue(name.startswith("???"), f"{region}/{name}: named body")
 
     def test_gates_lead_to_a_region_that_has_the_return_gate(self):
         for region, data in self.planets.items():

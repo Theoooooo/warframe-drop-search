@@ -2,8 +2,9 @@
 // Coordinates are screen pixels of each planet view. Node kinds:
 //   mission  : a node of the Star Chart, linked to its drop tables by name
 //   junction : the gate to another region, named after that region
-//   hub      : a relay, open world or settlement without its own drop table
+//   hub      : a relay or settlement without its own drop table, not clickable
 //   planet   : an entry of the solar system view
+//   body     : a planet drawn in a system view, without name nor map (Tau)
 // "planet" (optional) is the sphere drawn behind a planet view: [x, y, radius].
 // Links join two names of the same region; a junction is named after its target.
 // "offchart": true marks a region drawn here but reached from the "+" menu
@@ -13,6 +14,26 @@
 // "places": true marks nodes named after places rather than drop tables (the
 // districts of Höllvania). "tables" gives the drop tables played in each place,
 // by their name in the official tables: {"Rhu Manor": ["Exterminate: Techrot"], "Verhvod District": ["Faceoff: Squad VS Squad"], "Lower Verhvod": ["Faceoff: Single Squad"]}.
+// "bounties" links an open world to a bounty category of the official tables,
+// by its name without the trailing colon: {"Orb Vallis": "Orb Vallis Bounty Rewards"}.
+// The node must be a "mission" to be clickable; its settlement stays a "hub".
+// "hull" (optional) is the outline of a ship drawn behind the nodes instead of
+// a sphere, as a polygon of [x, y] points (the Zariman).
+// "upcoming" (a date) marks content not released yet (Tau): its nodes have no
+// drop table so far. Unknown names are "???", made unique with " #n", a suffix
+// the site hides. "suns" ([x, y, radius] each) replaces the sun of a system
+// view; the orbits turn around the first one.
+// "ring" (a radius) is a circle centred on the sphere where the missions sit:
+// links between two missions follow it as arcs, links to a hub stay straight
+// (Perita).
+// "cards" replaces the missions of a region with cards, in this order; each
+// card lists the prefixes of the sources it gathers, in any category:
+// {"The Circuit": ["Duviri/Endless: Tier ", "Duviri/The Circuit"]} (Duviri).
+// "cardThemes" gives one card its own look: {"Isleweaver": "isleweaver"}
+// adds the class map-cardnode--isleweaver (styles.css).
+// "noRotation": true hides the Rotation column of the card tables of a region
+// whose sources have no rotation (Descendia).
+// "centered": true frames the view symmetrically around its sphere or hull.
 // "system": true draws a region like the solar system view (Railjack).
 // "parent" is the region the back button returns to (a Proxima -> Railjack).
 // "source" is the region of the drop tables when it differs from the name:
@@ -36,7 +57,7 @@ window.STARCHART = {
                 ["Pluto", "planet", 1600, 535],
                 ["Mercury", "planet", 848, 638],
                 ["Venus", "planet", 1045, 718],
-                ["Kuva Fortress", "planet", 1258, 730],
+                ["Kuva Fortress", "planet", 545, 350],
                 ["Saturn", "planet", 690, 800],
                 ["Neptune", "planet", 1395, 840],
                 ["Uranus", "planet", 955, 920]
@@ -46,11 +67,12 @@ window.STARCHART = {
             ]
         },
         "Zariman": {
+            "hull": [[821,195], [883,200], [950,235], [1012,295], [1055,360], [1077,425], [1065,490], [1098,515], [1106,600], [1065,640], [1074,690], [1055,760], [1012,825], [950,872], [888,900], [831,905], [783,880], [754,820], [737,720], [728,600], [731,480], [745,360], [772,262], [800,212]],
             "nodes": [
                 ["Everview Arc", "mission", 874, 323],
                 ["Tuvul Commons", "mission", 758, 439],
                 ["Halako Perimeter", "mission", 970, 490],
-                ["Chrysalith", "mission", 829, 587],
+                ["Chrysalith", "hub", 829, 587],
                 ["Dormizone", "hub", 858, 667],
                 ["The Greenway", "mission", 763, 722],
                 ["Oro Works", "mission", 876, 834]
@@ -383,6 +405,7 @@ window.STARCHART = {
             ]
         },
         "Venus": {
+            "bounties": {"Orb Vallis": "Orb Vallis Bounty Rewards"},
             "planet": [1060, 620, 350],
             "nodes": [
                 ["Montes", "mission", 852, 165],
@@ -396,7 +419,7 @@ window.STARCHART = {
                 ["Earth", "junction", 1578, 490],
                 ["E Gate", "mission", 1369, 567],
                 ["Fortuna", "hub", 1143, 602],
-                ["Orb Vallis", "hub", 958, 615],
+                ["Orb Vallis", "mission", 958, 615],
                 ["Fossa", "mission", 581, 620],
                 ["Romula", "mission", 427, 756],
                 ["Kiliken", "mission", 1234, 760],
@@ -427,6 +450,7 @@ window.STARCHART = {
             ]
         },
         "Deimos": {
+            "bounties": {"Cambion Drift": "Cambion Drift Bounty Rewards"},
             "planet": [900, 560, 250],
             "nodes": [
                 ["Horend", "mission", 814, 310],
@@ -436,9 +460,9 @@ window.STARCHART = {
                 ["Armatus", "mission", 1139, 392],
                 ["Effervo", "mission", 1323, 429],
                 ["Necralisk", "hub", 947, 429],
-                ["Cambion Drift", "hub", 820, 461],
+                ["Cambion Drift", "mission", 820, 461],
                 ["Formido", "mission", 621, 511],
-                ["Sanctum Anatomica", "mission", 1219, 507],
+                ["Sanctum Anatomica", "hub", 1219, 507],
                 ["Nex", "mission", 957, 530],
                 ["Munio", "mission", 1330, 590],
                 ["Dirus", "mission", 850, 603],
@@ -559,25 +583,26 @@ window.STARCHART = {
             ]
         },
         "Earth": {
+            "bounties": {"Plains of Eidolon": "Cetus Bounty Rewards"},
             "planet": [1115, 580, 330],
             "nodes": [
                 ["Mars", "junction", 1135, 131],
                 ["Lith", "mission", 1074, 331],
                 ["Eurasia", "mission", 1221, 317],
-                ["Yuvan Peak", "mission", 1117, 379],
+                ["Yuvan Peak", "hub", 1117, 379],
                 ["Coba", "mission", 1383, 405],
                 ["Mariana", "mission", 922, 409],
-                ["Plains of Eidolon", "hub", 1147, 441],
-                ["Cetus", "mission", 1034, 467],
+                ["Plains of Eidolon", "mission", 1147, 441],
+                ["Cetus", "hub", 1034, 467],
                 ["Everest", "mission", 1309, 471],
-                ["E Prime", "mission", 828, 507],
+                ["E Prime", "hub", 828, 507],
                 ["Cervantes", "mission", 1413, 529],
                 ["Lua", "junction", 1626, 539],
                 ["Mantle", "mission", 961, 551],
                 ["Saya's Visions", "mission", 1105, 543],
                 ["Drifter's Camp", "hub", 845, 603],
                 ["Erpo", "mission", 1482, 637],
-                ["Iron Wake", "mission", 875, 674],
+                ["Iron Wake", "hub", 875, 674],
                 ["Gaia", "mission", 1039, 679],
                 ["Tikal", "mission", 1203, 667],
                 ["Oro", "mission", 1365, 700],
@@ -608,6 +633,7 @@ window.STARCHART = {
             ]
         },
         "Kuva Fortress": {
+            "hull": [[983, 71], [1008, 55], [1130, 47], [1222, 55], [1298, 73], [1252, 84], [1130, 94], [1120, 141], [1181, 161], [1222, 190], [1232, 220], [1196, 244], [1151, 283], [1130, 337], [1120, 406], [1100, 474], [1074, 543], [1044, 602], [1018, 661], [993, 695], [973, 661], [947, 621], [907, 651], [871, 621], [846, 572], [896, 558], [947, 548], [942, 494], [917, 425], [891, 367], [881, 298], [884, 239], [886, 185], [927, 159], [988, 146], [993, 102]],
             "nodes": [
                 ["Tamu", "mission", 815, 105],
                 ["Taveuni", "mission", 1056, 111],
@@ -658,6 +684,7 @@ window.STARCHART = {
             ]
         },
         "Eris": {
+            "tables": {"Jordas Golem": ["Jordas Golem Assassinate"], "Mutalist Alad V": ["Mutalist Alad V Assassinate"]},
             "nodes": [
                 ["Sedna", "junction", 767, 248],
                 ["Akkad", "mission", 1155, 257],
@@ -768,6 +795,88 @@ window.STARCHART = {
                 ["Cerberus", "Cypress"],
                 ["Cypress", "Narcissus"]
             ]
+        },
+        "Duviri": {
+            "offchart": true,
+            "cards": {
+                "Isleweaver": ["Duviri Murmur Invasion Rewards"],
+                "The Circuit": ["Duviri/Endless: Tier ", "Duviri/The Circuit"],
+                "Full Experience": ["Duviri Full Experience", "Duviri Static Undercroft Portal"]
+            },
+            "cardThemes": {"Isleweaver": "isleweaver"},
+            "nodes": [],
+            "links": []
+        },
+        "Descendia": {
+            "offchart": true,
+            "noRotation": true,
+            "cards": {
+                "Rewards": ["The Descendia: Common", "The Descendia: Uncommon", "The Descendia: Rare", "The Descendia: Steel Essence"],
+                "Infernum 6 and 13": ["The Descendia: Infernum 6 and 13"],
+                "Infernum 20": ["The Descendia: Infernum 20"],
+                "Roathe": ["The Descendia: Roathe"]
+            },
+            "cardThemes": {"Rewards": "descendia", "Infernum 6 and 13": "descendia", "Infernum 20": "descendia", "Roathe": "descendia"},
+            "nodes": [],
+            "links": []
+        },
+        "Tau": {
+            "offchart": true,
+            "system": true,
+            "upcoming": "2026-12-09",
+            "suns": [[556, 271, 110], [797, 370, 42]],
+            "nodes": [
+                ["??? #1", "body", 303, 833],
+                ["Natahgasa", "hub", 568, 932],
+                ["Perita", "planet", 902, 913],
+                ["Fornax", "planet", 1229, 802],
+                ["??? #2", "body", 1334, 271]
+            ],
+            "links": []
+        },
+        "Perita": {
+            "centered": true,
+            "offchart": true,
+            "parent": "Tau",
+            "upcoming": "2026-12-09",
+            "planet": [963, 580, 360],
+            "ring": 270,
+            "nodes": [
+                ["??? #1", "mission", 739, 429],
+                ["??? #2", "mission", 699, 525],
+                ["??? #3", "mission", 695, 609],
+                ["World-Seeder Oasis", "hub", 963, 580],
+                ["??? #4", "mission", 1185, 426],
+                ["??? #5", "mission", 1227, 524],
+                ["??? #6", "mission", 1231, 609]
+            ],
+            "links": [
+                ["??? #1", "??? #2"],
+                ["??? #2", "World-Seeder Oasis"],
+                ["??? #3", "World-Seeder Oasis"],
+                ["??? #1", "??? #4"],
+                ["??? #4", "??? #5"],
+                ["??? #5", "??? #6"]
+            ]
+        },
+        "Fornax": {
+            "centered": true,
+            "offchart": true,
+            "parent": "Tau",
+            "upcoming": "2026-12-09",
+            "hull": [[624, 290], [1272, 290], [956, 869]],
+            "nodes": [
+                ["Lastbloom Lounge", "hub", 726, 344],
+                ["Manifold 90-8F", "hub", 1186, 344],
+                ["??? #1", "mission", 856, 452],
+                ["??? #2", "mission", 956, 452],
+                ["??? #3", "mission", 1059, 452],
+                ["??? #4", "mission", 905, 527],
+                ["??? #5", "mission", 1010, 527],
+                ["??? #6", "mission", 956, 608],
+                ["???", "hub", 956, 775]
+            ],
+            "links": []
         },
         "Höllvania": {
             "offchart": true,
