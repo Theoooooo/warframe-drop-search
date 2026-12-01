@@ -68,6 +68,8 @@
     --star-glow: #5fd4f0;
     --isleweaver-glow: #f4a3b8;
     --isleweaver-deep: #8e1f38;
+    --descendia-glow: #f26a5c;
+    --descendia-deep: #8a1414;
     --planet-perita: #8fc98a;
     --planet-fornax: #8fa3c8;
 }
@@ -128,6 +130,8 @@
     --star-glow: #1592b8;
     --isleweaver-glow: #c2405e;
     --isleweaver-deep: #7a1830;
+    --descendia-glow: #c8261c;
+    --descendia-deep: #7a0e0e;
     --planet-perita: #3f7a3a;
     --planet-fornax: #3d5480;
 }
@@ -2692,23 +2696,38 @@ tr:hover .track:not(.track--on) .track__button,
         0 0 4px var(--star-glow);
 }
 
-/* Carte Isleweaver (Duviri) : toute la carte au thème rose. --primary devient
-   le rose pour le cadre, le libellé, le kicker et l'état sélectionné ; le fond
-   garde un dégradé léger, rose en haut, avec un halo clair au centre. */
+/* Cartes à thème (clé « cardThemes » de starchart.js) : chaque thème donne
+   sa lueur et sa teinte foncée, les règles communes font le reste. --primary
+   prend la lueur pour le cadre, le libellé, le kicker et l'état sélectionné ;
+   le fond garde un dégradé léger avec un halo clair au centre.
+   Isleweaver (Duviri) en rose, The Descendia en rouge. */
 .map-cardnode--isleweaver {
-    --primary: var(--isleweaver-glow);
+    --card-theme-glow: var(--isleweaver-glow);
+    --card-theme-deep: var(--isleweaver-deep);
 }
 
-.map-cardnode--isleweaver .map-cardnode__frame {
+.map-cardnode--descendia {
+    --card-theme-glow: var(--descendia-glow);
+    --card-theme-deep: var(--descendia-deep);
+}
+
+.map-cardnode--isleweaver,
+.map-cardnode--descendia {
+    --primary: var(--card-theme-glow);
+}
+
+.map-cardnode--isleweaver .map-cardnode__frame,
+.map-cardnode--descendia .map-cardnode__frame {
     background:
-        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--isleweaver-glow) 55%, transparent), transparent 60%),
-        linear-gradient(180deg, color-mix(in srgb, var(--isleweaver-deep) 22%, var(--card)), var(--card));
+        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--card-theme-glow) 55%, transparent), transparent 60%),
+        linear-gradient(180deg, color-mix(in srgb, var(--card-theme-deep) 22%, var(--card)), var(--card));
 }
 
-.map-cardnode--isleweaver .map-cardnode__mark {
-    border-color: var(--isleweaver-glow);
-    background: color-mix(in srgb, var(--isleweaver-glow) 35%, transparent);
-    box-shadow: 0 0 14px color-mix(in srgb, var(--isleweaver-glow) 60%, transparent);
+.map-cardnode--isleweaver .map-cardnode__mark,
+.map-cardnode--descendia .map-cardnode__mark {
+    border-color: var(--card-theme-glow);
+    background: color-mix(in srgb, var(--card-theme-glow) 35%, transparent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--card-theme-glow) 60%, transparent);
 }
 
 /* Tables du node choisi */

@@ -57,7 +57,7 @@ window.STARCHART = {
                 ["Pluto", "planet", 1600, 535],
                 ["Mercury", "planet", 848, 638],
                 ["Venus", "planet", 1045, 718],
-                ["Kuva Fortress", "planet", 1258, 730],
+                ["Kuva Fortress", "planet", 545, 350],
                 ["Saturn", "planet", 690, 800],
                 ["Neptune", "planet", 1395, 840],
                 ["Uranus", "planet", 955, 920]
@@ -72,7 +72,7 @@ window.STARCHART = {
                 ["Everview Arc", "mission", 874, 323],
                 ["Tuvul Commons", "mission", 758, 439],
                 ["Halako Perimeter", "mission", 970, 490],
-                ["Chrysalith", "mission", 829, 587],
+                ["Chrysalith", "hub", 829, 587],
                 ["Dormizone", "hub", 858, 667],
                 ["The Greenway", "mission", 763, 722],
                 ["Oro Works", "mission", 876, 834]
@@ -633,6 +633,7 @@ window.STARCHART = {
             ]
         },
         "Kuva Fortress": {
+            "hull": [[983, 71], [1008, 55], [1130, 47], [1222, 55], [1298, 73], [1252, 84], [1130, 94], [1120, 141], [1181, 161], [1222, 190], [1232, 220], [1196, 244], [1151, 283], [1130, 337], [1120, 406], [1100, 474], [1074, 543], [1044, 602], [1018, 661], [993, 695], [973, 661], [947, 621], [907, 651], [871, 621], [846, 572], [896, 558], [947, 548], [942, 494], [917, 425], [891, 367], [881, 298], [884, 239], [886, 185], [927, 159], [988, 146], [993, 102]],
             "nodes": [
                 ["Tamu", "mission", 815, 105],
                 ["Taveuni", "mission", 1056, 111],
@@ -683,6 +684,7 @@ window.STARCHART = {
             ]
         },
         "Eris": {
+            "tables": {"Jordas Golem": ["Jordas Golem Assassinate"], "Mutalist Alad V": ["Mutalist Alad V Assassinate"]},
             "nodes": [
                 ["Sedna", "junction", 767, 248],
                 ["Akkad", "mission", 1155, 257],
@@ -809,8 +811,12 @@ window.STARCHART = {
             "offchart": true,
             "noRotation": true,
             "cards": {
-                "The Descendia": ["The Descendia:"]
+                "Rewards": ["The Descendia: Common", "The Descendia: Uncommon", "The Descendia: Rare", "The Descendia: Steel Essence"],
+                "Infernum 6 and 13": ["The Descendia: Infernum 6 and 13"],
+                "Infernum 20": ["The Descendia: Infernum 20"],
+                "Roathe": ["The Descendia: Roathe"]
             },
+            "cardThemes": {"Rewards": "descendia", "Infernum 6 and 13": "descendia", "Infernum 20": "descendia", "Roathe": "descendia"},
             "nodes": [],
             "links": []
         },

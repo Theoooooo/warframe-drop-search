@@ -114,14 +114,19 @@ class StarchartFileTest(unittest.TestCase):
                    if isinstance(c, list) for r in c if isinstance(r, dict)}
         cards = {r: v["cards"] for r, v in self.planets.items() if "cards" in v}
         self.assertEqual(list(cards.get("Duviri", {})), ["Isleweaver", "The Circuit", "Full Experience"])
-        self.assertEqual(list(cards.get("Descendia", {})), ["The Descendia"])
+        self.assertEqual(list(cards.get("Descendia", {})), ["Rewards", "Infernum 6 and 13", "Infernum 20", "Roathe"])
         # « cardThemes » : chaque thème vise une carte existante, avec un nom
         # de classe CSS valide.
+        css = (Path(__file__).resolve().parent.parent / "docs" / "styles.css").read_text(encoding="utf-8")
         for region, data in self.planets.items():
             for card, theme in data.get("cardThemes", {}).items():
                 self.assertIn(card, data.get("cards", {}), f"{region}: theme for unknown card {card}")
                 self.assertRegex(theme, r"^[a-z0-9-]+$", f"{region}/{card}: bad theme {theme}")
+                # Un thème sans règle CSS laisserait la carte sans thème.
+                self.assertIn(f".map-cardnode--{theme} ", css, f"{region}/{card}: no CSS for theme {theme}")
         self.assertEqual(self.planets["Duviri"].get("cardThemes"), {"Isleweaver": "isleweaver"})
+        self.assertEqual(set(self.planets["Descendia"].get("cardThemes", {}).values()), {"descendia"})
+        self.assertEqual(set(self.planets["Descendia"]["cardThemes"]), set(cards["Descendia"]))
         # « noRotation » ne doit masquer aucune rotation réelle.
         for region, data in self.planets.items():
             if not data.get("noRotation"):
@@ -170,6 +175,25 @@ class StarchartFileTest(unittest.TestCase):
                 for name, kind, _x, _y in data["nodes"]:
                     if kind == "planet":
                         self.assertEqual(children.get(name), region, f"{region}/{name} has no map with this parent")
+
+    def test_descendia_cards_split_every_table_exactly_once(self):
+        # Une carte par catégorie de loot : chaque table « The Descendia: »
+        # des données tombe dans une carte et une seule (ni perdue, ni en
+        # double), et chaque carte reçoit au moins une table.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        sources = {str(r.get("Source", "")) for c in data_file.values()
+                   if isinstance(c, list) for r in c if isinstance(r, dict)}
+        tables = sorted(s for s in sources if s.lower().startswith("the descendia:"))
+        self.assertGreater(len(tables), 1, "no Descendia table to check")
+        cards = self.planets["Descendia"]["cards"]
+        used = {card: 0 for card in cards}
+        for table in tables:
+            hits = [card for card, prefixes in cards.items()
+                    if any(table.lower().startswith(p.lower()) for p in prefixes)]
+            self.assertEqual(len(hits), 1, f"{table} lands in {hits}")
+            used[hits[0]] += 1
+        for card, count in used.items():
+            self.assertGreater(count, 0, f"Descendia/{card} gets no table")
 
     def test_offchart_missions_match_a_drop_table(self):
         # Une région hors carte n'a que ses noms pour retrouver ses tables :

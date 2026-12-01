@@ -156,9 +156,10 @@ Les mondes ouverts de la carte affichent leurs tables de primes, et le retour à
 - Les vues planète affichent en fond les orbites en pointillés de la vue système, avec la courbure qu'elles auraient si l'on zoomait sur la planète ; l'orbite de la planète passe par son centre.
 - La vue Duviri affiche trois cartes : Isleweaver (Duviri Murmur Invasion Rewards), The Circuit (tous les tiers Duviri/Endless et Duviri/The Circuit) et Full Experience (Duviri Full Experience et Duviri Static Undercroft Portal). Les récompenses répétées du Circuit et la source « Duviri Circuit » n'y figurent pas et restent trouvables dans la vue Search.
 - La carte Isleweaver de Duviri prend entièrement le thème rose du jeu : intérieur, cadre, titre et état sélectionné (clé `cardThemes` de `docs/starchart.js`).
-- Nouvelle région Descendia (menu « Other regions ») : une carte The Descendia regroupe toutes les tables « The Descendia: … » de Dynamic Location Rewards (récompenses communes à rares, arcanes Infernum, Steel Essence, Roathe).
+- Nouvelle région Descendia (menu « Other regions ») : quatre cartes au thème rouge regroupent les tables « The Descendia: … » de Dynamic Location Rewards, de gauche à droite Rewards (récompenses communes à rares et Steel Essence), Infernum 6 and 13, Infernum 20 et Roathe. Un test vérifie que chaque table tombe dans une seule carte.
 - Les cartes de la Dark Refractory (missions de The Perita Rebellion) prennent les couleurs du système Tau et affichent son double soleil.
 - La carte de Zariman dessine en fond la silhouette du vaisseau, relevée sur une capture du jeu.
+- La carte de la Kuva Fortress dessine aussi en fond la silhouette de la forteresse, relevée sur une capture du jeu.
 - Aperçu du système Tau (extension annoncée pour le 9 décembre 2026), ouvert depuis « Other regions » : vue système avec ses deux soleils, le relais Natahgasa, Perita, Fornax et deux planètes sans nom pas encore accessibles, carte de Perita (hub World-Seeder Oasis au centre de la planète) et de Fornax (triangle, hubs Lastbloom Lounge et Manifold 90-8F), relevées sur les images du Devstream 199. Les missions encore inconnues s'affichent « ??? » et un clic indique que la région n'est pas encore sortie.
 - Des tests vérifient que chaque monde ouvert pointe vers une catégorie de primes existante et que les lieux de vie restent non cliquables.
 
@@ -170,7 +171,10 @@ Les mondes ouverts de la carte affichent leurs tables de primes, et le retour à
 [Aucun]
 
 ### Corrigé
-[Aucun]
+- Les nodes Jordas Golem et Mutalist Alad V (Eris) affichent leurs tables d'assassinat, rangées dans la catégorie Keys des données officielles (clé `tables` de `docs/starchart.js`).
+- Chrysalith (Zariman) est un hub, et non une mission.
+- La Kuva Fortress est placée en haut à gauche de la vue système, entre Zariman et Ceres, comme dans le jeu.
+- Un test vérifie que chaque thème de carte déclaré dans `docs/starchart.js` a sa règle dans `docs/styles.css`.
 
 ## Version 0.5.0 — 2026-11-28 19:10
 
