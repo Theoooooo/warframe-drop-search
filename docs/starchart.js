@@ -33,6 +33,11 @@
 // adds the class map-cardnode--isleweaver (styles.css).
 // "noRotation": true hides the Rotation column of the card tables of a region
 // whose sources have no rotation (Descendia).
+// "progression" (System only) orders each gate link of the solar system view
+// as [from, to], from Mercury (the start of the game) outwards, the Void as a
+// destination: the view draws an arrow towards "to". Deduced from the gates,
+// editable by hand. "twoWay" lists the links, as [a, b], that also go back:
+// they get an arrow at both ends.
 // "centered": true frames the view symmetrically around its sphere or hull.
 // "system": true draws a region like the solar system view (Railjack).
 // "parent" is the region the back button returns to (a Proxima -> Railjack).
@@ -52,8 +57,8 @@ window.STARCHART = {
                 ["Jupiter", "planet", 582, 535],
                 ["Void", "planet", 250, 545],
                 ["Europa", "planet", 435, 540],
-                ["Earth", "planet", 1210, 540],
-                ["Lua", "planet", 1297, 540],
+                ["Earth", "planet", 1190, 540],
+                ["Lua", "planet", 1335, 540],
                 ["Pluto", "planet", 1600, 535],
                 ["Mercury", "planet", 848, 638],
                 ["Venus", "planet", 1045, 718],
@@ -62,6 +67,28 @@ window.STARCHART = {
                 ["Neptune", "planet", 1395, 840],
                 ["Uranus", "planet", 955, 920]
             ],
+            "progression": [
+                ["Mercury", "Venus"],
+                ["Venus", "Earth"],
+                ["Earth", "Lua"],
+                ["Earth", "Mars"],
+                ["Mars", "Ceres"],
+                ["Mars", "Deimos"],
+                ["Mars", "Phobos"],
+                ["Deimos", "Jupiter"],
+                ["Phobos", "Void"],
+                ["Jupiter", "Europa"],
+                ["Jupiter", "Saturn"],
+                ["Europa", "Void"],
+                ["Saturn", "Uranus"],
+                ["Uranus", "Neptune"],
+                ["Neptune", "Pluto"],
+                ["Neptune", "Void"],
+                ["Pluto", "Eris"],
+                ["Eris", "Sedna"],
+                ["Sedna", "Void"]
+            ],
+            "twoWay": [],
             "links": [
 
             ]
@@ -803,7 +830,7 @@ window.STARCHART = {
                 "The Circuit": ["Duviri/Endless: Tier ", "Duviri/The Circuit"],
                 "Full Experience": ["Duviri Full Experience", "Duviri Static Undercroft Portal"]
             },
-            "cardThemes": {"Isleweaver": "isleweaver"},
+            "cardThemes": {"Isleweaver": "isleweaver", "The Circuit": "duviri", "Full Experience": "duviri"},
             "nodes": [],
             "links": []
         },

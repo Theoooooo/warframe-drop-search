@@ -6,6 +6,11 @@
 // si les deux divergent.
 window.APP_VERSIONS = [
     {
+        version: '0.7.0',
+        date: '2026-12-04',
+        summary: 'Map: copy a link to the node you are viewing, recently updated nodes and newly added loot are marked, and a pin in Search results opens the mission on the map. Arrows on the solar system links show the Star Chart progression. The Other regions menu highlights the region you are on, and each of those regions has its own title colour (Railjack matches the solar system); Sanctuary cards and the Duviri Circuit and Full Experience cards use their region colour. Earth and Lua are spaced a little further apart so their mission counts no longer overlap.'
+    },
+    {
         version: '0.6.0',
         date: '2026-11-30',
         summary: 'Map: Plains of Eidolon, Orb Vallis and Cambion Drift show their bounty reward tables. Planet views show the dotted solar system orbits behind them, curved as if zoomed in. The Zariman and Kuva Fortress maps show the ship outline; the Kuva Fortress moves to the top left of the solar system, as in the game. Duviri shows three cards: Isleweaver (fully pink), The Circuit and Full Experience. New Descendia region with four red cards: Rewards, Infernum 6 and 13, Infernum 20 and Roathe. Dark Refractory cards take the Tau colours and twin suns. Preview of the Tau system (due 9 December) from Other regions, with its two suns, the Natahgasa relay and Perita (World-Seeder Oasis at its centre) and Fornax maps; unknown missions show as ???. Settlements (Cetus, Fortuna, Necralisk, Sanctum Anatomica, Iron Wake, E Prime, Yuvan Peak) are no longer clickable, Chrysalith is a hub too. Jordas Golem and Mutalist Alad V (Eris) show their assassination tables, and the back button stands out more.'
