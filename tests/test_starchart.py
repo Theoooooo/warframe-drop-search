@@ -124,7 +124,8 @@ class StarchartFileTest(unittest.TestCase):
                 self.assertRegex(theme, r"^[a-z0-9-]+$", f"{region}/{card}: bad theme {theme}")
                 # Un thème sans règle CSS laisserait la carte sans thème.
                 self.assertIn(f".map-cardnode--{theme} ", css, f"{region}/{card}: no CSS for theme {theme}")
-        self.assertEqual(self.planets["Duviri"].get("cardThemes"), {"Isleweaver": "isleweaver"})
+        self.assertEqual(self.planets["Duviri"].get("cardThemes"),
+                         {"Isleweaver": "isleweaver", "The Circuit": "duviri", "Full Experience": "duviri"})
         self.assertEqual(set(self.planets["Descendia"].get("cardThemes", {}).values()), {"descendia"})
         self.assertEqual(set(self.planets["Descendia"]["cardThemes"]), set(cards["Descendia"]))
         # « noRotation » ne doit masquer aucune rotation réelle.
@@ -144,6 +145,40 @@ class StarchartFileTest(unittest.TestCase):
                 for prefix in prefixes:
                     self.assertTrue(any(s.startswith(prefix.lower()) for s in sources),
                                     f"{region}/{card}: no source starts with {prefix!r}")
+
+    def test_system_planet_labels_do_not_overlap(self):
+        # Le compteur « 13 MISSIONS » (≈ 130 px) est centré sous chaque
+        # planète : deux planètes sur la même ligne doivent laisser la place
+        # à deux compteurs côte à côte (Earth et Lua se chevauchaient).
+        for region, data in self.regions.items():
+            planets = [n for n in data["nodes"] if n[1] == "planet"]
+            for i, (a, _k, ax, ay) in enumerate(planets):
+                for b, _k2, bx, by in planets[i + 1:]:
+                    if abs(ay - by) < 24:
+                        self.assertGreaterEqual(abs(ax - bx), 140, f"{region}: {a} and {b} labels overlap")
+
+    def test_progression_orders_every_system_link_once(self):
+        # « progression » donne le sens des flèches de la vue système : une
+        # entrée par liaison tracée (paire de portes), dans un seul sens.
+        pairs = set()
+        for region, data in self.planets.items():
+            for name, kind, _x, _y in data["nodes"]:
+                if kind == "junction" and name in self.planets:
+                    pairs.add(frozenset((region, name)))
+        progression = self.regions[SYSTEM].get("progression", [])
+        ordered = [frozenset(pair) for pair in progression]
+        self.assertEqual(len(ordered), len(set(ordered)), "a link is ordered twice")
+        self.assertEqual(set(ordered), pairs)
+        for source, target in progression:
+            self.assertNotEqual(source, "Void", "the Void is a destination")
+        # Le jeu commence sur Mercury.
+        self.assertIn(["Mercury", "Venus"], progression)
+        self.assertIn(["Venus", "Earth"], progression)
+        # « twoWay » : chaque liaison à double sens existe, une seule fois.
+        two_way = [frozenset(pair) for pair in self.regions[SYSTEM].get("twoWay", [])]
+        self.assertEqual(len(two_way), len(set(two_way)), "a two-way link is listed twice")
+        for pair in two_way:
+            self.assertIn(pair, pairs, f"two-way link {sorted(pair)} does not exist")
 
     def test_planet_spheres_are_on_screen(self):
         for region, data in self.planets.items():

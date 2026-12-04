@@ -64,12 +64,18 @@
     --planet-kuva-fortress: #f07f6a;
     --planet-zariman: #5fe0e0;
     --planet-tau: var(--star-glow);   /* halo des soleils de Tau */
+    --planet-duviri: #4fc8cf;
+    --planet-descendia: #ff7d4f;
+    --planet-hollvania: #c08cf2;
+    --planet-sanctuary: #93a8ff;
+    --planet-events: #9fd66b;
     --star-core: #eef9ff;
     --star-glow: #5fd4f0;
     --isleweaver-glow: #f4a3b8;
     --isleweaver-deep: #8e1f38;
     --descendia-glow: #f26a5c;
     --descendia-deep: #8a1414;
+    --duviri-deep: #0f5c61;
     --planet-perita: #8fc98a;
     --planet-fornax: #8fa3c8;
 }
@@ -126,12 +132,18 @@
     --planet-kuva-fortress: #a52a1a;
     --planet-zariman: #0b7478;
     --planet-tau: var(--star-glow);   /* halo des soleils de Tau */
+    --planet-duviri: #157a80;
+    --planet-descendia: #b23d14;
+    --planet-hollvania: #7a3fb3;
+    --planet-sanctuary: #3d55b8;
+    --planet-events: #4a7a1c;
     --star-core: #d8f3fc;
     --star-glow: #1592b8;
     --isleweaver-glow: #c2405e;
     --isleweaver-deep: #7a1830;
     --descendia-glow: #c8261c;
     --descendia-deep: #7a0e0e;
+    --duviri-deep: #0c4a4f;
     --planet-perita: #3f7a3a;
     --planet-fornax: #3d5480;
 }
@@ -2160,6 +2172,22 @@ tr:hover .track:not(.track--on) .track__button,
     opacity: 0.45;
 }
 
+/* Région affichée (ou son parent, Tau pour Perita) : repère visible même
+   sans la couleur, grâce à la barre et à la coche. */
+.map-regions__row.is-current {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.map-regions__check {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: auto;
+}
+
 .map-regions[hidden] {
     display: none;
 }
@@ -2248,6 +2276,16 @@ tr:hover .track:not(.track--on) .track__button,
     stroke: var(--muted-foreground);
     stroke-width: 2;
     opacity: 0.45;
+}
+
+/* Vue système : liaisons fléchées dans le sens de la progression. Un peu
+   plus visibles pour que la pointe se lise. */
+.map-link--directed {
+    opacity: 0.7;
+}
+
+.map-link__arrow {
+    fill: var(--muted-foreground);
 }
 
 .map-label {
@@ -2405,6 +2443,14 @@ tr:hover .track:not(.track--on) .track__button,
 .planet-kuva-fortress { --tone: var(--planet-kuva-fortress); }
 .planet-zariman { --tone: var(--planet-zariman); }
 .planet-tau { --tone: var(--planet-tau); }
+/* Régions du menu « Other regions » (titre de la carte). Dark Refractory
+   reprend le cyan de Tau, comme ses cartes ; Railjack prend .sun-tone. */
+.planet-duviri { --tone: var(--planet-duviri); }
+.planet-descendia { --tone: var(--planet-descendia); }
+.planet-hollvania { --tone: var(--planet-hollvania); }
+.planet-sanctuary { --tone: var(--planet-sanctuary); }
+.planet-events { --tone: var(--planet-events); }
+.planet-dark-refractory-deimos { --tone: var(--star-glow); }
 .sun-tone { --tone: var(--primary); }
 .planet-perita { --tone: var(--planet-perita); }
 .planet-fornax { --tone: var(--planet-fornax); }
@@ -2673,6 +2719,17 @@ tr:hover .track:not(.track--on) .track__button,
         linear-gradient(180deg, color-mix(in srgb, var(--star-glow) 14%, var(--card)), var(--card));
 }
 
+/* Cartes de Sanctuary : même principe, à la teinte de son titre. */
+.map-cards--sanctuary {
+    --primary: var(--planet-sanctuary);
+}
+
+.map-cards--sanctuary .map-cardnode__frame {
+    background:
+        radial-gradient(ellipse at 50% 32%, color-mix(in srgb, var(--planet-sanctuary) 28%, transparent), transparent 62%),
+        linear-gradient(180deg, color-mix(in srgb, var(--planet-sanctuary) 12%, var(--card)), var(--card));
+}
+
 .map-cardnode__sun {
     position: absolute;
     top: 28%;
@@ -2700,7 +2757,8 @@ tr:hover .track:not(.track--on) .track__button,
    sa lueur et sa teinte foncée, les règles communes font le reste. --primary
    prend la lueur pour le cadre, le libellé, le kicker et l'état sélectionné ;
    le fond garde un dégradé léger avec un halo clair au centre.
-   Isleweaver (Duviri) en rose, The Descendia en rouge. */
+   Isleweaver (Duviri) en rose, The Descendia en rouge, The Circuit et Full
+   Experience (Duviri) au turquoise du titre de Duviri. */
 .map-cardnode--isleweaver {
     --card-theme-glow: var(--isleweaver-glow);
     --card-theme-deep: var(--isleweaver-deep);
@@ -2711,20 +2769,28 @@ tr:hover .track:not(.track--on) .track__button,
     --card-theme-deep: var(--descendia-deep);
 }
 
+.map-cardnode--duviri {
+    --card-theme-glow: var(--planet-duviri);
+    --card-theme-deep: var(--duviri-deep);
+}
+
 .map-cardnode--isleweaver,
-.map-cardnode--descendia {
+.map-cardnode--descendia,
+.map-cardnode--duviri {
     --primary: var(--card-theme-glow);
 }
 
 .map-cardnode--isleweaver .map-cardnode__frame,
-.map-cardnode--descendia .map-cardnode__frame {
+.map-cardnode--descendia .map-cardnode__frame,
+.map-cardnode--duviri .map-cardnode__frame {
     background:
         radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--card-theme-glow) 55%, transparent), transparent 60%),
         linear-gradient(180deg, color-mix(in srgb, var(--card-theme-deep) 22%, var(--card)), var(--card));
 }
 
 .map-cardnode--isleweaver .map-cardnode__mark,
-.map-cardnode--descendia .map-cardnode__mark {
+.map-cardnode--descendia .map-cardnode__mark,
+.map-cardnode--duviri .map-cardnode__mark {
     border-color: var(--card-theme-glow);
     background: color-mix(in srgb, var(--card-theme-glow) 35%, transparent);
     box-shadow: 0 0 14px color-mix(in srgb, var(--card-theme-glow) 60%, transparent);
@@ -2746,6 +2812,73 @@ tr:hover .track:not(.track--on) .track__button,
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
+}
+
+/* Date de mise à jour et lien de partage, à droite du titre. */
+.map-node-card__tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.map-share__field {
+    width: min(22rem, 70vw);
+    font-size: 0.8125rem;
+}
+
+/* Repère « mis à jour » : point sur la carte, badge dans les listes. */
+.map-updated-dot {
+    fill: var(--positive);
+    stroke: var(--background);
+    stroke-width: 2;
+    pointer-events: none;
+}
+
+.map-updated-badge {
+    --tone: var(--positive);
+}
+
+.loot-new {
+    margin-left: 0.375rem;
+}
+
+.map-offchart__node .map-updated-badge,
+.map-cardnode .map-updated-badge {
+    margin-left: 0.375rem;
+}
+
+/* Vue Search : épingle qui ouvre le node sur la carte. */
+.cell-map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-left: 0.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted-foreground);
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.cell-map:hover,
+.cell-map:focus-visible {
+    background: var(--accent);
+    color: var(--primary);
+}
+
+.cell-map:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+.cell-map .icon {
+    width: 0.9375rem;
+    height: 0.9375rem;
 }
 
 .map-node-card__header h2 {

@@ -405,6 +405,20 @@
             link.type = 'button';
             link.title = 'Search for "' + value + '"';
             cell.appendChild(link);
+            // Source qui a sa place sur la carte : ouvre son node.
+            if (column.key === 'Source' && row.mapLocation) {
+                var pin = createElement('button', 'cell-map');
+                pin.type = 'button';
+                pin.title = 'Show on the Star Chart';
+                pin.setAttribute('aria-label', 'Show ' + value + ' on the Star Chart');
+                pin.setAttribute('data-show-region', row.mapLocation.region);
+                pin.setAttribute('data-show-node', row.mapLocation.node);
+                var pinIcon = svgElement('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, 'icon');
+                pinIcon.appendChild(svgElement('path', { d: 'M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z' }));
+                pinIcon.appendChild(svgElement('circle', { cx: 12, cy: 11, r: 2.25 }));
+                pin.appendChild(pinIcon);
+                cell.appendChild(pin);
+            }
             if (state.vaulted[relicBaseName(value)]) {
                 var vault = createElement('span', 'badge badge--vault', 'Vault');
                 vault.title = 'Vaulted relic: no longer obtainable as a reward';
@@ -412,6 +426,12 @@
             }
             // Tout loot peut être suivi ; côté source, seulement les reliques,
             // qui sont elles-mêmes une ressource à farmer.
+            // Loot ajouté récemment (historique des changements).
+            if (column.key === 'Loot' && row.addedOn) {
+                var fresh = createElement('span', 'badge badge--tone map-updated-badge loot-new', 'New');
+                fresh.title = 'Added to the drop tables on ' + row.addedOn;
+                cell.appendChild(fresh);
+            }
             if (column.key === 'Loot' || isRelicName(value)) {
                 // Nom à gauche, contrôles de suivi calés à droite.
                 var layout = createElement('div', 'loot-cell');
@@ -2330,7 +2350,8 @@
     var MAP_CARD_REGIONS = ['sanctuary', 'dark refractory, deimos'];
     // Thème des cartes d'une région : la Dark Refractory (The Perita
     // Rebellion) reprend les couleurs et le double soleil de Tau.
-    var MAP_CARD_THEMES = { 'dark refractory, deimos': 'tau' };
+    // Sanctuary : cartes à la teinte de son titre.
+    var MAP_CARD_THEMES = { 'dark refractory, deimos': 'tau', 'sanctuary': 'sanctuary' };
     var MAP_MIN_WIDTH = 1400;   // cadrage minimal : une région de quelques nodes
                                 // (Höllvania) garde l'échelle des autres planètes
     var MAP_SUN = [960, 530];   // centre du système sur la capture du jeu
@@ -2411,7 +2432,139 @@
         attachPlaceTables(index);
         attachBountyTables(index);
         attachCardGroups(index);
+        locateSources(index);
         return index;
+    }
+
+    // Emplacement sur la carte de chaque source indexée, après tous les
+    // rattachements (Proxima, lieux, primes, cartes) : sert au lien « voir
+    // sur la carte » de la vue Search et au repère des nodes mis à jour.
+    var mapSourceLocations = {};
+
+    function locateSources(index) {
+        mapSourceLocations = {};
+        Object.keys(index).forEach(function (regionKey) {
+            var region = index[regionKey];
+            Object.keys(region.nodes).forEach(function (nodeKey) {
+                var entry = region.nodes[nodeKey];
+                var location = { region: region.name, node: entry.name };
+                entry.order.forEach(function (source) {
+                    mapSourceLocations[source] = location;
+                    entry.sources[source].forEach(function (row) {
+                        row.mapLocation = location;
+                    });
+                });
+            });
+        });
+    }
+
+    // --- Repère des nodes mis à jour ---
+    // Lignes ajoutées ou retirées depuis MAP_UPDATED_DAYS jours (historique
+    // « Update History ») : leur node, et les régions qui le contiennent.
+    var MAP_UPDATED_DAYS = 7;
+    var updatedNodes = {};      // région + node -> date de la mise à jour
+    var updatedRegions = {};    // région (et ses parents) -> true
+
+    function updatedKey(region, node) {
+        return mapKey(region) + '\n' + mapKey(node);
+    }
+
+    function computeUpdatedNodes() {
+        updatedNodes = {};
+        updatedRegions = {};
+        var limit = Date.now() - MAP_UPDATED_DAYS * 86400000;
+        state.changes.forEach(function (change) {
+            var day = change.Date.slice(0, 10);
+            var time = Date.parse(day + 'T00:00:00');
+            if (isNaN(time) || time < limit) {
+                return;
+            }
+            change.Categories.forEach(function (category) {
+                if (!category) {
+                    return;
+                }
+                var missions = /^Missions:?$/.test(String(category.Name));
+                changeRows(category, 'Added Rows').concat(changeRows(category, 'Removed Rows')).forEach(function (row) {
+                    var location = row && mapSourceLocations[row.Source];
+                    // Ligne retirée : sa source n'est plus indexée, le nom
+                    // « Planète/Node (Type) » retrouve encore son node.
+                    if (!location && missions && row) {
+                        var parsed = parseMissionSource(row.Source);
+                        location = parsed && indexedRegion(parsed.region) ? { region: parsed.region, node: parsed.node } : null;
+                    }
+                    if (!location) {
+                        return;
+                    }
+                    var key = updatedKey(location.region, location.node);
+                    if (!updatedNodes[key] || updatedNodes[key] < day) {
+                        updatedNodes[key] = day;
+                    }
+                    var seen = 0;
+                    for (var walk = location.region; walk !== null && seen < 10; walk = parentRegion(walk), seen += 1) {
+                        updatedRegions[mapKey(walk)] = true;
+                    }
+                });
+            });
+        });
+    }
+
+    // Empreinte d'une ligne : sa catégorie et ses champs d'origine (texte),
+    // sans les champs calculés au chargement.
+    function rowSignature(categoryName, row) {
+        var keys = Object.keys(row).filter(function (key) {
+            return key !== 'searchText' && typeof row[key] === 'string';
+        }).sort();
+        return String(categoryName) + '\n' + JSON.stringify(keys.map(function (key) {
+            return [key, row[key]];
+        }));
+    }
+
+    // Lignes ajoutées depuis MAP_UPDATED_DAYS jours : badge « New » à côté
+    // du loot, dans la vue Search comme dans les tables de la carte.
+    function markNewRows() {
+        var added = {};
+        var limit = Date.now() - MAP_UPDATED_DAYS * 86400000;
+        state.changes.forEach(function (change) {
+            var day = change.Date.slice(0, 10);
+            var time = Date.parse(day + 'T00:00:00');
+            if (isNaN(time) || time < limit) {
+                return;
+            }
+            change.Categories.forEach(function (category) {
+                if (!category) {
+                    return;
+                }
+                changeRows(category, 'Added Rows').forEach(function (row) {
+                    if (row && typeof row === 'object') {
+                        var signature = rowSignature(category.Name, row);
+                        if (!added[signature] || added[signature] < day) {
+                            added[signature] = day;
+                        }
+                    }
+                });
+            });
+        });
+        if (Object.keys(added).length === 0) {
+            return;
+        }
+        state.categories.forEach(function (category) {
+            category.rows.forEach(function (row) {
+                var day = added[rowSignature(category.name, row)];
+                if (day) {
+                    row.addedOn = day;
+                }
+            });
+        });
+    }
+
+    function nodeUpdatedOn(region, node) {
+        return region === null || node === null ? null : updatedNodes[updatedKey(region, node)] || null;
+    }
+
+    function updatedBadge(day) {
+        var badge = createElement('span', 'badge badge--tone map-updated-badge', 'Updated');
+        badge.title = 'Drop table changed on ' + day;
+        return badge;
     }
 
     // "cards" (Duviri) : les missions de la région sont remplacées par des
@@ -2682,7 +2835,9 @@
     // Classe de teinte d'une planète : « Kuva Fortress » -> « planet-kuva-fortress ».
     // Une région sans teinte définie garde la teinte neutre.
     function planetToneClass(name) {
-        return 'planet-' + String(name).replace(/ Proxima$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        // Accents retirés : « Höllvania » donne planet-hollvania.
+        return 'planet-' + String(name).replace(/ Proxima$/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
 
     // --- Recherche dans la carte ---
@@ -2820,7 +2975,20 @@
 
     // Vue système : une liaison entre deux planètes reliées par une porte
     // « To … ». Elle se déduit des portes, sans être saisie une seconde fois.
+    // Liaisons de la vue système dans le sens de "progression" (Mercury vers
+    // l'extérieur) : la flèche pointe vers la planète débloquée.
     function systemLinks() {
+        var system = starchart()[SYSTEM_REGION];
+        var order = {};
+        (system && Array.isArray(system.progression) ? system.progression : []).forEach(function (pair) {
+            order[pair[0] + '\n' + pair[1]] = true;
+        });
+        return unorderedSystemLinks().map(function (link) {
+            return order[link[1] + '\n' + link[0]] ? [link[1], link[0]] : link;
+        });
+    }
+
+    function unorderedSystemLinks() {
         var links = [];
         var seen = {};
         Object.keys(starchart()).forEach(function (name) {
@@ -2837,6 +3005,67 @@
             });
         });
         return links;
+    }
+
+    // Liaisons à double sens de la vue système ("twoWay"), sans ordre.
+    function systemTwoWay() {
+        var system = starchart()[SYSTEM_REGION];
+        var pairs = {};
+        (system && Array.isArray(system.twoWay) ? system.twoWay : []).forEach(function (pair) {
+            pairs[[pair[0], pair[1]].sort().join('\n')] = true;
+        });
+        return pairs;
+    }
+
+    // Arc de la vue système entre deux planètes : courbe bombée à l'opposé du
+    // soleil, coupée au bord des deux disques pour que les flèches restent
+    // visibles. La portion gardée est la même courbe (découpe de Bézier).
+    var MAP_SYSTEM_BEND = 0.16;
+
+    function systemArcPath(from, to, sun, gap) {
+        var dx = to.x - from.x;
+        var dy = to.y - from.y;
+        var length = Math.sqrt(dx * dx + dy * dy);
+        if (length <= gap * 2) {
+            return null;
+        }
+        var mx = (from.x + to.x) / 2;
+        var my = (from.y + to.y) / 2;
+        var nx = -dy / length;
+        var ny = dx / length;
+        if (nx * (mx - sun[0]) + ny * (my - sun[1]) < 0) {
+            nx = -nx;
+            ny = -ny;
+        }
+        var cx = mx + nx * length * MAP_SYSTEM_BEND;
+        var cy = my + ny * length * MAP_SYSTEM_BEND;
+        function point(t) {
+            var a = (1 - t) * (1 - t);
+            var b = 2 * (1 - t) * t;
+            var c = t * t;
+            return { x: a * from.x + b * cx + c * to.x, y: a * from.y + b * cy + c * to.y };
+        }
+        function away(p, q) {
+            return Math.sqrt(Math.pow(p.x - q.x, 2) + Math.pow(p.y - q.y, 2));
+        }
+        var t0 = 0;
+        while (t0 < 0.5 && away(point(t0), from) < gap) {
+            t0 += 0.005;
+        }
+        var t1 = 1;
+        while (t1 > 0.5 && away(point(t1), to) < gap) {
+            t1 -= 0.005;
+        }
+        var start = point(t0);
+        var end = point(t1);
+        // Point de contrôle de la portion [t0, t1] de la même courbe.
+        var k0 = (1 - t0) * (1 - t1);
+        var k1 = (1 - t0) * t1 + t0 * (1 - t1);
+        var k2 = t0 * t1;
+        var control = { x: k0 * from.x + k1 * cx + k2 * to.x, y: k0 * from.y + k1 * cy + k2 * to.y };
+        return 'M' + Math.round(start.x) + ',' + Math.round(start.y)
+            + ' Q' + Math.round(control.x) + ',' + Math.round(control.y)
+            + ' ' + Math.round(end.x) + ',' + Math.round(end.y);
     }
 
     var MAP_ARC_BEND = 0.18;          // bombement des liaisons, en part de leur longueur
@@ -3075,6 +3304,18 @@
             });
         }
         var links = svgElement('g', {}, 'map-links');
+        var twoWay = regionName === null ? systemTwoWay() : {};
+        if (regionName === null) {
+            // Pointe de flèche des liaisons de la vue système.
+            var defs = svgElement('defs');
+            var marker = svgElement('marker', {
+                id: 'map-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5,
+                markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'
+            });
+            marker.appendChild(svgElement('path', { d: 'M0,0 L10,5 L0,10 z' }, 'map-link__arrow'));
+            defs.appendChild(marker);
+            canvas.appendChild(defs);
+        }
         (regionName === null ? systemLinks() : Array.isArray(region.links) ? region.links : []).forEach(function (link) {
             var from = positions[link[0]];
             var to = positions[link[1]];
@@ -3082,7 +3323,21 @@
                 return;
             }
             if (system) {
-                links.appendChild(svgElement('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y }, 'map-link'));
+                if (regionName !== null) {
+                    links.appendChild(svgElement('line', { x1: from.x, y1: from.y, x2: to.x, y2: to.y }, 'map-link'));
+                    return;
+                }
+                // Système solaire : arc courbe, fléché dans le sens de la
+                // progression, aux deux bouts pour une liaison à double sens.
+                var arc = systemArcPath(from, to, MAP_SUN, MAP_PLANET_BODY + 4);
+                if (arc === null) {
+                    return;
+                }
+                var attributes = { d: arc, 'marker-end': 'url(#map-arrow)' };
+                if (twoWay[[link[0], link[1]].sort().join('\n')]) {
+                    attributes['marker-start'] = 'url(#map-arrow)';
+                }
+                links.appendChild(svgElement('path', attributes, 'map-link map-link--directed'));
                 return;
             }
             var d;
@@ -3110,6 +3365,10 @@
                 group = svgButton('map-planet ' + planetToneClass(name) + matchClass(regionMatches(name)),
                     name + ', open the planet', { 'map-region': name });
                 group.appendChild(svgElement('circle', { cx: x, cy: y, r: MAP_PLANET_BODY }, 'map-planet__body'));
+                if (updatedRegions[mapKey(name)]) {
+                    group.appendChild(svgElement('circle', { cx: x + 20, cy: y - 20, r: 7 }, 'map-updated-dot'));
+                    group.setAttribute('aria-label', name + ', open the planet, drop tables updated recently');
+                }
                 // Comme dans le jeu : nom au-dessus de la planète, centré.
                 group.appendChild(svgLabel(name, x, y - 40, 'map-label map-label--planet'));
                 if (count > 0) {
@@ -3139,6 +3398,10 @@
                     displayName(name) + (entry ? ', show its drop tables' : ', no drop table'), { 'map-node': name });
                 group.appendChild(svgElement('circle', { cx: x, cy: y, r: 22 }, 'map-node__halo'));
                 group.appendChild(diamond(x, y, 16, 'map-node__shape'));
+                if (nodeUpdatedOn(regionName, name)) {
+                    group.appendChild(svgElement('circle', { cx: x + 13, cy: y - 13, r: 6 }, 'map-updated-dot'));
+                    group.setAttribute('aria-label', group.getAttribute('aria-label') + ', updated recently');
+                }
                 group.appendChild(svgLabel(name, x + 20, y + 8));
             }
             canvas.appendChild(group);
@@ -3163,13 +3426,30 @@
         menuRegion = state.map.region;
         clear(elements.mapRegionsList);
         var searching = mapSearching();
+        // Région affichée, ou son ancêtre présent dans le menu (Perita -> Tau,
+        // Earth Proxima -> Railjack) : marquée dans la liste.
+        var current = {};
+        var seen = 0;
+        for (var walk = state.map.region; walk !== null && seen < 10; walk = parentRegion(walk), seen += 1) {
+            current[mapKey(walk)] = true;
+        }
         extra.forEach(function (name) {
             var item = createElement('li');
+            var isCurrent = !!current[mapKey(name)];
             var row = createElement('button', 'history__row map-regions__row'
+                + (isCurrent ? ' is-current' : '')
                 + (searching ? (regionMatches(name) ? ' is-match' : ' is-dimmed') : ''));
             row.type = 'button';
             row.setAttribute('data-map-region', name);
+            if (isCurrent) {
+                row.setAttribute('aria-current', 'true');
+            }
             row.appendChild(createElement('span', 'history__text', name));
+            if (isCurrent) {
+                var check = svgElement('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, 'icon map-regions__check');
+                check.appendChild(svgElement('path', { d: 'M5 12l5 5L20 7' }));
+                row.appendChild(check);
+            }
             item.appendChild(row);
             elements.mapRegionsList.appendChild(item);
         });
@@ -3228,6 +3508,10 @@
             button.setAttribute('data-map-node', name);
             button.appendChild(createElement('span', 'map-offchart__mark'));
             button.appendChild(createElement('span', null, name));
+            var offchartUpdated = nodeUpdatedOn(state.map.region, name);
+            if (offchartUpdated) {
+                button.appendChild(updatedBadge(offchartUpdated));
+            }
             list.appendChild(button);
         });
         elements.mapOffchart.appendChild(list);
@@ -3245,6 +3529,17 @@
             ? 'Event: ' + state.map.node
             : state.map.region === OTHER_REGION ? state.map.node : state.map.region + '/' + displayName(state.map.node));
         header.appendChild(title);
+        var headerTools = createElement('div', 'map-node-card__tools');
+        var nodeUpdated = nodeUpdatedOn(state.map.region, state.map.node);
+        if (nodeUpdated) {
+            headerTools.appendChild(updatedBadge(nodeUpdated));
+        }
+        var share = createElement('button', 'button button--outline button--sm map-share');
+        share.type = 'button';
+        share.setAttribute('data-map-share', '');
+        share.appendChild(createElement('span', 'map-share__label', 'Copy link'));
+        headerTools.appendChild(share);
+        header.appendChild(headerTools);
         card.appendChild(header);
         if (mapIndex === null) {
             card.appendChild(renderState('Loading drop tables…', null));
@@ -3289,9 +3584,10 @@
         elements.mapBackLabel.textContent = parentRegion(region) || 'Solar system';
         elements.mapTitle.textContent = region === null ? 'Solar system' : region;
         // Badge à la teinte de la planète ; neutre pour une région sans teinte.
-        // Vue système : badge à la couleur du soleil (doré ; cyan pour Tau).
+        // Vue système : badge à la couleur du soleil (doré, Railjack compris ;
+        // cyan pour Tau). « Other » reste neutre (pas de teinte définie).
         elements.mapTitle.className = 'map-heading__title badge badge--tone '
-            + (region === null ? 'sun-tone' : planetToneClass(region));
+            + (region === null || mapKey(region) === 'railjack' ? 'sun-tone' : planetToneClass(region));
         var withLoot = renderMapCanvas(region);
         var entry = indexedRegion(region);
         if (mapIndex === null) {
@@ -3353,6 +3649,10 @@
                 label.appendChild(createElement('span', null, name));
             }
             button.appendChild(label);
+            var cardUpdated = nodeUpdatedOn(state.map.region, name);
+            if (cardUpdated) {
+                button.appendChild(updatedBadge(cardUpdated));
+            }
             row.appendChild(button);
         });
         elements.mapOffchart.appendChild(row);
@@ -3463,10 +3763,60 @@
                 handleTrackClick(trackButton);
                 return;
             }
+            var share = target.closest('[data-map-share]');
+            if (share) {
+                copyMapLink(share);
+                return;
+            }
             if (target.classList.contains('cell-link')) {
                 searchFor(target.textContent);
             }
         });
+    }
+
+    // Vue Search -> carte, sur le node de la ligne cliquée.
+    function showOnMap(region, node) {
+        if (!region || !node || !mapRegion(region)) {
+            return;
+        }
+        state.map.region = region;
+        state.map.node = null;
+        showView('map');
+        selectMapNode(node);
+    }
+
+    // Copie l'adresse de la vue (région et node) ; sans presse-papiers, le
+    // lien s'affiche sélectionné pour une copie à la main.
+    function copyMapLink(button) {
+        var url = window.location.href;
+        var label = button.querySelector('.map-share__label');
+        function flash(text) {
+            label.textContent = text;
+            window.setTimeout(function () {
+                label.textContent = 'Copy link';
+            }, 2000);
+        }
+        function manual() {
+            var field = button.parentNode.querySelector('.map-share__field');
+            if (!field) {
+                field = createElement('input', 'input map-share__field');
+                field.type = 'text';
+                field.readOnly = true;
+                field.setAttribute('aria-label', 'Link to this view');
+                button.parentNode.insertBefore(field, button);
+            }
+            field.value = url;
+            field.focus();
+            field.select();
+            flash('Copy it');
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url).then(function () {
+                flash('Link copied');
+            }, manual);
+        } else {
+            manual();
+        }
     }
 
     function renderUpdateTime(data) {
@@ -3563,7 +3913,10 @@
                 elements.changesCount.textContent = String(state.changes.length);
                 elements.changesButton.hidden = false;
                 renderUpdateTime(data);
+                // Avant l'index de la carte, qui réécrit Source sur certaines lignes.
+                markNewRows();
                 mapIndex = buildMapIndex();
+                computeUpdatedNodes();
                 readUrl();
                 render();
                 showView(state.view, true);
@@ -3643,6 +3996,11 @@
             var trackButton = target.closest('[data-track-action]');
             if (trackButton) {
                 handleTrackClick(trackButton);
+                return;
+            }
+            var pin = target.closest('.cell-map');
+            if (pin) {
+                showOnMap(pin.getAttribute('data-show-region'), pin.getAttribute('data-show-node'));
                 return;
             }
             if (target.classList.contains('cell-link')) {

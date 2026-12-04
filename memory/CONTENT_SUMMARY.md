@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.6.0**
+**Version courante : 0.7.0**
 
 ## Objet du projet
 
@@ -144,6 +144,29 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 ---
 
 # Historique des versions
+
+## Version 0.7.0 — 2026-12-04 15:13
+
+Le menu « Other regions » indique la région affichée, et les compteurs de missions d'Earth et de Lua ne se chevauchent plus.
+
+### Ajouté
+- En rouvrant le menu « Other regions », la région affichée est mise en évidence (fond teinté, barre à gauche, coche) ; depuis une région enfant, c'est son parent qui est marqué (Tau pour Perita, Railjack pour une région Proxima).
+- Un bouton « Copy link » dans l'en-tête des tables d'un node copie l'adresse de la vue (région et node), qui rouvre la carte sur ce node ; sans presse-papiers, le lien s'affiche sélectionné.
+- Les nodes dont les tables ont changé depuis 7 jours (historique « Update History ») portent un point vert sur la carte, leur planète aussi, et un badge « Updated » dans les listes, les cartes et l'en-tête de leurs tables. Tant que l'historique est vide, rien ne s'affiche.
+- Un loot ajouté depuis 7 jours porte un badge « New » à côté de son nom, dans la vue Search comme dans les tables de la carte (ligne retrouvée par sa catégorie et tous ses champs d'origine).
+- Vue Search : une épingle à côté d'une mission qui a sa place sur la carte ouvre la carte sur son node (essai).
+- Vue système : chaque liaison entre planètes est un arc courbe (bombé à l'opposé du soleil) qui porte une flèche dans le sens de la progression du Star Chart (de Mercury vers l'extérieur, le Void en destination), donné par la clé `progression` de `docs/starchart.js`, déduite des portes et corrigeable à la main. Les liaisons listées dans la clé `twoWay` portent une flèche aux deux bouts (liste vide pour l'instant). Deimos → Jupiter et Eris → Sedna restent à confirmer dans le jeu.
+- Un test vérifie que deux planètes alignées de la vue système laissent assez de place pour afficher leurs compteurs de missions côte à côte.
+
+### Modifié
+- Le titre de chaque région du menu « Other regions » prend sa propre teinte une fois la région ouverte (Duviri turquoise, Descendia orange, Höllvania violet, Sanctuary bleu, Events vert, Dark Refractory cyan comme Tau) ; Railjack prend la teinte dorée du système solaire et « Other » reste neutre. Le menu lui-même reste sans couleur par région.
+- Les cartes de Sanctuary prennent la même teinte bleu-violet que son titre, et les cartes The Circuit et Full Experience de Duviri la teinte turquoise de Duviri (Isleweaver garde son thème rose).
+
+### Supprimé
+[Aucun]
+
+### Corrigé
+- Earth et Lua sont un peu plus espacées sur la vue système, pour que leurs textes « xx missions » ne s'affichent plus l'un sur l'autre.
 
 ## Version 0.6.0 — 2026-11-30 16:25
 
