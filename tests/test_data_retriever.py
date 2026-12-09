@@ -600,6 +600,46 @@ class UpdateHistoryTest(unittest.TestCase):
         after = {"X:": [{"Rarity": "Rare", "Loot": "A"}]}
         self.assertEqual(retriever.compare_categories(before, after), [])
 
+    def test_region_rename_alone_is_not_a_change(self) -> None:
+        # Eris devenue « Eris Mortem » (2026-12-09) : mêmes lignes, seule la
+        # région de la source change, missions et alertes (« Event: »).
+        row = {"Source": "Eris/Akkad (Defense)", "Rotation": "Rotation A", "Loot": "Endo", "Percentage": "10.00%"}
+        event = {"Source": "Event: Eris/Cyath (Spy)", "Rotation": "Rotation B", "Loot": "Endo", "Percentage": "5.00%"}
+        before = {"Missions:": [row, event]}
+        after = {"Missions:": [
+            {**row, "Source": "Eris Mortem/Akkad (Defense)"},
+            {**event, "Source": "Event: Eris Mortem/Cyath (Spy)"},
+        ]}
+        self.assertEqual(retriever.compare_categories(before, after), [])
+
+    def test_renamed_region_keeps_its_real_loot_changes(self) -> None:
+        # Renommage ET pourcentage modifié : la ligne reste un changement.
+        before = {"Missions:": [{"Source": "Eris/Akkad (Defense)", "Loot": "Endo", "Percentage": "10.00%"}]}
+        moved = {"Source": "Eris Mortem/Akkad (Defense)", "Loot": "Endo", "Percentage": "12.00%"}
+        (change,) = retriever.compare_categories(before, {"Missions:": [moved]})
+        self.assertEqual((change["Added"], change["Removed"]), (1, 1))
+        self.assertEqual(change["Added Rows"], [moved])
+
+    def test_rename_pairs_one_for_one_and_new_regions_stay_added(self) -> None:
+        # Une ligne retirée n'excuse qu'une ligne ajoutée : le second
+        # exemplaire et une région nouvelle (Perita) restent des ajouts.
+        old = {"Source": "Eris/Akkad (Defense)", "Loot": "Endo"}
+        renamed = {"Source": "Eris Mortem/Akkad (Defense)", "Loot": "Endo"}
+        fresh = {"Source": "Perita/Basalt (Convoy)", "Loot": "Endo"}
+        (change,) = retriever.compare_categories(
+            {"Missions:": [old]}, {"Missions:": [renamed, renamed, fresh]}
+        )
+        self.assertEqual(change["Added Rows"], [renamed, fresh])
+        self.assertEqual(change["Removed"], 0)
+
+    def test_sources_without_region_are_never_paired(self) -> None:
+        # « Mutalist Alad V Assassinate » n'a pas de région : un ajout et un
+        # retrait différents ne doivent pas s'annuler.
+        before = {"Keys:": [{"Source": "Jordas Golem Assassinate", "Loot": "Endo"}]}
+        after = {"Keys:": [{"Source": "Mutalist Alad V Assassinate", "Loot": "Endo"}]}
+        (change,) = retriever.compare_categories(before, after)
+        self.assertEqual((change["Added"], change["Removed"]), (1, 1))
+
     def test_stored_rows_are_capped_but_counts_stay_exact(self) -> None:
         total = retriever.HISTORY_MAX_ROWS + 7
         rows = [{"Loot": f"Item {index}"} for index in range(total)]
