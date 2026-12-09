@@ -51,7 +51,7 @@ METADATA_KEYS = frozenset({TIMERS_KEY, VAULTED_KEY, HISTORY_KEY})
 HISTORY_MAX_ENTRIES = 30
 # Lignes conservées par catégorie et par sens (ajout, retrait) dans une entrée :
 # borne la taille de data.json si la page officielle est remaniée en bloc.
-HISTORY_MAX_ROWS = 500
+HISTORY_MAX_ROWS = 5000
 RELICS_CATEGORY = "Relics:"
 
 # Familles de reliques soumises au « Prime Vault ». Les autres (Requiem,
@@ -546,6 +546,53 @@ def _rows_only_in(rows: list, other: list) -> list:
     return only
 
 
+def _without_region(row: object) -> str | None:
+    """Clé d'une ligne sans la région de sa source, ou ``None``.
+
+    « Eris/Akkad (Defense) » et « Eris Mortem/Akkad (Defense) » donnent la
+    même clé ; le préfixe « Event: » est gardé. Une source sans « / » n'a
+    pas de région : ``None``.
+    """
+    if not isinstance(row, dict):
+        return None
+    source = str(row.get("Source", ""))
+    prefix, slash, rest = source.partition("/")
+    if not slash:
+        return None
+    event = "Event: " if prefix.startswith("Event:") else ""
+    return _row_key({**row, "Source": event + "/" + rest})
+
+
+def _drop_region_renames(added: list, removed: list) -> tuple[list, list]:
+    """Retirer les paires ajout/retrait qui ne sont qu'un renommage de région.
+
+    Quand les tables officielles renomment une région (Eris devenue « Eris
+    Mortem » le 2026-12-09), chaque ligne de la région apparaît retirée puis
+    ajoutée à l'identique, au nom près. Ces paires ne sont pas des
+    changements de loot : elles sont retirées des deux listes, une ligne
+    retirée pour une ligne ajoutée (multi-ensemble). Une ligne dont une autre
+    valeur change (loot, pourcentage, rotation) reste un changement.
+    """
+    available = Counter(key for key in map(_without_region, removed) if key is not None)
+    matched: Counter = Counter()
+    kept_added: list = []
+    for row in added:
+        key = _without_region(row)
+        if key is not None and available[key] > 0:
+            available[key] -= 1
+            matched[key] += 1
+        else:
+            kept_added.append(row)
+    kept_removed: list = []
+    for row in removed:
+        key = _without_region(row)
+        if key is not None and matched[key] > 0:
+            matched[key] -= 1
+        else:
+            kept_removed.append(row)
+    return kept_added, kept_removed
+
+
 def compare_categories(
     previous: dict[str, list], current: dict[str, list[DropRow]]
 ) -> list[dict[str, object]]:
@@ -554,6 +601,8 @@ def compare_categories(
     L'ordre des lignes ne compte pas, mais une ligne présente deux fois
     compte deux fois. Une ligne dont une valeur change compte pour une ligne
     retirée et une ligne ajoutée.
+    Une ligne seulement déplacée vers une région renommée (même ligne, seule
+    la région de la source change) n'est pas un changement.
 
     Args:
         previous: Catégories du jeu de données précédent.
@@ -574,6 +623,7 @@ def compare_categories(
         after = current.get(name, [])
         added = _rows_only_in(after, before)
         removed = _rows_only_in(before, after)
+        added, removed = _drop_region_renames(added, removed)
         if added or removed:
             changes.append(
                 {

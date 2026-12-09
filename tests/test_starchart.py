@@ -46,7 +46,13 @@ class StarchartFileTest(unittest.TestCase):
         for region, data in self.regions.items():
             names = [node[0] for node in data["nodes"]]
             self.assertEqual(len(names), len(set(names)), f"duplicate node in {region}")
-            for name, kind, x, y in data["nodes"]:
+            for node in data["nodes"]:
+                # 5e champ facultatif : côté du nom d'une mission.
+                self.assertIn(len(node), (4, 5), f"{region}: bad node {node}")
+                name, kind, x, y = node[:4]
+                if len(node) == 5:
+                    self.assertEqual(kind, "mission", f"{region}/{name}: label side on a {kind}")
+                    self.assertIn(node[4], ("left", "above", "below"), f"{region}/{name}: bad label side")
                 # Une vue système (System, Railjack) montre des planètes, et
                 # Railjack aussi un hub (Dry Dock).
                 system = region == SYSTEM or data.get("system")
@@ -71,7 +77,7 @@ class StarchartFileTest(unittest.TestCase):
         # Une porte sans liaison est inutilisable sur la carte du jeu.
         for region, data in self.planets.items():
             linked = {name for link in data["links"] for name in link}
-            for name, kind, _x, _y in data["nodes"]:
+            for name, kind, _x, _y, *_ in data["nodes"]:
                 if kind == "junction":
                     self.assertIn(name, linked, f"{region}: gate to {name} is not linked")
 
@@ -101,7 +107,7 @@ class StarchartFileTest(unittest.TestCase):
         for region, data in rings.items():
             x0, y0, radius = data["planet"]
             self.assertLess(data["ring"], radius, f"{region}: ring outside the sphere")
-            for name, kind, x, y in data["nodes"]:
+            for name, kind, x, y, *_ in data["nodes"]:
                 if kind == "mission":
                     distance = ((x - x0) ** 2 + (y - y0) ** 2) ** 0.5
                     self.assertAlmostEqual(distance, data["ring"], delta=1.5, msg=f"{region}/{name} off the ring")
@@ -162,7 +168,7 @@ class StarchartFileTest(unittest.TestCase):
         # entrée par liaison tracée (paire de portes), dans un seul sens.
         pairs = set()
         for region, data in self.planets.items():
-            for name, kind, _x, _y in data["nodes"]:
+            for name, kind, _x, _y, *_ in data["nodes"]:
                 if kind == "junction" and name in self.planets:
                     pairs.add(frozenset((region, name)))
         progression = self.regions[SYSTEM].get("progression", [])
@@ -207,7 +213,7 @@ class StarchartFileTest(unittest.TestCase):
         # Et chaque planète d'une vue système hors System a sa carte.
         for region, data in self.planets.items():
             if data.get("system"):
-                for name, kind, _x, _y in data["nodes"]:
+                for name, kind, _x, _y, *_ in data["nodes"]:
                     if kind == "planet":
                         self.assertEqual(children.get(name), region, f"{region}/{name} has no map with this parent")
 
@@ -229,6 +235,27 @@ class StarchartFileTest(unittest.TestCase):
             used[hits[0]] += 1
         for card, count in used.items():
             self.assertGreater(count, 0, f"Descendia/{card} gets no table")
+
+    def test_every_region_with_missions_exists_in_the_drop_tables(self):
+        # Les tables officielles peuvent renommer une région (Eris est
+        # devenue « Eris Mortem » le 2026-12-09) : tous les nodes de la
+        # région perdent alors leurs tables sans qu'aucun autre test échoue.
+        # Chaque région à missions doit exister dans Missions sous son nom
+        # ou celui de sa « source ».
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        known = {re.sub(r"^Event: ", "", str(r.get("Source", ""))).partition("/")[0].lower()
+                 for r in data_file["Missions:"]}
+        checked = 0
+        for region, data in self.planets.items():
+            if data.get("upcoming") or data.get("system") or data.get("cards") or data.get("places"):
+                continue
+            missions = [n for n in data["nodes"] if n[1] == "mission"]
+            if not missions or all(n[0] in data.get("tables", {}) or n[0] in data.get("bounties", {}) for n in missions):
+                continue
+            checked += 1
+            name = data.get("source", region).lower()
+            self.assertIn(name, known, f"{region}: no « {name}/… » source in Missions")
+        self.assertGreater(checked, 10, "too few regions checked")
 
     def test_offchart_missions_match_a_drop_table(self):
         # Une région hors carte n'a que ses noms pour retrouver ses tables :
@@ -252,6 +279,9 @@ class StarchartFileTest(unittest.TestCase):
             source = data.get("source", region).lower()
             missions = [n[0] for n in data["nodes"] if n[1] == "mission"]
             matched = [n for n in missions if (source, n.lower()) in sources]
+            # "bounties" : la catégorie est vérifiée par
+            # test_bounties_link_a_clickable_node_to_an_existing_category.
+            matched += [n for n in missions if n in data.get("bounties", {})]
             # "tables" : chaque lieu existe sur la carte et chaque table citée
             # existe dans les données de la région.
             for place, tables in data.get("tables", {}).items():
@@ -280,6 +310,10 @@ class StarchartFileTest(unittest.TestCase):
             ("Earth", "Plains of Eidolon"): "Cetus Bounty Rewards",
             ("Venus", "Orb Vallis"): "Orb Vallis Bounty Rewards",
             ("Deimos", "Cambion Drift"): "Cambion Drift Bounty Rewards",
+            # Les trois hubs de Fornax partagent les primes de Tau Fornax.
+            ("Fornax", "Lastbloom Lounge"): "Tau Fornax Bounty Rewards",
+            ("Fornax", "Manifold 90-8F"): "Tau Fornax Bounty Rewards",
+            ("Fornax", "Elder Rustgarden"): "Tau Fornax Bounty Rewards",
         }
         found = {}
         for region, data in self.planets.items():
@@ -290,8 +324,13 @@ class StarchartFileTest(unittest.TestCase):
                 self.assertTrue(data_file[category + ":"], f"{category} has no row")
                 found[(region, place)] = category
         self.assertEqual(found, expected)
-        # Une catégorie n'est rattachée qu'à un seul lieu.
-        self.assertEqual(len(set(found.values())), len(found))
+        # Une catégorie n'est rattachée qu'à une seule région (plusieurs de
+        # ses lieux peuvent la partager : les hubs de Fornax).
+        regions_of = {}
+        for (region, _place), category in found.items():
+            regions_of.setdefault(category, set()).add(region)
+        for category, regions in regions_of.items():
+            self.assertEqual(len(regions), 1, f"{category} linked from {sorted(regions)}")
 
     def test_settlements_are_not_clickable(self):
         # Hubs et lieux sans table propre : un clic n'y montrerait rien.
@@ -310,7 +349,7 @@ class StarchartFileTest(unittest.TestCase):
         # rester une vraie date, et les noms inconnus « ??? » n'existent que
         # dans ces régions (sinon un node sans table passerait inaperçu).
         upcoming = {r: v for r, v in self.planets.items() if "upcoming" in v}
-        self.assertEqual(set(upcoming), {"Tau", "Perita", "Fornax"})
+        self.assertEqual(set(upcoming), {"Tau"})
         for region, data in upcoming.items():
             self.assertRegex(data["upcoming"], r"^\d{4}-\d{2}-\d{2}$", f"{region}: bad date")
             parent = data.get("parent")
@@ -336,7 +375,7 @@ class StarchartFileTest(unittest.TestCase):
         # Une planète décorative n'a ni carte ni nom : « ??? #n », dans une
         # vue système.
         for region, data in self.planets.items():
-            for name, kind, _x, _y in data["nodes"]:
+            for name, kind, _x, _y, *_ in data["nodes"]:
                 if kind == "body":
                     self.assertTrue(data.get("system"), f"{region}/{name}: body outside a system view")
                     self.assertNotIn(name, self.planets, f"{region}/{name}: body with a map")
@@ -344,7 +383,7 @@ class StarchartFileTest(unittest.TestCase):
 
     def test_gates_lead_to_a_region_that_has_the_return_gate(self):
         for region, data in self.planets.items():
-            for name, kind, _x, _y in data["nodes"]:
+            for name, kind, _x, _y, *_ in data["nodes"]:
                 if kind != "junction":
                     continue
                 self.assertIn(name, self.planets, f"{region}: gate to unknown region {name}")

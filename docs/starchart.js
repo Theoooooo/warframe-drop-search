@@ -29,6 +29,8 @@
 // "cards" replaces the missions of a region with cards, in this order; each
 // card lists the prefixes of the sources it gathers, in any category:
 // {"The Circuit": ["Duviri/Endless: Tier ", "Duviri/The Circuit"]} (Duviri).
+// A mission node may take a 5th field placing its name "left", "above" or
+// "below" the diamond instead of on its right (Fornax, where names are long).
 // "cardThemes" gives one card its own look: {"Isleweaver": "isleweaver"}
 // adds the class map-cardnode--isleweaver (styles.css).
 // "noRotation": true hides the Rotation column of the card tables of a region
@@ -52,7 +54,7 @@ window.STARCHART = {
                 ["Ceres", "planet", 778, 315],
                 ["Zariman", "planet", 240, 385],
                 ["Mars", "planet", 1158, 365],
-                ["Eris", "planet", 1415, 350],
+                ["Eris Mortem", "planet", 1415, 350],
                 ["Deimos", "planet", 1035, 405],
                 ["Jupiter", "planet", 582, 535],
                 ["Void", "planet", 250, 545],
@@ -84,8 +86,8 @@ window.STARCHART = {
                 ["Uranus", "Neptune"],
                 ["Neptune", "Pluto"],
                 ["Neptune", "Void"],
-                ["Pluto", "Eris"],
-                ["Eris", "Sedna"],
+                ["Pluto", "Eris Mortem"],
+                ["Eris Mortem", "Sedna"],
                 ["Sedna", "Void"]
             ],
             "twoWay": [],
@@ -363,7 +365,7 @@ window.STARCHART = {
                 ["Void", "junction", 513, 691],
                 ["Marid", "mission", 864, 742],
                 ["Adaro", "mission", 1182, 758],
-                ["Eris", "junction", 1526, 769],
+                ["Eris Mortem", "junction", 1526, 769],
                 ["Kelpie", "mission", 679, 782],
                 ["Selkie", "mission", 1068, 882],
                 ["Charybdis", "mission", 796, 905]
@@ -373,7 +375,7 @@ window.STARCHART = {
                 ["Hydron", "Kappa"],
                 ["Hydron", "Rusalka"],
                 ["Rusalka", "Naga"],
-                ["Naga", "Eris"],
+                ["Naga", "Eris Mortem"],
                 ["Berehynia", "Rusalka"],
                 ["Berehynia", "Sangeru"],
                 ["Merrow", "Nakki"],
@@ -710,7 +712,7 @@ window.STARCHART = {
                 ["Yuvarium", "Grimaldi"]
             ]
         },
-        "Eris": {
+        "Eris Mortem": {
             "tables": {"Jordas Golem": ["Jordas Golem Assassinate"], "Mutalist Alad V": ["Mutalist Alad V Assassinate"]},
             "nodes": [
                 ["Sedna", "junction", 767, 248],
@@ -789,7 +791,7 @@ window.STARCHART = {
         "Pluto": {
             "planet": [1230, 560, 285],
             "nodes": [
-                ["Eris", "junction", 863, 236],
+                ["Eris Mortem", "junction", 863, 236],
                 ["Hieracon", "mission", 1193, 311],
                 ["Hades", "mission", 1358, 343],
                 ["Regna", "mission", 1127, 392],
@@ -806,7 +808,7 @@ window.STARCHART = {
                 ["Neptune", "junction", 1035, 928]
             ],
             "links": [
-                ["Eris", "Acheron"],
+                ["Eris Mortem", "Acheron"],
                 ["Acheron", "Oceanum"],
                 ["Hieracon", "Regna"],
                 ["Regna", "Oceanum"],
@@ -865,43 +867,42 @@ window.STARCHART = {
             "centered": true,
             "offchart": true,
             "parent": "Tau",
-            "upcoming": "2026-12-09",
             "planet": [963, 580, 360],
             "ring": 270,
             "nodes": [
-                ["??? #1", "mission", 739, 429],
-                ["??? #2", "mission", 699, 525],
-                ["??? #3", "mission", 695, 609],
+                ["Silica", "mission", 739, 429],
+                ["Ooid", "mission", 699, 525],
+                ["Olivine", "mission", 695, 609],
                 ["World-Seeder Oasis", "hub", 963, 580],
-                ["??? #4", "mission", 1185, 426],
-                ["??? #5", "mission", 1227, 524],
-                ["??? #6", "mission", 1231, 609]
+                ["Coral", "mission", 1185, 426],
+                ["Basalt", "mission", 1227, 524],
+                ["Garnet", "mission", 1231, 609]
             ],
             "links": [
-                ["??? #1", "??? #2"],
-                ["??? #2", "World-Seeder Oasis"],
-                ["??? #3", "World-Seeder Oasis"],
-                ["??? #1", "??? #4"],
-                ["??? #4", "??? #5"],
-                ["??? #5", "??? #6"]
+                ["Silica", "Ooid"],
+                ["Ooid", "World-Seeder Oasis"],
+                ["Olivine", "World-Seeder Oasis"],
+                ["Silica", "Coral"],
+                ["Coral", "Basalt"],
+                ["Basalt", "Garnet"]
             ]
         },
         "Fornax": {
             "centered": true,
             "offchart": true,
             "parent": "Tau",
-            "upcoming": "2026-12-09",
+            "bounties": {"Lastbloom Lounge": "Tau Fornax Bounty Rewards", "Manifold 90-8F": "Tau Fornax Bounty Rewards", "Elder Rustgarden": "Tau Fornax Bounty Rewards"},
             "hull": [[624, 290], [1272, 290], [956, 869]],
             "nodes": [
-                ["Lastbloom Lounge", "hub", 726, 344],
-                ["Manifold 90-8F", "hub", 1186, 344],
-                ["??? #1", "mission", 856, 452],
-                ["??? #2", "mission", 956, 452],
-                ["??? #3", "mission", 1059, 452],
-                ["??? #4", "mission", 905, 527],
-                ["??? #5", "mission", 1010, 527],
-                ["??? #6", "mission", 956, 608],
-                ["???", "hub", 956, 775]
+                ["Lastbloom Lounge", "mission", 726, 344],
+                ["Manifold 90-8F", "mission", 1186, 344],
+                ["Spy", "mission", 856, 452, "left"],
+                ["Racket", "mission", 956, 452, "above"],
+                ["Assassination", "mission", 1059, 452],
+                ["Mayhem", "mission", 905, 527, "left"],
+                ["Void Cascade", "mission", 1010, 527],
+                ["Survival", "mission", 956, 608, "below"],
+                ["Elder Rustgarden", "mission", 956, 775]
             ],
             "links": []
         },

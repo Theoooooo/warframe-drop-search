@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.7.0**
+**Version courante : 0.8.0**
 
 ## Objet du projet
 
@@ -144,6 +144,30 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 ---
 
 # Historique des versions
+
+## Version 0.8.0 — 2026-12-10 00:40
+
+Le système Tau est sorti : Perita et Fornax affichent leurs tables, Eris devient Eris Mortem, et les nouveautés d'une grosse mise à jour sont toutes marquées « New ».
+
+### Ajouté
+- Données de la mise à jour du 9 décembre 2026 (Tau) : missions de Perita et de Fornax, alertes de Fornax et nouvelle catégorie « Tau Fornax Bounty Rewards ».
+- Perita : les six missions portent leur nom le long de l'arc, de gauche à droite Olivine, Ooid, Silica, Coral, Basalt et Garnet, et affichent leurs tables. La région n'est plus marquée « à venir ».
+- Fornax : les six missions portent leur nom (Spy, Racket et Assassination en haut, Mayhem et Void Cascade au milieu, Survival en bas) et le hub du bas s'appelle Elder Rustgarden. Les trois hubs (Lastbloom Lounge, Manifold 90-8F, Elder Rustgarden) affichent les tables « Tau Fornax Bounty Rewards ». La région n'est plus marquée « à venir ».
+- Un node de mission accepte un 5e champ facultatif dans `docs/starchart.js` pour placer son nom à gauche, au-dessus ou en dessous du losange (`"left"`, `"above"`, `"below"`), utilisé sur Fornax où les noms longs se chevauchaient.
+- Des tests vérifient que chaque région de la carte à missions existe sous son nom dans les tables officielles (un renommage comme celui d'Eris est détecté), et qu'un renommage de région seul n'est pas compté comme un changement de loot.
+
+### Modifié
+- Eris devient Eris Mortem, comme dans les tables officielles et sur le Star Chart : vue système, carte, jonctions de Sedna et Pluto, et teinte de la planète.
+- Le bouton « Changes » de l'en-tête n'affiche plus que son icône et le nombre de changements (le mot reste lu par les lecteurs d'écran) ; le nombre reste visible sur petit écran.
+- Le menu « Changes » replie chaque catégorie de changements : seul son titre et ses totaux s'affichent, un clic ou Entrée ouvre son tableau. Une catégorie seule s'ouvre directement.
+- `data-retriever.py` conserve jusqu'à 5 000 lignes ajoutées ou retirées par catégorie dans l'historique (500 auparavant) : les 827 lignes de Tau étaient coupées et n'étaient pas marquées « New ».
+
+### Supprimé
+[Aucun]
+
+### Corrigé
+- Les missions d'Eris Mortem retrouvent leurs tables, perdues quand les tables officielles ont renommé la région.
+- Un renommage de région n'est plus compté comme des lignes retirées et ajoutées : les lignes d'Eris ne sont plus marquées « New » pour ce seul changement de nom (les reliques modifiées le restent, comme sur les autres planètes).
 
 ## Version 0.7.0 — 2026-12-04 15:13
 
