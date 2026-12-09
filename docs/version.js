@@ -6,6 +6,11 @@
 // si les deux divergent.
 window.APP_VERSIONS = [
     {
+        version: '0.8.0',
+        date: '2026-12-10',
+        summary: 'The Tau system is out: Perita and Fornax show their missions and drop tables, and the three Fornax hubs show the Tau Fornax bounty rewards. Eris becomes Eris Mortem and finds its tables again. All Tau loot is marked New, while the Eris rename alone is no longer counted as a change. The Changes button shows only its icon and count, and its categories fold.'
+    },
+    {
         version: '0.7.0',
         date: '2026-12-04',
         summary: 'Map: copy a link to the node you are viewing, recently updated nodes and newly added loot are marked, and a pin in Search results opens the mission on the map. Arrows on the solar system links show the Star Chart progression. The Other regions menu highlights the region you are on, and each of those regions has its own title colour (Railjack matches the solar system); Sanctuary cards and the Duviri Circuit and Full Experience cards use their region colour. Earth and Lua are spaced a little further apart so their mission counts no longer overlap.'
