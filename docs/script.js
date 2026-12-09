@@ -1947,9 +1947,13 @@
 
     // Tableau d'une catégorie modifiée : les colonnes du tableau de recherche,
     // précédées d'une colonne « + » (ligne ajoutée) ou « − » (ligne retirée).
-    function renderChangeCategory(change) {
-        var section = createElement('section', 'change-category');
-        var title = createElement('h3', 'change-category__title', categoryLabel(String(change.Name)));
+    // Une catégorie de changements se replie : <details> natif, le titre et
+    // ses totaux restent visibles, le tableau s'ouvre au clic ou au clavier.
+    function renderChangeCategory(change, open) {
+        var section = createElement('details', 'change-category');
+        section.open = open === true;
+        var title = createElement('summary', 'change-category__title');
+        title.appendChild(createElement('h3', 'change-category__name', categoryLabel(String(change.Name))));
         title.appendChild(changeCount('change-count--added', '+', change.Added));
         title.appendChild(changeCount('change-count--removed', '−', change.Removed));
         section.appendChild(title);
@@ -2261,10 +2265,12 @@
         summary.appendChild(createElement('span', 'change__detail',
             entry.Categories.length + (entry.Categories.length === 1 ? ' category' : ' categories')));
         block.appendChild(summary);
-        entry.Categories.forEach(function (change) {
-            if (change && typeof change === 'object') {
-                block.appendChild(renderChangeCategory(change));
-            }
+        // Repliées par défaut ; une catégorie seule s'ouvre directement.
+        var categories = entry.Categories.filter(function (change) {
+            return change && typeof change === 'object';
+        });
+        categories.forEach(function (change) {
+            block.appendChild(renderChangeCategory(change, categories.length === 1));
         });
         elements.changesList.appendChild(block);
     }
@@ -2941,6 +2947,23 @@
     // l'espacement de styles.css : 0.12em pour les planètes, 0.06em sinon).
     var CENTERED_LABEL_SHIFT = { 'map-label--planet': '0.06em', 'map-label--centered': '0.03em' };
 
+    // Nom d'une mission, à droite du losange par défaut. Le 5e champ
+    // facultatif d'un node de starchart.js le place ailleurs quand les
+    // nodes sont trop proches pour des noms longs (Fornax) : "left",
+    // "above" ou "below".
+    function missionLabel(name, x, y, side) {
+        if (side === 'left') {
+            return svgLabel(name, x - 20, y + 8, 'map-label map-label--end');
+        }
+        if (side === 'above') {
+            return svgLabel(name, x, y - 28, 'map-label map-label--centered');
+        }
+        if (side === 'below') {
+            return svgLabel(name, x, y + 44, 'map-label map-label--centered');
+        }
+        return svgLabel(name, x + 20, y + 8);
+    }
+
     function svgLabel(text, x, y, className) {
         var label = svgElement('text', { x: x, y: y }, className || 'map-label');
         Object.keys(CENTERED_LABEL_SHIFT).some(function (name) {
@@ -3402,7 +3425,7 @@
                     group.appendChild(svgElement('circle', { cx: x + 13, cy: y - 13, r: 6 }, 'map-updated-dot'));
                     group.setAttribute('aria-label', group.getAttribute('aria-label') + ', updated recently');
                 }
-                group.appendChild(svgLabel(name, x + 20, y + 8));
+                group.appendChild(missionLabel(name, x, y, node[4]));
             }
             canvas.appendChild(group);
         });

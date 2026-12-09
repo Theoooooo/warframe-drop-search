@@ -59,7 +59,7 @@
     --planet-neptune: #7f9cff;
     --planet-pluto: #b0a8c8;
     --planet-sedna: #d88a70;
-    --planet-eris: #6fd8b8;
+    --planet-eris-mortem: #6fd8b8;
     --planet-void: #e8e4c0;
     --planet-kuva-fortress: #f07f6a;
     --planet-zariman: #5fe0e0;
@@ -127,7 +127,7 @@
     --planet-neptune: #2b45b8;
     --planet-pluto: #5a4f80;
     --planet-sedna: #93402a;
-    --planet-eris: #11795c;
+    --planet-eris-mortem: #11795c;
     --planet-void: #6e6a3a;
     --planet-kuva-fortress: #a52a1a;
     --planet-zariman: #0b7478;
@@ -1707,6 +1707,42 @@ tr:hover .track:not(.track--on) .track__button,
     padding: 0.625rem 1rem;
     font-size: 0.9375rem;
     font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.change-category__title::-webkit-details-marker {
+    display: none;
+}
+
+/* Chevron : pointe à droite replié, vers le bas ouvert. */
+.change-category__title::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid var(--muted-foreground);
+    border-bottom: 2px solid var(--muted-foreground);
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+}
+
+.change-category[open] > .change-category__title::before {
+    transform: rotate(45deg);
+}
+
+.change-category__title:hover {
+    background: var(--accent);
+}
+
+.change-category__title:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.change-category__name {
+    margin: 0;
+    font: inherit;
 }
 
 .change-category__note {
@@ -2308,6 +2344,11 @@ tr:hover .track:not(.track--on) .track__button,
     text-anchor: middle;
 }
 
+/* Nom placé à gauche du node (5e champ "left" d'un node de starchart.js). */
+.map-label--end {
+    text-anchor: end;
+}
+
 /* Si un letter-spacing change ici ou sur .map-label, ajuster
    CENTERED_LABEL_SHIFT dans script.js (moitié de l'espacement). */
 .map-label--planet {
@@ -2438,7 +2479,7 @@ tr:hover .track:not(.track--on) .track__button,
 .planet-neptune { --tone: var(--planet-neptune); }
 .planet-pluto { --tone: var(--planet-pluto); }
 .planet-sedna { --tone: var(--planet-sedna); }
-.planet-eris { --tone: var(--planet-eris); }
+.planet-eris-mortem { --tone: var(--planet-eris-mortem); }
 .planet-void { --tone: var(--planet-void); }
 .planet-kuva-fortress { --tone: var(--planet-kuva-fortress); }
 .planet-zariman { --tone: var(--planet-zariman); }
@@ -2908,9 +2949,7 @@ tr:hover .track:not(.track--on) .track__button,
 }
 
 @media (max-width: 899px) {
-    .header-tab .count-pill,
-    .changes-button__label,
-    #changes-count {
+    .header-tab .count-pill {
         display: none;
     }
 }
