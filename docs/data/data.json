@@ -111256,126 +111256,6 @@
             "Percentage": "9.68%"
         },
         {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Vitality",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Fast Deflection",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Rush",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Magazine Warp",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Trick Mag",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Pressure Point",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Ammo Drum",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Fast Hands",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Quickdraw",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Health Restore (Large)",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Omni Ammo Box",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "North Wind",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Shocking Touch",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Molten Impact",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Stretch",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
             "Source": "Europa/Cholistan (Excavation)",
             "Mission Type": "Excavation",
             "Rotation": "Rotation A",
@@ -111638,126 +111518,6 @@
             "Loot": "Axi C14 Relic",
             "Rarity": "Rare",
             "Percentage": "9.68%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Vitality",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Fast Deflection",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Rush",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Magazine Warp",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Trick Mag",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Pressure Point",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Ammo Drum",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Fast Hands",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Quickdraw",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Health Restore (Large)",
-            "Rarity": "Uncommon",
-            "Percentage": "10.84%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Omni Ammo Box",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "North Wind",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Shocking Touch",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Molten Impact",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
-        },
-        {
-            "Source": "Event: Europa/Cryotic Front (Capture)",
-            "Mission Type": "Capture",
-            "Rotation": "no_rotation",
-            "Loot": "Stretch",
-            "Rarity": "Legendary",
-            "Percentage": "0.34%"
         },
         {
             "Source": "Void/Teshub (Exterminate)",
@@ -133432,310 +133192,6 @@
             "Percentage": "4.67%"
         },
         {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "2X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.81%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "1500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.81%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "1000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.81%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.87%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.79%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.79%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "4X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "12.50%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "2500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "12.50%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "2000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "12.50%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.33%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.08%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.08%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "6X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.19%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "3500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.19%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "4000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.19%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A25 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi V14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A24 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.46%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "5.22%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "5.22%"
-        },
-        {
-            "Source": "Fornax/Mayhem (Mayhem)",
-            "Mission Type": "Mayhem",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "3.73%"
-        },
-        {
             "Source": "Fornax/Spy (Spy)",
             "Mission Type": "Spy",
             "Rotation": "Rotation A",
@@ -134048,358 +133504,6 @@
             "Percentage": "2.39%"
         },
         {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "2X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "1500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "1000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation A",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "4X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "2500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "2000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation B",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "6X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "3500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "4000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A25 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi V14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A24 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Survival (Survival)",
-            "Mission Type": "Survival",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
             "Source": "Fornax/Racket (Racket)",
             "Mission Type": "Racket",
             "Rotation": "Rotation A",
@@ -134750,1166 +133854,6 @@
             "Loot": "Rain & Shine Left Gauntlet Blueprint",
             "Rarity": "Rare",
             "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "2X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "1500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "1000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.63%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.75%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation A",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.78%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "4X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "2500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "2000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "12.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "8.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "6X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "3500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "4000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "10.00%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A25 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi V14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A24 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Racket (Racket)",
-            "Mission Type": "Racket",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.67%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation A",
-            "Loot": "5X 10,000 Bits Cache",
-            "Rarity": "Common",
-            "Percentage": "33.33%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation A",
-            "Loot": "3000 Endo",
-            "Rarity": "Common",
-            "Percentage": "33.33%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation A",
-            "Loot": "5000X Chips",
-            "Rarity": "Common",
-            "Percentage": "33.33%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "9.48%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "3.16%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "10000X Chips",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.38%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.86%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.86%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.86%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "5.86%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.78%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.78%"
-        },
-        {
-            "Source": "Fornax/Spy (Spy)",
-            "Mission Type": "Spy",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "2.39%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "5X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "13.82%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "3000 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "13.82%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "5000X Chips",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.11%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.70%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.70%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.70%"
-        },
-        {
-            "Source": "Fornax/Assassination (Assassination)",
-            "Mission Type": "Assassination",
-            "Rotation": "no_rotation",
-            "Loot": "Vondar Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "3.29%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "2X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.54%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "1500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.54%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "1000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.54%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso K9 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso S16 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V18 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso A12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso D10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Meso V20 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.69%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.77%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.77%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.77%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.77%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation A",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Legendary",
-            "Percentage": "0.77%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "4X 10,000 Bits Cache",
-            "Rarity": "Uncommon",
-            "Percentage": "11.76%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "2500 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "11.76%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "2000X Chips",
-            "Rarity": "Uncommon",
-            "Percentage": "11.76%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C7 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo Y2 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo A17 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo K10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo R6 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Neo C10 Relic",
-            "Rarity": "Rare",
-            "Percentage": "7.84%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Dabormu Blade Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.96%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Rain & Shine Left Gauntlet Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.96%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.96%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.96%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation B",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.96%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "6X 10,000 Bits Cache",
-            "Rarity": "Rare",
-            "Percentage": "9.55%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "3500 Endo",
-            "Rarity": "Rare",
-            "Percentage": "9.55%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "4000X Chips",
-            "Rarity": "Rare",
-            "Percentage": "9.55%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A25 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi V14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C12 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi A24 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi C13 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Axi K14 Relic",
-            "Rarity": "Rare",
-            "Percentage": "6.37%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Dabormu Handle Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Barrel Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Receiver Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Stock Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Vondar Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
-        },
-        {
-            "Source": "Fornax/Void Cascade (Void Cascade)",
-            "Mission Type": "Void Cascade",
-            "Rotation": "Rotation C",
-            "Loot": "Rain & Shine Right Gauntlet Blueprint",
-            "Rarity": "Rare",
-            "Percentage": "4.46%"
         },
         {
             "Source": "Event: Fornax/Lastbloom Lounge To Manifold 90-Bf (Assassination)",
@@ -305772,102 +303716,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Help Clem Retrieve The Relic",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Clem Clone Blueprint",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Mutalist Alad V Assassinate",
             "Mission Type": "no_mission_type",
             "Rotation": "no_rotation",
@@ -309983,150 +307831,6 @@
             "Source": "Operation: Orphix Venom",
             "Mission Type": "no_mission_type",
             "Rotation": "Rotation A",
-            "Loot": "Lavos Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Chassis Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Neuroptics Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Systems Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Cordatus Helmet Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "22.22%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "1000 Endo",
-            "Rarity": "Common",
-            "Percentage": "33.33%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Barrel",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Receiver",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Stock",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "2000 Endo",
-            "Rarity": "Common",
-            "Percentage": "55.56%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Aviator",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Rage",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Enemy Sense",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Deflection",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Rebuke",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Repair",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Augur",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
             "Loot": "Necramech Aviator",
             "Rarity": "Rare",
             "Percentage": "6.52%"
@@ -310274,174 +307978,6 @@
             "Loot": "2250 Endo",
             "Rarity": "Very Common",
             "Percentage": "71.16%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Chassis Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Neuroptics Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Systems Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "Lavos Cordatus Helmet Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "22.22%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation A",
-            "Loot": "1000 Endo",
-            "Rarity": "Common",
-            "Percentage": "33.33%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Barrel",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Receiver",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "Cedo Stock",
-            "Rarity": "Uncommon",
-            "Percentage": "11.11%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation B",
-            "Loot": "2000 Endo",
-            "Rarity": "Common",
-            "Percentage": "55.56%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Aviator",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Rage",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Enemy Sense",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Deflection",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Rebuke",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Repair",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Operation: Orphix Venom",
-            "Mission Type": "no_mission_type",
-            "Rotation": "Rotation C",
-            "Loot": "Necramech Augur",
-            "Rarity": "Uncommon",
-            "Percentage": "14.29%"
-        },
-        {
-            "Source": "Mutalist Alad V Assassinate",
-            "Mission Type": "no_mission_type",
-            "Rotation": "no_rotation",
-            "Loot": "Mesa Neuroptics Blueprint",
-            "Rarity": "Common",
-            "Percentage": "38.72%"
-        },
-        {
-            "Source": "Mutalist Alad V Assassinate",
-            "Mission Type": "no_mission_type",
-            "Rotation": "no_rotation",
-            "Loot": "Mesa Chassis Blueprint",
-            "Rarity": "Common",
-            "Percentage": "38.72%"
-        },
-        {
-            "Source": "Mutalist Alad V Assassinate",
-            "Mission Type": "no_mission_type",
-            "Rotation": "no_rotation",
-            "Loot": "Mesa Systems Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "22.56%"
         },
         {
             "Source": "Orokin Derelict Assassinate",
@@ -334958,14 +332494,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Level  55 - 60 Tau Fornax Docks Bounty",
-            "Rotation": "no_rotation",
-            "Stage": "Final stage",
-            "Loot": "270000X Chips",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Level  55 - 60 Tau Fornax Junkyard Bounty",
             "Rotation": "no_rotation",
             "Stage": "Final stage",
@@ -335214,14 +332742,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Level  55 - 60 Tau Fornax Junkyard Bounty",
-            "Rotation": "no_rotation",
-            "Stage": "Final stage",
-            "Loot": "270000X Chips",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Level  55 - 60 Tau Fornax Casino Bounty",
             "Rotation": "no_rotation",
             "Stage": "Final stage",
@@ -335460,14 +332980,6 @@
             "Loot": "100000X Chips",
             "Rarity": "Rare",
             "Percentage": "5.56%"
-        },
-        {
-            "Source": "Level  55 - 60 Tau Fornax Casino Bounty",
-            "Rotation": "no_rotation",
-            "Stage": "Final stage",
-            "Loot": "270000X Chips",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
         },
         {
             "Source": "Level  55 - 60 Tau Fornax Casino Bounty",
@@ -344972,34 +342484,6 @@
             "Percentage": "25.00%"
         },
         {
-            "Source": "Demolisher Machinist",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Machinist",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Machinist",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Machinist",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
             "Source": "Demolisher Bailiff",
             "Loot Drop Chance": "15.00%",
             "Loot": "Smite Grineer",
@@ -345024,62 +342508,6 @@
             "Source": "Demolisher Bailiff",
             "Loot Drop Chance": "15.00%",
             "Loot": "Cleanse Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bailiff",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bailiff",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bailiff",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bailiff",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Hyena",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Hyena",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Hyena",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Hyena",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Corpus",
             "Rarity": "Uncommon",
             "Percentage": "25.00%"
         },
@@ -345196,34 +342624,6 @@
             "Percentage": "25.00%"
         },
         {
-            "Source": "Demolisher Anti Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Anti Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Anti Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Anti Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
             "Source": "Demolisher Heavy Gunner",
             "Loot Drop Chance": "15.00%",
             "Loot": "Smite Grineer",
@@ -345246,62 +342646,6 @@
         },
         {
             "Source": "Demolisher Heavy Gunner",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Heavy Gunner",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Heavy Gunner",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Heavy Gunner",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Heavy Gunner",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Nox",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Nox",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Nox",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Grineer",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Nox",
             "Loot Drop Chance": "15.00%",
             "Loot": "Cleanse Grineer",
             "Rarity": "Uncommon",
@@ -345360,34 +342704,6 @@
             "Source": "Demolisher Charger",
             "Loot Drop Chance": "15.00%",
             "Loot": "Cleanse Infested",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bursa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Smite Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bursa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Expel Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bursa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Bane Of Corpus",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Demolisher Bursa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Cleanse Corpus",
             "Rarity": "Uncommon",
             "Percentage": "25.00%"
         },
@@ -345764,62 +343080,6 @@
         },
         {
             "Source": "Tusk Reaver",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "80 Endo",
-            "Rarity": "Legendary",
-            "Percentage": "0.50%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Pressure Point",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Vitality",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Heated Charge",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Diamond Skin",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Heavy Trauma",
-            "Rarity": "Legendary",
-            "Percentage": "0.50%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Streamline",
-            "Rarity": "Legendary",
-            "Percentage": "0.50%"
-        },
-        {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Iron Phoenix",
-            "Rarity": "Legendary",
-            "Percentage": "0.50%"
-        },
-        {
-            "Source": "Tusk Hellion",
             "Loot Drop Chance": "3.00%",
             "Loot": "80 Endo",
             "Rarity": "Legendary",
@@ -349184,62 +346444,6 @@
             "Loot": "Target Acquired",
             "Rarity": "Rare",
             "Percentage": "8.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Shocking Touch",
-            "Rarity": "Uncommon",
-            "Percentage": "18.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Molten Impact",
-            "Rarity": "Uncommon",
-            "Percentage": "18.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "North Wind",
-            "Rarity": "Uncommon",
-            "Percentage": "18.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Fever Strike",
-            "Rarity": "Uncommon",
-            "Percentage": "18.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Eleventh Storm",
-            "Rarity": "Uncommon",
-            "Percentage": "18.33%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Target Acquired",
-            "Rarity": "Rare",
-            "Percentage": "2.78%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Tempo Royale",
-            "Rarity": "Rare",
-            "Percentage": "2.78%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Spinning Needle",
-            "Rarity": "Rare",
-            "Percentage": "2.78%"
         },
         {
             "Source": "Wolf Of Saturn Six",
@@ -356011,48 +353215,6 @@
             "Percentage": "2.01%"
         },
         {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Argon Plating",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Energy Inversion",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Enhanced Durability",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Auxiliary Power",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Superior Defenses",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "System Reroute",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
             "Source": "Uncommon Grineer Storage Container",
             "Loot Drop Chance": "5.00%",
             "Loot": "Argon Plating",
@@ -360848,55 +358010,6 @@
             "Percentage": "2.01%"
         },
         {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Argon Plating",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Energy Inversion",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Enhanced Durability",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Auxiliary Power",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Auxiliary Power",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Superior Defenses",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "System Reroute",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
             "Source": "Corrupted Nullifier",
             "Loot Drop Chance": "3.00%",
             "Loot": "Intruder",
@@ -363312,102 +360425,11 @@
             "Percentage": "7.52%"
         },
         {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "True Steel",
-            "Rarity": "Uncommon",
-            "Percentage": "25.81%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Steel Fiber",
-            "Rarity": "Uncommon",
-            "Percentage": "25.81%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Vitality",
-            "Rarity": "Uncommon",
-            "Percentage": "25.81%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Shocking Touch",
-            "Rarity": "Rare",
-            "Percentage": "7.52%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Lethal Momentum",
-            "Rarity": "Rare",
-            "Percentage": "7.52%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Cryo Rounds",
-            "Rarity": "Rare",
-            "Percentage": "7.52%"
-        },
-        {
             "Source": "Reinforced Corpus Storage Container",
             "Loot Drop Chance": "100.00%",
             "Loot": "80 Endo",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Argon Plating",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Energy Inversion",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Enhanced Durability",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Auxiliary Power",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Auxiliary Power",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Superior Defenses",
-            "Rarity": "Rare",
-            "Percentage": "5.53%"
-        },
-        {
-            "Source": "Reinforced Grineer Storage Container",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "System Reroute",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
         },
         {
             "Source": "Reinforced Grineer Storage Container",
@@ -365013,62 +362035,6 @@
             "Percentage": "2.01%"
         },
         {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Regen",
-            "Rarity": "Uncommon",
-            "Percentage": "18.97%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Rupture",
-            "Rarity": "Uncommon",
-            "Percentage": "18.97%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Calculated Redirection",
-            "Rarity": "Uncommon",
-            "Percentage": "18.97%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "15 Endo",
-            "Rarity": "Uncommon",
-            "Percentage": "18.97%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Convulsion",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Speed Trigger",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Fracturing Wind",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "80 Endo",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
             "Source": "Deimos Leaper",
             "Loot Drop Chance": "3.00%",
             "Loot": "Assault Mode",
@@ -366603,55 +363569,6 @@
         },
         {
             "Source": "Bladeswarm Dreg",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Artillery Cheap Shot",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Shatter Burst",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Breach Quanta",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Fire Suppression",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Orgone Tuning Matrix",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Flow Burn",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Defensive Fire",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
             "Loot Drop Chance": "15.00%",
             "Loot": "Artillery Cheap Shot",
             "Rarity": "Ultra Rare",
@@ -369785,48 +366702,6 @@
             "Loot": "Contagious Spread",
             "Rarity": "Uncommon",
             "Percentage": "11.28%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "15 Endo",
-            "Rarity": "Very Common",
-            "Percentage": "75.88%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Hawk Eye",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Shotgun Barrage",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.37%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "Shock Absorbers",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
-            "Loot Drop Chance": "3.00%",
-            "Loot": "80 Endo",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
         },
         {
             "Source": "Narmer Shield Osprey",
@@ -378668,55 +375543,6 @@
             "Loot": "Artillery Cheap Shot",
             "Rarity": "Ultra Rare",
             "Percentage": "1.37%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Shatter Burst",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Breach Quanta",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Fire Suppression",
-            "Rarity": "Uncommon",
-            "Percentage": "25.29%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Orgone Tuning Matrix",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Flow Burn",
-            "Rarity": "Uncommon",
-            "Percentage": "11.06%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Particle Ram",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Artillery Cheap Shot",
-            "Rarity": "Ultra Rare",
-            "Percentage": "1.01%"
         },
         {
             "Source": "Exo Flak",
@@ -440981,34 +437807,6 @@
             "Percentage": "25.00%"
         },
         {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Wolf Sledge Handle",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Wolf Sledge Head",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Wolf Sledge Motor",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Wolf Sledge Blueprint",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
             "Source": "Captain Vor",
             "Loot Drop Chance": "100.00%",
             "Loot": "Cronus Blueprint",
@@ -450722,13 +447520,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Rogue Condroc",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Condroc Wing",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Brachiolyst Disperser",
             "Loot Drop Chance": "10.00%",
             "Loot": "Region Resource",
@@ -451100,13 +447891,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Tusk Hellion",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Tusk Lancer",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
@@ -451157,20 +447941,6 @@
         },
         {
             "Source": "Tusk Shield Dargyn",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Tusk Shield Dargyn",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Tusk Dargyn",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -451264,13 +448034,6 @@
             "Source": "Orphid Husks",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Ashen Kuaka",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Kuaka Spinal Claw",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
         },
@@ -451765,20 +448528,6 @@
             "Percentage": "2.58%"
         },
         {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "97.42%"
-        },
-        {
-            "Source": "Wolf Of Saturn Six",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Nitain Extract",
-            "Rarity": "Rare",
-            "Percentage": "2.58%"
-        },
-        {
             "Source": "Guardsman",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
@@ -451915,13 +448664,6 @@
             "Source": "Misery",
             "Loot Drop Chance": "100.00%",
             "Loot": "Steel Essence",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Attack Drone",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
         },
@@ -452717,13 +449459,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Bailiff",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Hyekka",
             "Loot Drop Chance": "25.00%",
             "Loot": "Region Resource",
@@ -452795,13 +449530,6 @@
         },
         {
             "Source": "Frontier Heavy Gunner",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Hellion Power Carrier",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -452897,20 +449625,6 @@
             "Loot": "Region Resource",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "77.44%"
-        },
-        {
-            "Source": "Common Grineer Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Nav Coordinate",
-            "Rarity": "Uncommon",
-            "Percentage": "22.56%"
         },
         {
             "Source": "Common Grineer Storage Container",
@@ -453212,13 +449926,6 @@
             "Loot": "Komms",
             "Rarity": "Rare",
             "Percentage": "2.01%"
-        },
-        {
-            "Source": "Cannon Battery",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
         },
         {
             "Source": "Cannon Battery",
@@ -453802,13 +450509,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Grineer Manic",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Storage Container",
             "Loot Drop Chance": "25.00%",
             "Loot": "Region Resource",
@@ -454027,27 +450727,6 @@
         },
         {
             "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "75.88%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Nav Coordinate",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Oxium",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Orokin Storage Container",
             "Loot Drop Chance": "100.00%",
             "Loot": "Carbides",
             "Rarity": "Very Common",
@@ -454150,27 +450829,6 @@
             "Loot": "Isos",
             "Rarity": "Beyond Legendary (Under Review)",
             "Percentage": "0.00%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "75.88%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Nav Coordinate",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Orokin Storage Container",
-            "Loot Drop Chance": "25.00%",
-            "Loot": "Oxium",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
         },
         {
             "Source": "Survival Storage Container",
@@ -454852,20 +451510,6 @@
             "Percentage": "2.58%"
         },
         {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "97.42%"
-        },
-        {
-            "Source": "Tyl Regor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Orokin Cell",
-            "Rarity": "Rare",
-            "Percentage": "2.58%"
-        },
-        {
             "Source": "Reinforced Corpus Storage Container",
             "Loot Drop Chance": "100.00%",
             "Loot": "Fieldron",
@@ -455048,20 +451692,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Councilor Vay Hek",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "97.42%"
-        },
-        {
-            "Source": "Councilor Vay Hek",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Orokin Cell",
-            "Rarity": "Rare",
-            "Percentage": "2.58%"
-        },
-        {
             "Source": "Vay Hek Terra Frame",
             "Loot Drop Chance": "100.00%",
             "Loot": "Region Resource",
@@ -455140,13 +451770,6 @@
         },
         {
             "Source": "Deimos Leaping Thrasher",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Deimos Carnis",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -455286,46 +451909,11 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Deimos Saxum",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Deimos Tendril Drone",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Pulsating Tubercles",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Infected Palpators",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Chitinous Husk",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
-        },
-        {
-            "Source": "Deimos Juggernaut",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Severed Bile Sac",
-            "Rarity": "Uncommon",
-            "Percentage": "25.00%"
         },
         {
             "Source": "Deimos Juggernaut",
@@ -455826,34 +452414,6 @@
         },
         {
             "Source": "Bladeswarm Dreg",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Aucrux Capacitors",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Cubic Diodes",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Isos",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Bladeswarm Cannon Battery",
             "Loot Drop Chance": "75.00%",
             "Loot": "Aucrux Capacitors",
             "Rarity": "Rare",
@@ -456728,13 +453288,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Narmer Mine Osprey",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Narmer Nullifier Crewman",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
@@ -456771,13 +453324,6 @@
         },
         {
             "Source": "Narmer Scavenger Drone",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Narmer Shield Osprey",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -456834,13 +453380,6 @@
         },
         {
             "Source": "Narmer Crewman Warden",
-            "Loot Drop Chance": "7.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Narmer Crewman",
             "Loot Drop Chance": "7.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -457617,13 +454156,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Scrofa Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Scrofa Attack Drone",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -457633,20 +454165,6 @@
         {
             "Source": "Scrofa Provisor",
             "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Provisor",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Shield Osprey",
-            "Loot Drop Chance": "10.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
@@ -457667,13 +454185,6 @@
         },
         {
             "Source": "Syzygy Attack Drone",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Syzygy Light Trencher",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -457708,28 +454219,7 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Syzygy Sniper Ranger",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Syzygy Prod Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Syzygy Prod Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Legionary",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -457757,28 +454247,7 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Scrofa Laser Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Scrofa Heavy Trencher",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Heavy Trencher",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Light Trencher",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -457806,13 +454275,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Scrofa Railgun Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Scrofa Grenadier Crewman",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -457828,20 +454290,6 @@
         },
         {
             "Source": "Scrofa Plasmor Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Plasmor Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Scrofa Sniper Ranger",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -459542,34 +455990,6 @@
             "Percentage": "2.01%"
         },
         {
-            "Source": "Elite Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Elite Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
             "Source": "Exo Flak",
             "Loot Drop Chance": "75.00%",
             "Loot": "Carbides",
@@ -459592,62 +456012,6 @@
         },
         {
             "Source": "Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Exo Flak",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Elite Exo Taktis",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Taktis",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Taktis",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Elite Exo Taktis",
             "Loot Drop Chance": "75.00%",
             "Loot": "Komms",
             "Rarity": "Rare",
@@ -459738,34 +456102,6 @@
             "Percentage": "2.01%"
         },
         {
-            "Source": "Exo Outrider",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Outrider",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Outrider",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Exo Outrider",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
             "Source": "Elite Exo Cutter",
             "Loot Drop Chance": "75.00%",
             "Loot": "Carbides",
@@ -459788,62 +456124,6 @@
         },
         {
             "Source": "Elite Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Elite Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Elite Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Elite Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Komms",
-            "Rarity": "Rare",
-            "Percentage": "2.01%"
-        },
-        {
-            "Source": "Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Carbides",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Ticor Plate",
-            "Rarity": "Common",
-            "Percentage": "37.94%"
-        },
-        {
-            "Source": "Exo Cutter",
-            "Loot Drop Chance": "75.00%",
-            "Loot": "Gallos Rods",
-            "Rarity": "Uncommon",
-            "Percentage": "22.11%"
-        },
-        {
-            "Source": "Exo Cutter",
             "Loot Drop Chance": "75.00%",
             "Loot": "Komms",
             "Rarity": "Rare",
@@ -461019,13 +457299,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Manker",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Armaments Director",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -461068,13 +457341,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Attack Drone",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Research Crewman",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -461096,21 +457362,7 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Provisor",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Elite Overtaker",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Overtaker",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -461243,20 +457495,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Anti Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Anti Moa",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -461278,20 +457516,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Railgun Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Crewman",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
@@ -461306,28 +457530,7 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Shield Osprey",
-            "Loot Drop Chance": "10.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Shockwave Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Shockwave Moa",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Trencher",
             "Loot Drop Chance": "15.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
@@ -461348,29 +457551,8 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Terra Plasmor Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Terra Sniper Crewman",
             "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Sniper Crewman",
-            "Loot Drop Chance": "15.00%",
-            "Loot": "Region Resource",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Terra Oxium Osprey",
-            "Loot Drop Chance": "10.00%",
             "Loot": "Region Resource",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
@@ -461573,13 +457755,6 @@
         },
         {
             "Source": "Support Drone",
-            "Loot Drop Chance": "0.15%",
-            "Loot": "Distilled Lashali",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Sump Bushi",
             "Loot Drop Chance": "0.15%",
             "Loot": "Distilled Lashali",
             "Rarity": "Very Common",
@@ -475408,13 +471583,6 @@
             "Percentage": "100.00%"
         },
         {
-            "Source": "Corrupted Vor",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Vor Sigil",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
             "Source": "Zanuka Hunter",
             "Loot Drop Chance": "100.00%",
             "Loot": "Zanuka Sigil",
@@ -475430,13 +471598,6 @@
         },
         {
             "Source": "Deimos Saxum Rex",
-            "Loot Drop Chance": "5.00%",
-            "Loot": "Leaping Thrasher Sigil",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Deimos Saxum",
             "Loot Drop Chance": "5.00%",
             "Loot": "Leaping Thrasher Sigil",
             "Rarity": "Very Common",
@@ -475728,13 +471889,6 @@
             "Source": "Brachiolyst Disperser",
             "Loot Drop Chance": "5.00%",
             "Loot": "Intact Sentient Core",
-            "Rarity": "Very Common",
-            "Percentage": "100.00%"
-        },
-        {
-            "Source": "Corrupted Power Carrier",
-            "Loot Drop Chance": "100.00%",
-            "Loot": "Powercell",
             "Rarity": "Very Common",
             "Percentage": "100.00%"
         },

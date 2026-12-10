@@ -16,6 +16,9 @@
 // by their name in the official tables: {"Rhu Manor": ["Exterminate: Techrot"], "Verhvod District": ["Faceoff: Squad VS Squad"], "Lower Verhvod": ["Faceoff: Single Squad"]}.
 // "bounties" links an open world to a bounty category of the official tables,
 // by its name without the trailing colon: {"Orb Vallis": "Orb Vallis Bounty Rewards"}.
+// A place that gets only some bounties of the category gives [category, text]:
+// only the bounties whose name holds the text (case ignored) are shown there,
+// {"Elder Rustgarden": ["Tau Fornax Bounty Rewards", "Junkyard"]}.
 // The node must be a "mission" to be clickable; its settlement stays a "hub".
 // "hull" (optional) is the outline of a ship drawn behind the nodes instead of
 // a sphere, as a polygon of [x, y] points (the Zariman).
@@ -891,11 +894,11 @@ window.STARCHART = {
             "centered": true,
             "offchart": true,
             "parent": "Tau",
-            "bounties": {"Lastbloom Lounge": "Tau Fornax Bounty Rewards", "Manifold 90-8F": "Tau Fornax Bounty Rewards", "Elder Rustgarden": "Tau Fornax Bounty Rewards"},
+            "bounties": {"Lastbloom Lounge": ["Tau Fornax Bounty Rewards", "Casino"], "Manifold 90-BF": ["Tau Fornax Bounty Rewards", "Docks"], "Elder Rustgarden": ["Tau Fornax Bounty Rewards", "Junkyard"]},
             "hull": [[624, 290], [1272, 290], [956, 869]],
             "nodes": [
                 ["Lastbloom Lounge", "mission", 726, 344],
-                ["Manifold 90-8F", "mission", 1186, 344],
+                ["Manifold 90-BF", "mission", 1186, 344],
                 ["Spy", "mission", 856, 452, "left"],
                 ["Racket", "mission", 956, 452, "above"],
                 ["Assassination", "mission", 1059, 452],

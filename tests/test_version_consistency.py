@@ -86,3 +86,17 @@ class VersionConsistencyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VersionListsTest(unittest.TestCase):
+    """Chaque version de l'interface déclare ses quatre listes à puces."""
+
+    def test_every_version_declares_its_change_lists(self) -> None:
+        script = VERSION_JS.read_text(encoding="utf-8")
+        # Une entrée va de « version: » à la suivante (ou à la fin).
+        entries = re.split(r"\n\s*\{\s*\n\s*version:", script)[1:]
+        self.assertEqual(len(entries), len(interface_history(script)))
+        for entry in entries:
+            number = re.match(rf"\s*'({SEMVER})'", entry).group(1)
+            for key in ("added", "changed", "removed", "fixed"):
+                self.assertRegex(entry, rf"\b{key}:\s*\[", f"v{number} has no {key} list")

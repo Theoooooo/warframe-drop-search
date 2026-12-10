@@ -122,6 +122,49 @@ class SplitChanceTest(unittest.TestCase):
         self.assertEqual(retriever.split_chance("Guaranteed"), ("Guaranteed", ""))
 
 
+FORNAX_SPY = """
+<tr><th colspan="2">Fornax/Spy (Spy)</th></tr>
+<tr><th colspan="2">Rotation A</th></tr>
+<tr><td>1500 Endo</td><td>Uncommon (20.00%)</td></tr>
+<tr><td>1500 Endo</td><td>Uncommon (20.00%)</td></tr>
+"""
+
+
+class RepeatedBlockTest(unittest.TestCase):
+    """La page publie certaines tables deux fois (missions de Fornax)."""
+
+    @staticmethod
+    def rows(body: str) -> list[dict[str, str]]:
+        html = f'<h3>Missions:</h3><table>{body}</table>'
+        categories, skipped = retriever.parse_page(html)
+        assert skipped == []
+        return categories["Missions:"]
+
+    def test_identical_block_is_kept_once(self) -> None:
+        rows = self.rows(FORNAX_SPY + BLANK_2 + FORNAX_SPY)
+        # Une seule copie, mais la ligne répétée dans le bloc reste double.
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({row["Source"] for row in rows}, {"Fornax/Spy (Spy)"})
+
+    def test_block_differing_by_one_cell_is_kept(self) -> None:
+        other = FORNAX_SPY.replace("Uncommon (20.00%)", "Uncommon (21.00%)", 1)
+        rows = self.rows(FORNAX_SPY + BLANK_2 + other)
+        self.assertEqual(len(rows), 4)
+
+    def test_same_content_under_another_name_is_kept(self) -> None:
+        other = FORNAX_SPY.replace("Fornax/Spy (Spy)", "Fornax/Racket (Spy)")
+        rows = self.rows(FORNAX_SPY + BLANK_2 + other)
+        self.assertEqual(len(rows), 4)
+
+    def test_repeat_after_another_block_is_removed(self) -> None:
+        apollodorus = MISSIONS.split("<table>")[1].split(BLANK_2)[0]
+        rows = self.rows(FORNAX_SPY + BLANK_2 + apollodorus + BLANK_2 + FORNAX_SPY)
+        self.assertEqual(
+            [row["Source"] for row in rows],
+            ["Fornax/Spy (Spy)"] * 2 + ["Mercury/Apollodorus (Survival)"] * 2,
+        )
+
+
 class StandardFamilyTest(unittest.TestCase):
     def setUp(self) -> None:
         categories, skipped = retriever.parse_page(MISSIONS)
