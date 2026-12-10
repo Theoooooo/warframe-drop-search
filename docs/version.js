@@ -9,6 +9,27 @@
 // added, changed, removed et fixed (facultatives, vides si rien).
 window.APP_VERSIONS = [
     {
+        version: '0.8.2',
+        date: '2026-12-10',
+        summary: 'Changes becomes a page filtered by the search bar, Höllvania shows the Hex bounties and the last update date moves to the footer.',
+        added: [
+            'Höllvania: click Höllvania Central Mall to see the Hex bounty rewards.',
+            'New setting: choose whether the clear button of the search bar puts the cursor back in it.'
+        ],
+        changed: [
+            'Changes is now a full page instead of a window. The Changes button opens it and is highlighted like a selected tab while it is shown.',
+            'The search bar and the category filter the Changes page like the Search results.',
+            'Clicking a source or loot name fills the search bar and keeps you on the current page (Search, Map or Changes).',
+            'The date of the last data update is shown in the middle of the footer instead of the header.'
+        ],
+        removed: [],
+        fixed: [
+            'After a site update, the page no longer stays stuck on Loading drop tables: the browser now loads the new files instead of an old cached copy.',
+            'The last update date is visible on every screen size; in the header it was hidden on screens narrower than 1280 px.',
+            'Choosing a mission on the Star Chart no longer scrolls the page down to its drop table: the page stays where it was.'
+        ]
+    },
+    {
         version: '0.8.1',
         date: '2026-12-10',
         summary: 'Fornax hubs show their own bounties, duplicated drop tables are gone and every item links to the Warframe wiki.',

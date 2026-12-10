@@ -7,8 +7,11 @@
     <meta name="color-scheme" content="dark light">
     <title>Warframe Drop Search</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="styles.css">
+    <!-- « ?v= » : la version courante, changée à chaque montée de version,
+         force le navigateur à recharger les fichiers au lieu de garder une
+         ancienne copie incompatible avec la page (tests/test_version_consistency.py). -->
+    <script src="theme.js?v=0.8.2"></script>
+    <link rel="stylesheet" href="styles.css?v=0.8.2">
 </head>
 <body aria-busy="true">
     <!-- Premier chargement : le voile et « inert » bloquent toute la page
@@ -52,12 +55,11 @@
                 </button>
             </div>
             <div class="site-header__meta">
-                <button id="changes-button" class="button button--outline button--badge" type="button" aria-haspopup="dialog" title="Show the days when the drop tables changed" hidden>
+                <button id="changes-button" class="button button--outline button--badge" type="button" aria-controls="view-changes" title="Show the days when the drop tables changed" hidden>
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4h4"/></svg>
                     <span class="visually-hidden">Changes</span>
                     <span id="changes-count" class="count-pill">0</span>
                 </button>
-                <span id="update-time" class="badge badge--outline" hidden></span>
                 <button id="version-button" class="button button--outline button--sm button--badge" type="button" aria-haspopup="dialog" title="Show version history">v–</button>
                 <button id="settings-button" class="button button--ghost button--icon" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
@@ -123,6 +125,31 @@
         <div id="results" class="results"></div>
         </div>
 
+        <!-- Page des changements de données : ouverte par le bouton Changes
+             de l'en-tête (pas d'onglet). La barre de recherche et la
+             catégorie filtrent ses lignes comme dans Search. -->
+        <div id="view-changes" hidden>
+            <section class="card changes-page" aria-labelledby="changes-title">
+                <div class="changes-page__header">
+                    <h2 id="changes-title" class="changes-page__title">Data changes</h2>
+                    <button id="changes-date" class="button button--outline button--badge" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="changes-calendar" title="Choose a date" hidden>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+                        <span id="changes-date-label"></span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                </div>
+                <div id="changes-calendar" class="calendar" role="group" aria-label="Dates with changes" hidden></div>
+                <p id="changes-empty" class="dialog__empty">No change recorded yet. The official drop tables are checked every day; a day is listed here only when something changed.</p>
+                <p id="changes-no-match" class="dialog__empty" role="status" hidden>No change of this date matches the search.</p>
+                <div id="changes-loader" class="loader" role="status" hidden>
+                    <span class="loader__spinner" aria-hidden="true"></span>
+                    <span class="loader__label">Loading changes…</span>
+                </div>
+                <div id="changes-list" class="changes"></div>
+                <p class="dialog__note">Only the days when the official drop tables changed can be selected in the calendar. A modified row appears twice: once removed, once added. The search bar and the category filter the changes of the shown date.</p>
+            </section>
+        </div>
+
         <div id="view-map" hidden>
             <section class="card map-card" aria-label="Star Chart">
                 <!-- En-tête intégré à la carte : nom de la région au centre, retour et
@@ -160,8 +187,9 @@
 
     <footer class="site-footer">
         <div class="container site-footer__inner">
-            <p>Data from the <a href="https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html" rel="noopener noreferrer" target="_blank">official Warframe drop tables</a>, refreshed daily.</p>
-            <p>Fan-made tool, not affiliated with Digital Extremes. <a href="https://github.com/Theoooooo/warframe-drop-search" rel="noopener noreferrer" target="_blank">Source code</a></p>
+            <p class="site-footer__source">Data from the <a href="https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html" rel="noopener noreferrer" target="_blank">official Warframe drop tables</a>, refreshed daily.</p>
+            <span id="update-time" class="site-footer__update badge badge--tone sun-tone" hidden></span>
+            <p class="site-footer__credit">Fan-made tool, not affiliated with Digital Extremes. <a href="https://github.com/Theoooooo/warframe-drop-search" rel="noopener noreferrer" target="_blank">Source code</a></p>
         </div>
     </footer>
 
@@ -183,29 +211,6 @@
         <div id="version-detail" class="version-detail"></div>
     </dialog>
 
-    <dialog id="changes-dialog" class="dialog dialog--full" aria-labelledby="changes-dialog-title">
-        <div class="dialog__header">
-            <div class="dialog__title-group">
-                <h2 id="changes-dialog-title">Data changes</h2>
-                <button id="changes-date" class="button button--outline button--badge" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="changes-calendar" title="Choose a date" hidden>
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
-                    <span id="changes-date-label"></span>
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-            </div>
-            <button id="changes-close" class="button button--ghost button--icon" type="button" aria-label="Close">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-            </button>
-        </div>
-        <div id="changes-calendar" class="calendar" role="group" aria-label="Dates with changes" hidden></div>
-        <p id="changes-empty" class="dialog__empty">No change recorded yet. The official drop tables are checked every day; a day is listed here only when something changed.</p>
-        <div id="changes-loader" class="loader" role="status" hidden>
-            <span class="loader__spinner" aria-hidden="true"></span>
-            <span class="loader__label">Loading changes…</span>
-        </div>
-        <div id="changes-list" class="changes"></div>
-        <p class="dialog__note">Only the days when the official drop tables changed can be selected in the calendar. A modified row appears twice: once removed, once added.</p>
-    </dialog>
 
     <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-dialog-title">
         <div class="dialog__header">
@@ -222,6 +227,16 @@
             </div>
             <button id="setting-auto-remove" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="setting-auto-remove-label" aria-describedby="setting-auto-remove-hint">
                 <span class="switch__state" aria-hidden="true">Off</span>
+                <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </button>
+        </div>
+        <div class="setting">
+            <div class="setting__text">
+                <p id="setting-clear-focus-label" class="setting__label">Focus the search bar after clearing it</p>
+                <p id="setting-clear-focus-hint" class="setting__hint">On: the clear button empties the search bar and puts the cursor back in it, ready to type. Off: it only empties the search bar.</p>
+            </div>
+            <button id="setting-clear-focus" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="setting-clear-focus-label" aria-describedby="setting-clear-focus-hint">
+                <span class="switch__state" aria-hidden="true">On</span>
                 <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
             </button>
         </div>
@@ -267,8 +282,8 @@
         <p class="dialog__note">Tracked items are kept in a cookie of this browser for 400 days. <span id="tracker-zero-note"></span></p>
     </dialog>
 
-    <script src="version.js"></script>
-    <script src="starchart.js"></script>
-    <script src="script.js"></script>
+    <script src="version.js?v=0.8.2"></script>
+    <script src="starchart.js?v=0.8.2"></script>
+    <script src="script.js?v=0.8.2"></script>
 </body>
 </html>

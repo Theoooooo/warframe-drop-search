@@ -100,3 +100,18 @@ class VersionListsTest(unittest.TestCase):
             number = re.match(rf"\s*'({SEMVER})'", entry).group(1)
             for key in ("added", "changed", "removed", "fixed"):
                 self.assertRegex(entry, rf"\b{key}:\s*\[", f"v{number} has no {key} list")
+
+
+class AssetVersionTest(unittest.TestCase):
+    """Les fichiers de la page portent la version courante dans leur adresse."""
+
+    def test_every_local_asset_carries_the_current_version(self) -> None:
+        # Sans cela, un navigateur garde l'ancien script.js avec la nouvelle
+        # page : il cherche des éléments disparus et la page reste bloquée
+        # sur « Loading drop tables… ».
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        current = memory_current_version(MEMORY.read_text(encoding="utf-8"))
+        assets = re.findall(r'(?:src|href)="((?:theme|styles|version|starchart|script)\.(?:js|css)[^"]*)"', html)
+        self.assertEqual(len(assets), 5, assets)
+        for asset in assets:
+            self.assertTrue(asset.endswith(f"?v={current}"), f"{asset} should end with ?v={current}")

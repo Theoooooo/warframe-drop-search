@@ -912,6 +912,7 @@ window.STARCHART = {
         "Höllvania": {
             "offchart": true,
             "places": true,
+            "bounties": {"Höllvania Central Mall": "Hex Bounty Rewards"},
             "tables": {"Old Konderuk": ["Hell-Scrub: Techrot"], "Mischta Ramparts": ["Hell-Scrub: Scaldra"], "Köbinn West": ["Legacyte Harvest"], "Victory Plaza": ["Assassinate: H-09 Tank"], "Mausoleum East": ["Exterminate: Scaldra"], "Rhu Manor": ["Exterminate: Techrot"], "Verhvod District": ["Faceoff: Squad VS Squad"], "Lower Verhvod": ["Faceoff: Single Squad"]},
             "roads": [[[280, 70], [1645, 70], [1645, 735], [280, 735], [280, 70]], [[280, 410], [640, 275], [860, 170], [1110, 70]], [[820, 70], [905, 250], [975, 460], [930, 735]], [[1020, 70], [1130, 350], [1200, 470], [1350, 540], [1500, 620], [1545, 735]], [[1130, 350], [1260, 300], [1560, 70]], [[1130, 350], [1040, 520], [940, 735]], [[280, 450], [420, 560], [520, 735]], [[1645, 480], [1520, 610], [1420, 735]]],
             "nodes": [
@@ -924,7 +925,7 @@ window.STARCHART = {
                 ["Rhu Manor", "mission", 1130, 470],
                 ["Verhvod District", "mission", 500, 575],
                 ["Lower Verhvod", "mission", 665, 665],
-                ["Höllvania Central Mall", "hub", 1085, 640],
+                ["Höllvania Central Mall", "mission", 1085, 640],
                 ["Backroom", "hub", 1220, 690]
             ],
             "links": []
