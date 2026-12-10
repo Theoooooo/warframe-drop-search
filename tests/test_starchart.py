@@ -39,8 +39,9 @@ class StarchartFileTest(unittest.TestCase):
 
     def test_script_is_loaded_before_the_main_script(self):
         html = INDEX.read_text(encoding="utf-8")
-        self.assertIn('<script src="starchart.js"></script>', html)
-        self.assertLess(html.index('src="starchart.js"'), html.index('src="script.js"'))
+        # Adresses suivies de « ?v=<version> » (voir test_version_consistency).
+        self.assertRegex(html, r'<script src="starchart\.js(\?v=[\d.]+)?"></script>')
+        self.assertLess(html.index('src="starchart.js'), html.index('src="script.js'))
 
     def test_nodes_are_well_formed(self):
         for region, data in self.regions.items():
@@ -310,6 +311,8 @@ class StarchartFileTest(unittest.TestCase):
             ("Earth", "Plains of Eidolon"): "Cetus Bounty Rewards",
             ("Venus", "Orb Vallis"): "Orb Vallis Bounty Rewards",
             ("Deimos", "Cambion Drift"): "Cambion Drift Bounty Rewards",
+            # Primes des Hex, données au centre commercial de Höllvania.
+            ("Höllvania", "Höllvania Central Mall"): "Hex Bounty Rewards",
             # Les trois hubs de Fornax se partagent les primes de Tau Fornax.
             ("Fornax", "Lastbloom Lounge"): "Tau Fornax Bounty Rewards",
             ("Fornax", "Manifold 90-BF"): "Tau Fornax Bounty Rewards",

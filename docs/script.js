@@ -117,6 +117,7 @@
         settingsClose: document.getElementById('settings-close'),
         settingsError: document.getElementById('settings-error'),
         settingAutoRemove: document.getElementById('setting-auto-remove'),
+        settingClearFocus: document.getElementById('setting-clear-focus'),
         trackerFilter: document.getElementById('tracker-filter'),
         trackerFilterField: document.getElementById('tracker-filter-field'),
         trackerNoMatch: document.getElementById('tracker-no-match'),
@@ -137,8 +138,7 @@
         updateTime: document.getElementById('update-time'),
         changesButton: document.getElementById('changes-button'),
         changesCount: document.getElementById('changes-count'),
-        changesDialog: document.getElementById('changes-dialog'),
-        changesClose: document.getElementById('changes-close'),
+        viewChanges: document.getElementById('view-changes'),
         changesEmpty: document.getElementById('changes-empty'),
         changesList: document.getElementById('changes-list'),
         changesDate: document.getElementById('changes-date'),
@@ -152,6 +152,7 @@
         versionCurrent: document.getElementById('version-current'),
         versionDetail: document.getElementById('version-detail'),
         changesLoader: document.getElementById('changes-loader'),
+        changesNoMatch: document.getElementById('changes-no-match'),
         themeToggle: document.getElementById('theme-toggle'),
         viewSearchTab: document.getElementById('view-search-tab'),
         viewMapTab: document.getElementById('view-map-tab'),
@@ -186,7 +187,7 @@
         changeIndex: 0,      // entrée affichée dans la fenêtre des changements
         calendarMonth: { year: 0, month: 0 }, // mois affiché par le calendrier
         lastRefresh: null,   // jour de la dernière extraction : { year, month, day }
-        settings: { autoRemove: false }, // options du site (cookie)
+        settings: { autoRemove: false, clearFocus: true }, // options du site (cookie)
         tracked: [],         // éléments suivis : { name, quantity }
         trackerFilter: '',   // filtre de la fenêtre du tracker, en minuscules
         confirmDeleteAll: false, // premier clic sur « Delete all » effectué
@@ -670,10 +671,10 @@
         elements.clear.hidden = elements.search.value === '';
     }
 
-    // Recherche lancée par un clic sur un nom de source ou de loot : toutes
-    // les catégories sont de nouveau interrogées pour lister ses sources.
+    // Recherche lancée par un clic sur un nom de source ou de loot : la
+    // barre est remplie et la vue affichée (Search, Map ou Changes) se met
+    // à jour sur place, sans changer de page.
     function searchFor(value) {
-        showView('search');
         elements.search.value = value;
         state.query = value.trim().toLowerCase();
         state.activeCategory = null;
@@ -749,6 +750,8 @@
         renderResults();
         if (state.view === 'map') {
             renderMap();
+        } else if (state.view === 'changes') {
+            renderChanges();
         }
         syncUrl();
     }
@@ -961,6 +964,10 @@
     // la carte sans attendre, puis à nouveau une fois les missions connues
     // (une région sans carte n'existe qu'à travers elles).
     function readMapUrl(params) {
+        if (params.get('view') === 'changes') {
+            state.view = 'changes';
+            return;
+        }
         if (params.get('view') !== 'map') {
             return;
         }
@@ -984,6 +991,10 @@
             }
             writeUrl(params);
             return;
+        }
+        if (state.view === 'changes') {
+            // Page des changements : la recherche en cours la filtre aussi.
+            params.set('view', 'changes');
         }
         var query = elements.search.value.trim();
         if (query) {
@@ -1768,24 +1779,47 @@
     // Le cookie ne contient que les options qui diffèrent de leur valeur par
     // défaut ; sans option modifiée il est supprimé.
 
+    // Options et valeur par défaut. clearFocus : la croix de la barre de
+    // recherche remet le curseur dans la barre (comportement d'origine).
+    var SETTINGS_DEFAULTS = { autoRemove: false, clearFocus: true };
+
     function readSettingsCookie() {
         var stored = readCookieArray(SETTINGS_COOKIE)[0];
-        return {
-            // Valeur revalidée : seul un vrai booléen « true » active l'option.
-            autoRemove: Boolean(stored) && stored.autoRemove === true
-        };
+        var settings = {};
+        Object.keys(SETTINGS_DEFAULTS).forEach(function (key) {
+            // Valeur revalidée : seul un vrai booléen remplace le défaut.
+            settings[key] = stored && typeof stored[key] === 'boolean' ? stored[key] : SETTINGS_DEFAULTS[key];
+        });
+        return settings;
     }
 
     function writeSettingsCookie(settings) {
-        var values = settings.autoRemove ? [{ autoRemove: true }] : [];
-        return writeCookieArray(SETTINGS_COOKIE, values)
-            && readSettingsCookie().autoRemove === settings.autoRemove;
+        var changed = {};
+        var any = false;
+        Object.keys(SETTINGS_DEFAULTS).forEach(function (key) {
+            if (settings[key] !== SETTINGS_DEFAULTS[key]) {
+                changed[key] = settings[key];
+                any = true;
+            }
+        });
+        if (!writeCookieArray(SETTINGS_COOKIE, any ? [changed] : [])) {
+            return false;
+        }
+        var read = readSettingsCookie();
+        return Object.keys(SETTINGS_DEFAULTS).every(function (key) {
+            return read[key] === settings[key];
+        });
+    }
+
+    function renderSwitch(button, on) {
+        button.setAttribute('aria-checked', on ? 'true' : 'false');
+        button.querySelector('.switch__state').textContent = on ? 'On' : 'Off';
     }
 
     function renderSettings() {
         var on = state.settings.autoRemove;
-        elements.settingAutoRemove.setAttribute('aria-checked', on ? 'true' : 'false');
-        elements.settingAutoRemove.querySelector('.switch__state').textContent = on ? 'On' : 'Off';
+        renderSwitch(elements.settingAutoRemove, on);
+        renderSwitch(elements.settingClearFocus, state.settings.clearFocus);
         elements.trackerZeroNote.textContent = on
             ? 'An item is removed as soon as it reaches 0 (see Settings).'
             : 'An item at 0 stays in the list until you delete it here (see Settings).';
@@ -1796,8 +1830,19 @@
         elements.settingsError.hidden = !message;
     }
 
+    function toggleClearFocus() {
+        var settings = { autoRemove: state.settings.autoRemove, clearFocus: !state.settings.clearFocus };
+        if (!writeSettingsCookie(settings)) {
+            showSettingsError('The setting could not be saved: cookies are blocked.');
+            return;
+        }
+        showSettingsError('');
+        state.settings = settings;
+        renderSettings();
+    }
+
     function toggleAutoRemove() {
-        var settings = { autoRemove: !state.settings.autoRemove };
+        var settings = { autoRemove: !state.settings.autoRemove, clearFocus: state.settings.clearFocus };
         if (!writeSettingsCookie(settings)) {
             showSettingsError('The setting could not be saved: cookies are blocked.');
             return;
@@ -1833,6 +1878,7 @@
             elements.settingsDialog.showModal();
         });
         elements.settingAutoRemove.addEventListener('click', toggleAutoRemove);
+        elements.settingClearFocus.addEventListener('click', toggleClearFocus);
         setupDialogDismiss(elements.settingsDialog, elements.settingsClose);
     }
 
@@ -2017,8 +2063,22 @@
         });
     }
 
+    // La barre de recherche filtre la page des changements comme les
+    // résultats de Search : mêmes termes, conditions AND / OR, sur le loot
+    // et la source de chaque ligne.
+    function changesFiltered() {
+        return isSearching();
+    }
+
+    // Lignes ajoutées ou retirées d'une catégorie, réduites à la recherche.
     function changeRows(change, key) {
-        return Array.isArray(change[key]) ? change[key] : [];
+        var rows = Array.isArray(change[key]) ? change[key] : [];
+        if (!changesFiltered()) {
+            return rows;
+        }
+        return rows.filter(function (row) {
+            return textMatches((String(row.Loot) + '\n' + String(row.Source)).toLowerCase());
+        });
     }
 
     function changeCount(className, sign, count) {
@@ -2034,8 +2094,12 @@
         section.open = open === true;
         var title = createElement('summary', 'change-category__title');
         title.appendChild(createElement('h3', 'change-category__name', categoryLabel(String(change.Name))));
-        title.appendChild(changeCount('change-count--added', '+', change.Added));
-        title.appendChild(changeCount('change-count--removed', '−', change.Removed));
+        // Filtre actif : les totaux ne comptent que les lignes trouvées.
+        var filtered = changesFiltered();
+        title.appendChild(changeCount('change-count--added', '+',
+            filtered ? changeRows(change, 'Added Rows').length : change.Added));
+        title.appendChild(changeCount('change-count--removed', '−',
+            filtered ? changeRows(change, 'Removed Rows').length : change.Removed));
         section.appendChild(title);
 
         // Le tableau n'est construit qu'à la première ouverture : une
@@ -2137,7 +2201,7 @@
         section.appendChild(scroll);
 
         var total = (Number(change.Added) || 0) + (Number(change.Removed) || 0);
-        if (rows.length < total) {
+        if (!changesFiltered() && rows.length < total) {
             section.appendChild(createElement('p', 'change-category__note',
                 'Showing ' + formatCount(rows.length) + ' of ' + formatCount(total) + ' changed rows.'));
         }
@@ -2373,6 +2437,7 @@
         var empty = state.changes.length === 0;
         elements.changesEmpty.hidden = !empty;
         elements.changesDate.hidden = empty;
+        elements.changesNoMatch.hidden = true;
         if (empty) {
             return;
         }
@@ -2389,9 +2454,22 @@
             entry.Categories.length + (entry.Categories.length === 1 ? ' category' : ' categories')));
         block.appendChild(summary);
         // Repliées par défaut ; une catégorie seule s'ouvre directement.
+        // Filtre actif : seules les catégories qui ont une ligne trouvée.
+        // Catégorie choisie dans la liste : seulement ses changements.
         var categories = entry.Categories.filter(function (change) {
-            return change && typeof change === 'object';
+            if (!change || typeof change !== 'object') {
+                return false;
+            }
+            if (state.activeCategory !== null && String(change.Name) !== state.activeCategory) {
+                return false;
+            }
+            return !changesFiltered()
+                || changeRows(change, 'Added Rows').length + changeRows(change, 'Removed Rows').length > 0;
         });
+        elements.changesNoMatch.hidden = categories.length > 0;
+        if (categories.length === 0) {
+            return;
+        }
         categories.forEach(function (change) {
             block.appendChild(renderChangeCategory(change, categories.length === 1));
         });
@@ -2402,20 +2480,8 @@
         elements.changesButton.addEventListener('click', function () {
             // Chaque ouverture repart de la date la plus récente.
             state.changeIndex = 0;
-            closeCalendar();
-            // La fenêtre s'ouvre tout de suite avec un spinner ; les tableaux
-            // sont construits une fois le spinner affiché (deux images plus
-            // tard), sinon le navigateur reste figé sans retour visuel.
-            clear(elements.changesList);
-            elements.changesEmpty.hidden = true;
-            elements.changesLoader.hidden = false;
-            elements.changesDialog.showModal();
-            requestAnimationFrame(function () {
-                requestAnimationFrame(function () {
-                    renderChanges();
-                    elements.changesLoader.hidden = true;
-                });
-            });
+            showView('changes');
+            window.scrollTo(0, 0);
         });
         elements.changesDate.addEventListener('click', toggleCalendar);
         elements.changesCalendar.addEventListener('click', function (event) {
@@ -2432,16 +2498,16 @@
                 selectChange(Number(dayButton.getAttribute('data-change-index')));
             }
         });
-        // Échap ferme d'abord le calendrier, puis seulement la fenêtre.
-        elements.changesDialog.addEventListener('cancel', function (event) {
-            if (!elements.changesCalendar.hidden) {
+        // Échap referme le calendrier.
+        elements.viewChanges.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !elements.changesCalendar.hidden) {
                 event.preventDefault();
                 closeCalendar();
                 elements.changesDate.focus();
             }
         });
-        // Un clic ailleurs dans la fenêtre referme le calendrier.
-        elements.changesDialog.addEventListener('click', function (event) {
+        // Un clic ailleurs dans la page referme le calendrier.
+        document.addEventListener('click', function (event) {
             var target = event.target;
             if (elements.changesCalendar.hidden || !(target instanceof Node)) {
                 return;
@@ -2463,11 +2529,33 @@
                 return;
             }
             if (target.classList.contains('cell-link')) {
-                elements.changesDialog.close();
                 searchFor(target.textContent);
             }
         });
-        setupDialogDismiss(elements.changesDialog, elements.changesClose);
+    }
+
+    // Affiche la page des changements : spinner d'abord, puis la liste,
+    // construite deux images plus tard pour que le spinner soit peint.
+    var changesRenderPending = false;
+
+    function showChangesPage() {
+        clear(elements.changesList);
+        elements.changesEmpty.hidden = true;
+        elements.changesNoMatch.hidden = true;
+        elements.changesLoader.hidden = false;
+        if (changesRenderPending) {
+            return;
+        }
+        changesRenderPending = true;
+        requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+                changesRenderPending = false;
+                if (state.view === 'changes') {
+                    renderChanges();
+                }
+                elements.changesLoader.hidden = true;
+            });
+        });
     }
 
     // --- Vues et carte (Star Chart) -----------------------------------------
@@ -3865,6 +3953,10 @@
     }
 
     function selectMapNode(name) {
+        // La page garde sa position : la reconstruction de la carte ne doit
+        // pas la faire défiler, ni vers la table de loot ni ailleurs.
+        var scrollX = window.pageXOffset;
+        var scrollY = window.pageYOffset;
         state.map.node = name;
         renderMap();
         syncUrl();
@@ -3873,26 +3965,36 @@
         if (replacement) {
             replacement.focus({ preventScroll: true });
         }
-        if (elements.mapDetails.firstChild) {
-            elements.mapDetails.firstChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+        window.scrollTo(scrollX, scrollY);
     }
 
+    // Trois vues : Search et Map (onglets), Changes (bouton de l'en-tête,
+    // marqué comme un onglet sélectionné quand sa page est affichée).
+    var VIEW_TITLES = { search: 'Find where it drops', map: 'Star Chart', changes: 'What changed' };
+
     function showView(view, initial) {
-        state.view = view === 'map' ? 'map' : 'search';
-        var map = state.view === 'map';
-        elements.viewSearch.hidden = map;
-        elements.viewMap.hidden = !map;
-        elements.viewTitle.textContent = map ? 'Star Chart' : 'Find where it drops';
-        elements.viewSearchTab.classList.toggle('is-active', !map);
-        elements.viewMapTab.classList.toggle('is-active', map);
-        if (map) {
-            elements.viewMapTab.setAttribute('aria-current', 'page');
-            elements.viewSearchTab.removeAttribute('aria-current');
+        state.view = VIEW_TITLES[view] ? view : 'search';
+        var tabs = [
+            ['search', elements.viewSearch, elements.viewSearchTab],
+            ['map', elements.viewMap, elements.viewMapTab],
+            ['changes', elements.viewChanges, elements.changesButton]
+        ];
+        tabs.forEach(function (tab) {
+            var active = tab[0] === state.view;
+            tab[1].hidden = !active;
+            tab[2].classList.toggle('is-active', active);
+            if (active) {
+                tab[2].setAttribute('aria-current', 'page');
+            } else {
+                tab[2].removeAttribute('aria-current');
+            }
+        });
+        elements.viewTitle.textContent = VIEW_TITLES[state.view];
+        if (state.view === 'map') {
             renderMap();
-        } else {
-            elements.viewSearchTab.setAttribute('aria-current', 'page');
-            elements.viewMapTab.removeAttribute('aria-current');
+        } else if (state.view === 'changes') {
+            closeCalendar();
+            showChangesPage();
         }
         if (!initial) {
             syncUrl();
@@ -4204,7 +4306,14 @@
         elements.clear.addEventListener('click', function () {
             elements.search.value = '';
             setConditions([]);
-            elements.search.focus();
+            // Option « Focus the search bar after clearing it ».
+            if (state.settings.clearFocus) {
+                elements.search.focus();
+            } else {
+                // La croix disparaît avec le texte : le focus ne doit pas
+                // rester sur un bouton masqué.
+                elements.clear.blur();
+            }
             if (state.categories.length === 0) {
                 syncClearButton();
                 return;
@@ -4256,9 +4365,12 @@
             var typing = target instanceof HTMLElement
                 && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
             if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey
-                && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.changesDialog.open && !elements.settingsDialog.open) {
+                && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.settingsDialog.open) {
                 event.preventDefault();
-                showView('search');
+                // La page des changements garde la barre : elle la filtre.
+                if (state.view !== 'changes') {
+                    showView('search');
+                }
                 elements.search.focus();
             }
             // Échap ou Retour arrière sur la carte : comme le bouton retour
@@ -4267,7 +4379,7 @@
             if ((event.key === 'Escape' || event.key === 'Backspace') && !typing && !event.defaultPrevented
                 && !event.ctrlKey && !event.metaKey && !event.altKey
                 && state.view === 'map' && state.map.region !== null && elements.mapRegionsMenu.hidden
-                && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.changesDialog.open && !elements.settingsDialog.open) {
+                && !elements.versionDialog.open && !elements.savedDialog.open && !elements.trackerDialog.open && !elements.settingsDialog.open) {
                 event.preventDefault();
                 selectMapRegion(parentRegion(state.map.region));
             }

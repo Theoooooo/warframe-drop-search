@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.8.1**
+**Version courante : 0.8.2**
 
 ## Objet du projet
 
@@ -144,6 +144,26 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 ---
 
 # Historique des versions
+
+## Version 0.8.2 — 2026-12-10 17:05
+
+### Ajouté
+- Settings : nouvelle option « Focus the search bar after clearing it » (activée par défaut, comportement d'origine). Désactivée, la croix de la barre de recherche la vide sans y remettre le curseur. Le cookie d'options ne garde que les options différentes de leur valeur par défaut.
+- Höllvania : un clic sur Höllvania Central Mall affiche les tables « Hex Bounty Rewards » (primes des Hex). Le centre commercial devient un node cliquable au lieu d'un hub.
+
+### Modifié
+- Un clic sur un nom de source ou de loot remplit la barre de recherche sans changer de page : la vue affichée (Search, Map ou Changes) se met à jour sur place, au lieu de basculer sur Search.
+- « Changes » devient une page à part entière au lieu d'une fenêtre : le bouton Changes de l'en-tête (toujours sans onglet) l'ouvre et prend les couleurs d'un onglet sélectionné tant qu'elle est affichée (fond teinté, soulignement doré). La page a sa propre adresse (`?view=changes`), garde le calendrier de choix de la date et les catégories repliables, et défile avec la page.
+- La barre de recherche commune (termes, conditions AND / OR, catégorie) filtre la page des changements comme les résultats de Search : seules les lignes de la date affichée dont le loot ou la source correspond sont gardées, les catégories sans ligne trouvée sont masquées et leurs totaux ne comptent que les lignes trouvées. Le raccourci « / » y place le curseur dans la barre sans quitter la page.
+- La date de la dernière mise à jour des données (« Last update: AAAA-MM-DD HH:MM ») passe de l'en-tête au pied de page, au centre, dans une pastille à la couleur principale comme le titre des zones de la carte, entre la source des données à gauche et les crédits à droite (empilés et centrés sur petit écran).
+
+### Supprimé
+- La date de mise à jour n'est plus dans l'en-tête.
+
+### Corrigé
+- La page ne reste plus bloquée sur « Loading drop tables… » après une mise à jour du site : `docs/index.html` charge ses fichiers avec la version courante dans l'adresse (`script.js?v=0.8.2`…), ce qui oblige le navigateur à recharger les nouveaux fichiers au lieu de garder un ancien `script.js` incompatible avec la nouvelle page. Un test vérifie que cette version suit la version courante : elle doit être changée à chaque montée de version.
+- La date de mise à jour reste visible quelle que soit la largeur de l'écran : dans l'en-tête, elle était masquée sous 1280 px de large.
+- Choisir une mission sur la Star Chart ne fait plus défiler la page jusqu'à sa table de loot : `selectMapNode` mémorise la position de défilement avant de reconstruire la carte et la rétablit ensuite (suppression du `scrollIntoView`).
 
 ## Version 0.8.1 — 2026-12-10 11:58
 
