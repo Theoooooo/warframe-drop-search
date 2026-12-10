@@ -495,6 +495,48 @@ def find_vaulted_relics(categories: dict[str, list[DropRow]]) -> list[str]:
     )
 
 
+def drop_repeated_blocks(rows: list[Row]) -> list[Row]:
+    """Retirer d'un tableau les blocs répétés à l'identique.
+
+    La page officielle publie parfois deux fois la même table, par exemple
+    les missions de Fornax. Un bloc (lignes entre deux séparations) n'est
+    retiré que si un bloc précédent du même tableau a exactement les mêmes
+    lignes : même nom, mêmes rotations, mêmes récompenses et mêmes chances.
+    Deux blocs de même nom qui diffèrent d'une seule cellule sont gardés, et
+    les lignes répétées à l'intérieur d'un bloc ne sont pas touchées.
+
+    Args:
+        rows: Lignes du tableau, séparations comprises.
+
+    Returns:
+        Les lignes sans les blocs déjà vus, dans l'ordre d'origine.
+    """
+    kept: list[Row] = []
+    seen: set[tuple] = set()
+    block: list[Row] = []
+
+    def flush() -> None:
+        if not block:
+            return
+        key = tuple(
+            tuple((cell.tag, cell.colspan, cell.text) for cell in row.cells)
+            for row in block
+        )
+        if key not in seen:
+            seen.add(key)
+            kept.extend(block)
+        block.clear()
+
+    for row in rows:
+        if row.blank:
+            flush()
+            kept.append(row)
+        else:
+            block.append(row)
+    flush()
+    return kept
+
+
 def parse_page(html: str) -> tuple[dict[str, list[DropRow]], list[str]]:
     """Extraire toutes les catégories de drop d'une page officielle.
 
@@ -520,7 +562,8 @@ def parse_page(html: str) -> tuple[dict[str, list[DropRow]], list[str]]:
         if family is None:
             skipped.append(section.title)
             continue
-        categories[section.title] = FAMILY_PARSERS[family](section.rows)
+        rows = drop_repeated_blocks(section.rows)
+        categories[section.title] = FAMILY_PARSERS[family](rows)
     return categories, skipped
 
 

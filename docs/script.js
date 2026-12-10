@@ -49,7 +49,7 @@
             { label: 'Percentage', key: 'Percentage', kind: 'percent' }
         ],
         byDrop: [
-            { label: 'Source', key: 'Source', kind: 'link' },
+            { label: 'Source', key: 'Source', kind: 'link', wiki: true },
             { label: 'Mod Drop Chance', key: 'Mod Drop Chance', kind: 'percent' },
             { label: 'Mod', key: 'Loot', kind: 'link' },
             { label: 'Rarity', key: 'Rarity', kind: 'rarity' },
@@ -65,7 +65,7 @@
             { label: 'Percentage', key: 'Percentage', kind: 'percent' }
         ],
         bySource: [
-            { label: 'Source', key: 'Source', kind: 'link' },
+            { label: 'Source', key: 'Source', kind: 'link', wiki: true },
             { label: 'Loot Drop Chance', key: 'Loot Drop Chance', kind: 'percent' },
             { label: 'Loot', key: 'Loot', kind: 'link' },
             { label: 'Rarity', key: 'Rarity', kind: 'rarity' },
@@ -147,7 +147,11 @@
         versionButton: document.getElementById('version-button'),
         versionDialog: document.getElementById('version-dialog'),
         versionClose: document.getElementById('version-close'),
-        versionList: document.getElementById('version-list'),
+        versionSelect: document.getElementById('version-select'),
+        versionDate: document.getElementById('version-date'),
+        versionCurrent: document.getElementById('version-current'),
+        versionDetail: document.getElementById('version-detail'),
+        changesLoader: document.getElementById('changes-loader'),
         themeToggle: document.getElementById('theme-toggle'),
         viewSearchTab: document.getElementById('view-search-tab'),
         viewMapTab: document.getElementById('view-map-tab'),
@@ -432,15 +436,21 @@
                 fresh.title = 'Added to the drop tables on ' + row.addedOn;
                 cell.appendChild(fresh);
             }
-            if (column.key === 'Loot' || isRelicName(value)) {
-                // Nom à gauche, contrôles de suivi calés à droite.
+            var tracked = column.key === 'Loot' || isRelicName(value);
+            if (tracked || column.wiki) {
+                // Nom à gauche ; lien wiki puis contrôles de suivi à droite.
                 var layout = createElement('div', 'loot-cell');
                 var label = createElement('span', 'loot-cell__name');
                 while (cell.firstChild) {
                     label.appendChild(cell.firstChild);
                 }
                 layout.appendChild(label);
-                layout.appendChild(createTrackControls(value));
+                var tools = createElement('span', 'loot-cell__tools');
+                tools.appendChild(createWikiLink(value));
+                if (tracked) {
+                    tools.appendChild(createTrackControls(value));
+                }
+                layout.appendChild(tools);
                 cell.appendChild(layout);
             }
             return cell;
@@ -1497,6 +1507,76 @@
         container.appendChild(plus);
     }
 
+    // --- Lien vers le wiki ---------------------------------------------------
+
+    // Page du wiki d'un objet ou d'un ennemi. La recherche du wiki avec
+    // « go » ouvre directement la page dont le titre correspond (Caustic
+    // Trigger, Arcane Transposition, Demolisher Bailiff) et retombe sur ses
+    // résultats de recherche sinon. Le nom est d'abord ramené à celui de la
+    // page : sans quantité (« 2X », « 1500 Endo »), sans raffinement de
+    // relique, sans « Relic » (page « Axi C12 ») ni « Blueprint » (page de
+    // l'objet fabriqué).
+    var WIKI_SEARCH = 'https://wiki.warframe.com/w/Special:Search?go=Go&search=';
+
+    // Pièce d'arme : « Panthera Prime Receiver » renvoie à la page de
+    // l'arme, Panthera Prime. Les pièces d'armure (« Mortuus Shoulder
+    // Guard ») et les mods au nom de pièce (« Electrified Barrel », « Ammo
+    // Stock ») gardent leur propre page.
+    var WEAPON_PART = /^(.+?)\s+(?:Left\s+|Right\s+)?(Barrel|Receiver|Stock|Blades?|Handle|Link|Gauntlet|Upper Limb|Lower Limb|String|Guard|Grip|Hilt|Head|Ornament|Pouch|Stars|Disc|Chain|Boot)$/i;
+    var ARMOR_PART = /\b(Shoulder|Chest|Leg|Arm)\s+Guard$/i;
+    // Noms en forme de pièce qui ont leur propre page : mods qu'aucun ennemi
+    // ne lâche (absents de « Mod Drops by Mod ») et pièces de Necramech.
+    var NOT_WEAPON_PARTS = /^(Hydraulic Barrel|Narrow Barrel|Damaged Necramech Weapon .+)$/i;
+    var modNames = null;
+
+    function isModName(name) {
+        if (modNames === null) {
+            modNames = {};
+            state.categories.forEach(function (category) {
+                if (/^Mod Drops by Mod/i.test(category.name)) {
+                    category.rows.forEach(function (row) {
+                        modNames[mapKey(row.Loot)] = true;
+                    });
+                }
+            });
+        }
+        return modNames[mapKey(name)] === true;
+    }
+
+    function wikiName(name) {
+        var clean = trackName(name)
+            .replace(/^[\d,.]+\s+(?=\D)/, '')
+            .replace(/\s*\((Intact|Exceptional|Flawless|Radiant)\)$/i, '')
+            .replace(/\s+Relic$/i, '')
+            .replace(/\s+Blueprint$/i, '')
+            .trim();
+        var part = WEAPON_PART.exec(clean);
+        if (part && !ARMOR_PART.test(clean) && !NOT_WEAPON_PARTS.test(clean) && !isModName(clean)) {
+            return part[1];
+        }
+        return clean;
+    }
+
+    function wikiUrl(name) {
+        return WIKI_SEARCH + encodeURIComponent(wikiName(name));
+    }
+
+    function createWikiLink(name) {
+        var link = createElement('a', 'wiki-link');
+        link.href = wikiUrl(name);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.title = 'Open "' + wikiName(name) + '" on the Warframe wiki';
+        link.setAttribute('aria-label', link.title + ' (new tab)');
+        var icon = svgElement('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, 'icon');
+        // « i » dans un rond : en savoir plus sur l'objet.
+        icon.appendChild(svgElement('circle', { cx: 12, cy: 12, r: 10 }));
+        icon.appendChild(svgElement('path', { d: 'M12 11v6' }));
+        icon.appendChild(svgElement('path', { d: 'M12 7.5v.01' }));
+        link.appendChild(icon);
+        return link;
+    }
+
     function createTrackControls(loot) {
         var container = createElement('span', 'track');
         container.setAttribute('data-track-name', trackName(loot));
@@ -1958,12 +2038,56 @@
         title.appendChild(changeCount('change-count--removed', '−', change.Removed));
         section.appendChild(title);
 
+        // Le tableau n'est construit qu'à la première ouverture : une
+        // grosse mise à jour (Tau : 827 lignes) figeait l'ouverture de la
+        // fenêtre, spinner compris, alors que tout est replié.
+        var built = false;
+        function build() {
+            if (!built) {
+                built = true;
+                fillChangeCategory(section, change);
+            }
+        }
+        if (section.open) {
+            build();
+        }
+        // À chaque ouverture (pas seulement la première) : un spinner
+        // remplace le chevron, puis la catégorie s'ouvre deux images plus
+        // tard. Afficher un grand tableau déjà construit prend aussi du
+        // temps ; l'ouverture native se ferait avant que le spinner ne soit
+        // peint. La fermeture reste immédiate.
+        title.addEventListener('click', function (event) {
+            if (section.open) {
+                return;
+            }
+            event.preventDefault();
+            if (section.classList.contains('change-category--loading')) {
+                return;
+            }
+            section.classList.add('change-category--loading');
+            section.setAttribute('aria-busy', 'true');
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    build();
+                    section.open = true;
+                    // Retiré après l'image où le tableau est peint.
+                    requestAnimationFrame(function () {
+                        section.classList.remove('change-category--loading');
+                        section.removeAttribute('aria-busy');
+                    });
+                });
+            });
+        });
+        return section;
+    }
+
+    function fillChangeCategory(section, change) {
         var added = changeRows(change, 'Added Rows');
         var removed = changeRows(change, 'Removed Rows');
         var rows = removed.concat(added);
         var family = rows.length > 0 ? detectFamily(rows[0]) : null;
         if (family === null) {
-            return section;
+            return;
         }
         rows.forEach(function (row) {
             if (family === 'byDrop') {
@@ -2017,7 +2141,6 @@
             section.appendChild(createElement('p', 'change-category__note',
                 'Showing ' + formatCount(rows.length) + ' of ' + formatCount(total) + ' changed rows.'));
         }
-        return section;
     }
 
     var MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
@@ -2280,8 +2403,19 @@
             // Chaque ouverture repart de la date la plus récente.
             state.changeIndex = 0;
             closeCalendar();
-            renderChanges();
+            // La fenêtre s'ouvre tout de suite avec un spinner ; les tableaux
+            // sont construits une fois le spinner affiché (deux images plus
+            // tard), sinon le navigateur reste figé sans retour visuel.
+            clear(elements.changesList);
+            elements.changesEmpty.hidden = true;
+            elements.changesLoader.hidden = false;
             elements.changesDialog.showModal();
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    renderChanges();
+                    elements.changesLoader.hidden = true;
+                });
+            });
         });
         elements.changesDate.addEventListener('click', toggleCalendar);
         elements.changesCalendar.addEventListener('click', function (event) {
@@ -2437,6 +2571,7 @@
         moveSourcedNodes(index);
         attachPlaceTables(index);
         attachBountyTables(index);
+        attachEventTables(index);
         attachCardGroups(index);
         locateSources(index);
         return index;
@@ -2622,6 +2757,46 @@
     // Un monde ouvert (Plains of Eidolon) reçoit toute une catégorie de
     // primes (Cetus Bounty Rewards), une table par niveau de prime. Les
     // lignes restent intactes : la vue Search les affiche telles quelles.
+    // Tables d'événement d'une région dont les missions portent le nom de
+    // leur type (Fornax) : « Event: Fornax/Lastbloom Lounge To Manifold 90-Bf
+    // (Assassination) » reste dans Events et s'affiche aussi sur la mission
+    // Assassination de Fornax. Les autres événements (Sedna/Tikoloshe…) ne
+    // sont pas concernés : aucune mission n'y porte le nom d'un type.
+    function attachEventTables(index) {
+        var events = index[mapKey(EVENTS_REGION)];
+        if (!events) {
+            return;
+        }
+        Object.keys(events.nodes).forEach(function (key) {
+            var entry = events.nodes[key];
+            var slash = entry.name.indexOf('/');
+            if (slash === -1) {
+                return;
+            }
+            var regionName = entry.name.slice(0, slash);
+            var chart = chartRegion(regionName);
+            var region = index[mapKey(regionName)];
+            if (chart === null || !region || !Array.isArray(chart.nodes)) {
+                return;
+            }
+            entry.order.forEach(function (source) {
+                var rows = entry.sources[source];
+                var type = rows.length ? mapKey(rows[0]['Mission Type'] || '') : '';
+                var target = null;
+                chart.nodes.forEach(function (node) {
+                    if (node[1] === 'mission' && mapKey(node[0]) === type) {
+                        target = region.nodes[type];
+                    }
+                });
+                if (!target || target.sources[source]) {
+                    return;
+                }
+                target.sources[source] = rows;
+                target.order.push(source);
+            });
+        });
+    }
+
     function attachBountyTables(index) {
         var chart = starchart();
         Object.keys(chart).forEach(function (name) {
@@ -2630,7 +2805,12 @@
                 return;
             }
             Object.keys(bounties).forEach(function (place) {
-                var wanted = mapKey(String(bounties[place]).replace(/:$/, ''));
+                // "Catégorie" ou ["Catégorie", "texte"] : seules les primes
+                // dont le nom contient le texte (Fornax : Docks, Junkyard,
+                // Casino) vont à ce lieu.
+                var link = bounties[place];
+                var filter = Array.isArray(link) && link.length > 1 ? mapKey(link[1]) : null;
+                var wanted = mapKey(String(Array.isArray(link) ? link[0] : link).replace(/:$/, ''));
                 var category = null;
                 state.categories.forEach(function (candidate) {
                     if (mapKey(candidate.name.replace(/:$/, '')) === wanted) {
@@ -2647,6 +2827,9 @@
                         return column.key !== 'Source';
                     }) };
                 category.rows.forEach(function (row) {
+                    if (filter !== null && mapKey(row.Source).indexOf(filter) === -1) {
+                        return;
+                    }
                     if (!entry.sources[row.Source]) {
                         entry.sources[row.Source] = [];
                         entry.order.push(row.Source);
@@ -3867,22 +4050,58 @@
         elements.versionButton.setAttribute('aria-label',
             'Version ' + versions[0].version + ', show version history');
 
-        versions.forEach(function (entry, index) {
-            var item = createElement('li', 'version-item' + (index === 0 ? ' version-item--current' : ''));
-            var head = createElement('div', 'version-item__head');
-            head.appendChild(createElement('span', 'version-item__number', 'v' + entry.version));
-            head.appendChild(createElement('span', 'version-item__date', entry.date));
-            if (index === 0) {
-                head.appendChild(createElement('span', 'badge badge--current', 'Current'));
-            }
-            item.appendChild(head);
+        // Une version à la fois, choisie dans la liste déroulante de
+        // l'en-tête, comme la date de la fenêtre des changements.
+        var SECTIONS = [
+            ['added', 'Added', 'version-section--added'],
+            ['changed', 'Changed', 'version-section--changed'],
+            ['removed', 'Removed', 'version-section--removed'],
+            ['fixed', 'Fixed', 'version-section--fixed']
+        ];
+
+        function renderVersion(index) {
+            var entry = versions[index];
+            clear(elements.versionDetail);
+            // Date (et badge de la version courante) à droite de la liste.
+            elements.versionDate.textContent = entry.date;
+            elements.versionCurrent.hidden = index !== 0;
             if (entry.summary) {
-                item.appendChild(createElement('p', 'version-item__summary', entry.summary));
+                elements.versionDetail.appendChild(createElement('p', 'version-detail__summary', entry.summary));
             }
-            elements.versionList.appendChild(item);
+            var shown = 0;
+            SECTIONS.forEach(function (section) {
+                var items = Array.isArray(entry[section[0]]) ? entry[section[0]] : [];
+                if (items.length === 0) {
+                    return;
+                }
+                shown += 1;
+                var block = createElement('section', 'version-section ' + section[2]);
+                block.appendChild(createElement('h3', 'version-section__title', section[1]));
+                var list = createElement('ul', 'version-section__list');
+                items.forEach(function (text) {
+                    list.appendChild(createElement('li', null, text));
+                });
+                block.appendChild(list);
+                elements.versionDetail.appendChild(block);
+            });
+            if (shown === 0) {
+                elements.versionDetail.appendChild(createElement('p', 'dialog__empty', 'No detailed change list for this version.'));
+            }
+        }
+
+        versions.forEach(function (entry, index) {
+            var option = createElement('option', null, 'v' + entry.version);
+            option.value = String(index);
+            elements.versionSelect.appendChild(option);
+        });
+        elements.versionSelect.addEventListener('change', function () {
+            renderVersion(Number(elements.versionSelect.value));
         });
 
         elements.versionButton.addEventListener('click', function () {
+            // Chaque ouverture repart de la version courante.
+            elements.versionSelect.value = '0';
+            renderVersion(0);
             elements.versionDialog.showModal();
         });
         setupDialogDismiss(elements.versionDialog, elements.versionClose);

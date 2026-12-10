@@ -165,14 +165,22 @@
         </div>
     </footer>
 
-    <dialog id="version-dialog" class="dialog" aria-labelledby="version-dialog-title">
+    <dialog id="version-dialog" class="dialog dialog--full" aria-labelledby="version-dialog-title">
         <div class="dialog__header">
-            <h2 id="version-dialog-title">Version history</h2>
+            <div class="dialog__title-group">
+                <h2 id="version-dialog-title">Version history</h2>
+                <label class="version-picker">
+                    <span class="visually-hidden">Version</span>
+                    <select id="version-select" class="version-picker__select"></select>
+                </label>
+                <span id="version-date" class="version-item__date"></span>
+                <span id="version-current" class="badge badge--current" hidden>Current</span>
+            </div>
             <button id="version-close" class="button button--ghost button--icon" type="button" aria-label="Close">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
         </div>
-        <ol id="version-list" class="version-list"></ol>
+        <div id="version-detail" class="version-detail"></div>
     </dialog>
 
     <dialog id="changes-dialog" class="dialog dialog--full" aria-labelledby="changes-dialog-title">
@@ -191,6 +199,10 @@
         </div>
         <div id="changes-calendar" class="calendar" role="group" aria-label="Dates with changes" hidden></div>
         <p id="changes-empty" class="dialog__empty">No change recorded yet. The official drop tables are checked every day; a day is listed here only when something changed.</p>
+        <div id="changes-loader" class="loader" role="status" hidden>
+            <span class="loader__spinner" aria-hidden="true"></span>
+            <span class="loader__label">Loading changes…</span>
+        </div>
         <div id="changes-list" class="changes"></div>
         <p class="dialog__note">Only the days when the official drop tables changed can be selected in the calendar. A modified row appears twice: once removed, once added.</p>
     </dialog>

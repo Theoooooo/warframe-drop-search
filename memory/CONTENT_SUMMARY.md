@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.8.0**
+**Version courante : 0.8.1**
 
 ## Objet du projet
 
@@ -145,6 +145,27 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 
 # Historique des versions
 
+## Version 0.8.1 — 2026-12-10 11:58
+
+### Ajouté
+- Fornax : les six tables d'événement « Event: Fornax/A To B (Type) » restent dans Events et s'affichent aussi sur la mission Fornax du type indiqué entre parenthèses (Assassination, Mayhem, Racket, Spy, Survival, Void Cascade).
+- Lien vers le wiki : une icône à côté du bouton de suivi de chaque loot (mods, ressources, arcanes, reliques…) et à côté de chaque ennemi ou conteneur des tables « by Source » / « by Mod » ouvre sa page sur wiki.warframe.com dans un nouvel onglet. Le lien passe par la recherche du wiki (`Special:Search` avec `go`), qui ouvre la page exacte quand elle existe et sa recherche sinon ; le nom est nettoyé avant (quantité, raffinement, « Relic », « Blueprint »). Une pièce d'arme renvoie à la page de l'arme (« Panthera Prime Receiver » → Panthera Prime), sauf les mods au nom de pièce (« Electrified Barrel », « Hydraulic Barrel »), les pièces d'armure et de Necramech.
+- `docs/starchart.js` : une entrée de « bounties » peut prendre la forme `[catégorie, texte]` pour ne garder sur un lieu que les primes dont le nom contient ce texte.
+
+### Modifié
+- Fornax : chaque hub n'affiche plus que ses propres primes : Docks sur Manifold 90-BF, Junkyard sur Elder Rustgarden, Casino sur Lastbloom Lounge.
+- Le hub Manifold 90-8F est renommé Manifold 90-BF, son nom dans le jeu.
+- La fenêtre de l'historique des versions prend la taille de la fenêtre « Changes » et n'affiche qu'une version à la fois, choisie dans une liste déroulante à côté du titre (version courante à l'ouverture). Chaque version y présente des listes à puces Added / Changed / Removed / Fixed, repérées par une barre de couleur ; `docs/version.js` porte ces listes (`added`, `changed`, `removed`, `fixed`) en plus de `summary`, réécrites pour toutes les versions depuis cette mémoire.
+- La fenêtre « Changes » s'ouvre tout de suite avec un spinner, le temps de construire ses tableaux.
+- Les tableaux de la fenêtre « Changes » ne sont construits qu'à l'ouverture de leur catégorie : la fenêtre s'ouvre sans figer le navigateur, et son spinner est centré. À chaque ouverture d'une catégorie, un petit spinner remplace son chevron, dans la même place (rien ne se décale), jusqu'à l'affichage de son tableau.
+- Les fenêtres « Changes » et des versions ont une hauteur fixe : seul leur contenu défile, et la page derrière une fenêtre ouverte ne défile plus.
+
+### Supprimé
+- Les tables publiées plusieurs fois à l'identique par la page officielle (même nom, même contenu) ne sont plus gardées qu'une fois, dans toutes les catégories : missions de Fornax, Cryotic Front, clés Help Clem, Mutalist Alad V et Orphix Venom, palier 270000X Chips des primes de Fornax, Mod/Resource/Sigil/Additional Item Drops by Source… (505 lignes en double retirées de `docs/data/data.json`). `data-retriever.py` les retire à chaque mise à jour (`drop_repeated_blocks`) ; deux tables de même nom qui diffèrent d'une seule cellule sont toutes deux gardées.
+
+### Corrigé
+- Les spinners de chargement (premier chargement, fenêtre « Changes ») ne tournaient pas quand le système demande de réduire les animations : ils tournent désormais, plus lentement, et sur leur propre couche pour ne pas se figer pendant la construction des tableaux.
+
 ## Version 0.8.0 — 2026-12-10 00:40
 
 Le système Tau est sorti : Perita et Fornax affichent leurs tables, Eris devient Eris Mortem, et les nouveautés d'une grosse mise à jour sont toutes marquées « New ».
@@ -152,7 +173,7 @@ Le système Tau est sorti : Perita et Fornax affichent leurs tables, Eris devien
 ### Ajouté
 - Données de la mise à jour du 9 décembre 2026 (Tau) : missions de Perita et de Fornax, alertes de Fornax et nouvelle catégorie « Tau Fornax Bounty Rewards ».
 - Perita : les six missions portent leur nom le long de l'arc, de gauche à droite Olivine, Ooid, Silica, Coral, Basalt et Garnet, et affichent leurs tables. La région n'est plus marquée « à venir ».
-- Fornax : les six missions portent leur nom (Spy, Racket et Assassination en haut, Mayhem et Void Cascade au milieu, Survival en bas) et le hub du bas s'appelle Elder Rustgarden. Les trois hubs (Lastbloom Lounge, Manifold 90-8F, Elder Rustgarden) affichent les tables « Tau Fornax Bounty Rewards ». La région n'est plus marquée « à venir ».
+- Fornax : les six missions portent leur nom (Spy, Racket et Assassination en haut, Mayhem et Void Cascade au milieu, Survival en bas) et le hub du bas s'appelle Elder Rustgarden. Les trois hubs (Lastbloom Lounge, Manifold 90-BF, Elder Rustgarden) affichent les tables « Tau Fornax Bounty Rewards ». La région n'est plus marquée « à venir ».
 - Un node de mission accepte un 5e champ facultatif dans `docs/starchart.js` pour placer son nom à gauche, au-dessus ou en dessous du losange (`"left"`, `"above"`, `"below"`), utilisé sur Fornax où les noms longs se chevauchaient.
 - Des tests vérifient que chaque région de la carte à missions existe sous son nom dans les tables officielles (un renommage comme celui d'Eris est détecté), et qu'un renommage de région seul n'est pas compté comme un changement de loot.
 

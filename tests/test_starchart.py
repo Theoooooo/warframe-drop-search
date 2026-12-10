@@ -310,15 +310,16 @@ class StarchartFileTest(unittest.TestCase):
             ("Earth", "Plains of Eidolon"): "Cetus Bounty Rewards",
             ("Venus", "Orb Vallis"): "Orb Vallis Bounty Rewards",
             ("Deimos", "Cambion Drift"): "Cambion Drift Bounty Rewards",
-            # Les trois hubs de Fornax partagent les primes de Tau Fornax.
+            # Les trois hubs de Fornax se partagent les primes de Tau Fornax.
             ("Fornax", "Lastbloom Lounge"): "Tau Fornax Bounty Rewards",
-            ("Fornax", "Manifold 90-8F"): "Tau Fornax Bounty Rewards",
+            ("Fornax", "Manifold 90-BF"): "Tau Fornax Bounty Rewards",
             ("Fornax", "Elder Rustgarden"): "Tau Fornax Bounty Rewards",
         }
         found = {}
         for region, data in self.planets.items():
             kinds = {n[0]: n[1] for n in data["nodes"]}
-            for place, category in data.get("bounties", {}).items():
+            for place, link in data.get("bounties", {}).items():
+                category = link[0] if isinstance(link, list) else link
                 self.assertEqual(kinds.get(place), "mission", f"{region}/{place} is not clickable")
                 self.assertIn(category, categories, f"{region}/{place}: unknown category {category}")
                 self.assertTrue(data_file[category + ":"], f"{category} has no row")
@@ -331,6 +332,40 @@ class StarchartFileTest(unittest.TestCase):
             regions_of.setdefault(category, set()).add(region)
         for category, regions in regions_of.items():
             self.assertEqual(len(regions), 1, f"{category} linked from {sorted(regions)}")
+
+    def test_fornax_bounties_go_to_their_own_hub(self):
+        # Chaque prime de Tau Fornax va à un seul hub, celui de son lieu :
+        # Docks à Manifold 90-BF, Junkyard à Elder Rustgarden, Casino à
+        # Lastbloom Lounge. Une prime sans hub ou dans deux hubs échoue.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        sources = {row["Source"] for row in data_file["Tau Fornax Bounty Rewards:"]}
+        bounties = self.planets["Fornax"]["bounties"]
+        expected = {"Manifold 90-BF": "docks", "Elder Rustgarden": "junkyard", "Lastbloom Lounge": "casino"}
+        owner = {}
+        for place, link in bounties.items():
+            self.assertIsInstance(link, list, f"Fornax/{place} must filter its bounties")
+            self.assertEqual(link[1].lower(), expected[place])
+            matched = {s for s in sources if link[1].lower() in s.lower()}
+            self.assertTrue(matched, f"Fornax/{place} gets no bounty")
+            for source in matched:
+                self.assertNotIn(source, owner, f"{source} shown in two hubs")
+                owner[source] = place
+        self.assertEqual(set(owner), sources, "a Fornax bounty has no hub")
+
+    def test_fornax_event_tables_find_their_mission(self):
+        # Les missions de Fornax portent le nom de leur type : chaque table
+        # « Event: Fornax/A To B (Type) » s'affiche aussi sur la mission
+        # Type de Fornax (en plus d'Events). Un type sans mission la perdrait.
+        data_file = json.loads(DATA.read_text(encoding="utf-8"))
+        missions = {n[0] for n in self.planets["Fornax"]["nodes"] if n[1] == "mission"}
+        events = {}
+        for row in data_file["Missions:"]:
+            if row["Source"].startswith("Event: Fornax/"):
+                events[row["Source"]] = row["Mission Type"]
+        self.assertTrue(events, "no Fornax event table in the data")
+        for source, mission_type in events.items():
+            self.assertTrue(source.endswith(f"({mission_type})"), source)
+            self.assertIn(mission_type, missions, f"{source}: no Fornax mission {mission_type}")
 
     def test_settlements_are_not_clickable(self):
         # Hubs et lieux sans table propre : un clic n'y montrerait rien.
