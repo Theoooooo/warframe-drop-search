@@ -1,6 +1,6 @@
 # CONTENT_SUMMARY — Warframe Drop Search
 
-**Version courante : 0.8.2**
+**Version courante : 0.8.3**
 
 ## Objet du projet
 
@@ -144,6 +144,19 @@ Pour mettre la carte à jour (nouveau node, refonte d'une planète) : modifier `
 ---
 
 # Historique des versions
+
+## Version 0.8.3 — 2026-12-12 21:25
+
+### Ajouté
+- Bulle jaune « Last changes detected: AAAA-MM-DD » sous le bouton Changes de l'en-tête quand l'historique contient un changement plus récent que le dernier vu ; le bouton passe aussi en jaune (contour, halo pulsé, icône). La date vue est retenue dans le cookie `wds_seen_change` ; ouvrir la page Changes (bouton ou `?view=changes`) la met à jour et masque la bulle jusqu'au changement suivant. Couleurs par tokens de thème (`--change-alert*`), animation coupée par la règle globale de mouvement réduit.
+
+### Modifié
+- Les badges « New » des loots et les marqueurs « Updated » des missions ne viennent plus que du dernier changement détecté (`latestChange()`, toujours limité à 7 jours), et non plus de tous les changements des 7 derniers jours : les ajouts de Tau ne sont plus marqués après la mise à jour quotidienne suivante.
+- Perita : Silica et Coral échangent leur position (Coral en haut à gauche de l'arc, Silica en haut à droite), liaisons Coral–Ooid et Silica–Basalt.
+
+### Supprimé
+
+### Corrigé
 
 ## Version 0.8.2 — 2026-12-10 17:05
 

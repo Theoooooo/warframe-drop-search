@@ -873,20 +873,20 @@ window.STARCHART = {
             "planet": [963, 580, 360],
             "ring": 270,
             "nodes": [
-                ["Silica", "mission", 739, 429],
+                ["Coral", "mission", 739, 429],
                 ["Ooid", "mission", 699, 525],
                 ["Olivine", "mission", 695, 609],
                 ["World-Seeder Oasis", "hub", 963, 580],
-                ["Coral", "mission", 1185, 426],
+                ["Silica", "mission", 1185, 426],
                 ["Basalt", "mission", 1227, 524],
                 ["Garnet", "mission", 1231, 609]
             ],
             "links": [
-                ["Silica", "Ooid"],
+                ["Coral", "Ooid"],
                 ["Ooid", "World-Seeder Oasis"],
                 ["Olivine", "World-Seeder Oasis"],
                 ["Silica", "Coral"],
-                ["Coral", "Basalt"],
+                ["Silica", "Basalt"],
                 ["Basalt", "Garnet"]
             ]
         },

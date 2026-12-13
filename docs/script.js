@@ -32,6 +32,8 @@
 
     // Historique : les dernières recherches validées, dans un second cookie.
     var HISTORY_COOKIE = 'wds_search_history';
+    // Date (AAAA-MM-DD HH:MM:SS) du dernier changement déjà vu sur la page Changes.
+    var SEEN_CHANGE_COOKIE = 'wds_seen_change';
     var HISTORY_MAX_ENTRIES = 10;
 
     // Colonnes par famille de tableau. `key` désigne le champ de data.json,
@@ -138,6 +140,8 @@
         updateTime: document.getElementById('update-time'),
         changesButton: document.getElementById('changes-button'),
         changesCount: document.getElementById('changes-count'),
+        changesAlert: document.getElementById('changes-alert'),
+        changesAlertDate: document.getElementById('changes-alert-date'),
         viewChanges: document.getElementById('view-changes'),
         changesEmpty: document.getElementById('changes-empty'),
         changesList: document.getElementById('changes-list'),
@@ -2688,8 +2692,11 @@
     }
 
     // --- Repère des nodes mis à jour ---
-    // Lignes ajoutées ou retirées depuis MAP_UPDATED_DAYS jours (historique
-    // « Update History ») : leur node, et les régions qui le contiennent.
+    // Lignes ajoutées ou retirées lors du DERNIER changement détecté
+    // (historique « Update History ») : leur node, et les régions qui le
+    // contiennent. Les changements précédents ne comptent plus, même récents.
+    // Au-delà de MAP_UPDATED_DAYS jours sans nouveau changement, plus rien
+    // n'est marqué.
     var MAP_UPDATED_DAYS = 7;
     var updatedNodes = {};      // région + node -> date de la mise à jour
     var updatedRegions = {};    // région (et ses parents) -> true
@@ -2698,41 +2705,53 @@
         return mapKey(region) + '\n' + mapKey(node);
     }
 
+    // Dernier changement détecté (date la plus récente), ou null s'il date
+    // de plus de MAP_UPDATED_DAYS jours. Seul repère des badges « New » et
+    // « Updated ».
+    function latestChange() {
+        var latest = null;
+        state.changes.forEach(function (change) {
+            if (latest === null || change.Date > latest.Date) {
+                latest = change;
+            }
+        });
+        if (latest === null) {
+            return null;
+        }
+        var time = Date.parse(latest.Date.slice(0, 10) + 'T00:00:00');
+        return isNaN(time) || time < Date.now() - MAP_UPDATED_DAYS * 86400000 ? null : latest;
+    }
+
     function computeUpdatedNodes() {
         updatedNodes = {};
         updatedRegions = {};
-        var limit = Date.now() - MAP_UPDATED_DAYS * 86400000;
-        state.changes.forEach(function (change) {
-            var day = change.Date.slice(0, 10);
-            var time = Date.parse(day + 'T00:00:00');
-            if (isNaN(time) || time < limit) {
+        var change = latestChange();
+        if (change === null) {
+            return;
+        }
+        var day = change.Date.slice(0, 10);
+        change.Categories.forEach(function (category) {
+            if (!category) {
                 return;
             }
-            change.Categories.forEach(function (category) {
-                if (!category) {
+            var missions = /^Missions:?$/.test(String(category.Name));
+            changeRows(category, 'Added Rows').concat(changeRows(category, 'Removed Rows')).forEach(function (row) {
+                var location = row && mapSourceLocations[row.Source];
+                // Ligne retirée : sa source n'est plus indexée, le nom
+                // « Planète/Node (Type) » retrouve encore son node.
+                if (!location && missions && row) {
+                    var parsed = parseMissionSource(row.Source);
+                    location = parsed && indexedRegion(parsed.region) ? { region: parsed.region, node: parsed.node } : null;
+                }
+                if (!location) {
                     return;
                 }
-                var missions = /^Missions:?$/.test(String(category.Name));
-                changeRows(category, 'Added Rows').concat(changeRows(category, 'Removed Rows')).forEach(function (row) {
-                    var location = row && mapSourceLocations[row.Source];
-                    // Ligne retirée : sa source n'est plus indexée, le nom
-                    // « Planète/Node (Type) » retrouve encore son node.
-                    if (!location && missions && row) {
-                        var parsed = parseMissionSource(row.Source);
-                        location = parsed && indexedRegion(parsed.region) ? { region: parsed.region, node: parsed.node } : null;
-                    }
-                    if (!location) {
-                        return;
-                    }
-                    var key = updatedKey(location.region, location.node);
-                    if (!updatedNodes[key] || updatedNodes[key] < day) {
-                        updatedNodes[key] = day;
-                    }
-                    var seen = 0;
-                    for (var walk = location.region; walk !== null && seen < 10; walk = parentRegion(walk), seen += 1) {
-                        updatedRegions[mapKey(walk)] = true;
-                    }
-                });
+                var key = updatedKey(location.region, location.node);
+                updatedNodes[key] = day;
+                var seen = 0;
+                for (var walk = location.region; walk !== null && seen < 10; walk = parentRegion(walk), seen += 1) {
+                    updatedRegions[mapKey(walk)] = true;
+                }
             });
         });
     }
@@ -2748,31 +2767,25 @@
         }));
     }
 
-    // Lignes ajoutées depuis MAP_UPDATED_DAYS jours : badge « New » à côté
-    // du loot, dans la vue Search comme dans les tables de la carte.
+    // Lignes ajoutées lors du dernier changement détecté (latestChange) :
+    // badge « New » à côté du loot, dans la vue Search comme dans les tables
+    // de la carte. Les ajouts des changements précédents ne sont plus marqués.
     function markNewRows() {
         var added = {};
-        var limit = Date.now() - MAP_UPDATED_DAYS * 86400000;
-        state.changes.forEach(function (change) {
+        var change = latestChange();
+        if (change !== null) {
             var day = change.Date.slice(0, 10);
-            var time = Date.parse(day + 'T00:00:00');
-            if (isNaN(time) || time < limit) {
-                return;
-            }
             change.Categories.forEach(function (category) {
                 if (!category) {
                     return;
                 }
                 changeRows(category, 'Added Rows').forEach(function (row) {
                     if (row && typeof row === 'object') {
-                        var signature = rowSignature(category.Name, row);
-                        if (!added[signature] || added[signature] < day) {
-                            added[signature] = day;
-                        }
+                        added[rowSignature(category.Name, row)] = day;
                     }
                 });
             });
-        });
+        }
         if (Object.keys(added).length === 0) {
             return;
         }
@@ -3972,6 +3985,37 @@
     // marqué comme un onglet sélectionné quand sa page est affichée).
     var VIEW_TITLES = { search: 'Find where it drops', map: 'Star Chart', changes: 'What changed' };
 
+    // --- Bulle « dernier changement » du bouton Changes ---
+    // Le cookie retient la date du dernier changement vu sur la page Changes.
+    // Un changement plus récent dans les données affiche la bulle jaune ;
+    // ouvrir la page Changes le marque comme vu et la masque.
+    function newestChangeDate() {
+        var newest = null;
+        state.changes.forEach(function (change) {
+            if (newest === null || change.Date > newest) {
+                newest = change.Date;
+            }
+        });
+        return newest;
+    }
+
+    function renderChangesAlert() {
+        var newest = newestChangeDate();
+        var seen = readCookieArray(SEEN_CHANGE_COOKIE)[0];
+        var unseen = newest !== null && (typeof seen !== 'string' || newest > seen);
+        elements.changesAlert.hidden = !unseen;
+        elements.changesButton.classList.toggle('has-alert', unseen);
+        elements.changesAlertDate.textContent = unseen ? newest.slice(0, 10) : '';
+    }
+
+    function markChangesSeen() {
+        var newest = newestChangeDate();
+        if (newest !== null) {
+            writeCookieArray(SEEN_CHANGE_COOKIE, [newest]);
+        }
+        renderChangesAlert();
+    }
+
     function showView(view, initial) {
         state.view = VIEW_TITLES[view] ? view : 'search';
         var tabs = [
@@ -3995,6 +4039,7 @@
         } else if (state.view === 'changes') {
             closeCalendar();
             showChangesPage();
+            markChangesSeen();
         }
         if (!initial) {
             syncUrl();
@@ -4256,6 +4301,7 @@
                 state.changes = prepareChanges(data);
                 elements.changesCount.textContent = String(state.changes.length);
                 elements.changesButton.hidden = false;
+                renderChangesAlert();
                 renderUpdateTime(data);
                 // Avant l'index de la carte, qui réécrit Source sur certaines lignes.
                 markNewRows();

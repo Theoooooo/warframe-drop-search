@@ -10,8 +10,8 @@
     <!-- « ?v= » : la version courante, changée à chaque montée de version,
          force le navigateur à recharger les fichiers au lieu de garder une
          ancienne copie incompatible avec la page (tests/test_version_consistency.py). -->
-    <script src="theme.js?v=0.8.2"></script>
-    <link rel="stylesheet" href="styles.css?v=0.8.2">
+    <script src="theme.js?v=0.8.3"></script>
+    <link rel="stylesheet" href="styles.css?v=0.8.3">
 </head>
 <body aria-busy="true">
     <!-- Premier chargement : le voile et « inert » bloquent toute la page
@@ -59,6 +59,9 @@
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4h4"/></svg>
                     <span class="visually-hidden">Changes</span>
                     <span id="changes-count" class="count-pill">0</span>
+                    <!-- Bulle « dernier changement » : affichée tant que le
+                         visiteur n'a pas ouvert la page Changes depuis. -->
+                    <span id="changes-alert" class="changes-alert" hidden>Last changes detected: <span id="changes-alert-date"></span></span>
                 </button>
                 <button id="version-button" class="button button--outline button--sm button--badge" type="button" aria-haspopup="dialog" title="Show version history">v–</button>
                 <button id="settings-button" class="button button--ghost button--icon" type="button" aria-haspopup="dialog" aria-label="Settings" title="Settings">
@@ -282,8 +285,8 @@
         <p class="dialog__note">Tracked items are kept in a cookie of this browser for 400 days. <span id="tracker-zero-note"></span></p>
     </dialog>
 
-    <script src="version.js?v=0.8.2"></script>
-    <script src="starchart.js?v=0.8.2"></script>
-    <script src="script.js?v=0.8.2"></script>
+    <script src="version.js?v=0.8.3"></script>
+    <script src="starchart.js?v=0.8.3"></script>
+    <script src="script.js?v=0.8.3"></script>
 </body>
 </html>

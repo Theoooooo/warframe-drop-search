@@ -9,6 +9,20 @@
 // added, changed, removed et fixed (facultatives, vides si rien).
 window.APP_VERSIONS = [
     {
+        version: '0.8.3',
+        date: '2026-12-12',
+        summary: 'A yellow bubble on the Changes button shows the date of a change you have not seen yet, and New badges only come from the latest change.',
+        added: [
+            'When the drop tables change, a yellow bubble under the Changes button shows the date of the change until you open the Changes page.'
+        ],
+        changed: [
+            'New loot and Updated missions only come from the latest detected change, not from every change of the last 7 days.',
+            'Perita: Silica and Coral swap places, as in the game.'
+        ],
+        removed: [],
+        fixed: []
+    },
+    {
         version: '0.8.2',
         date: '2026-12-10',
         summary: 'Changes becomes a page filtered by the search bar, Höllvania shows the Hex bounties and the last update date moves to the footer.',
