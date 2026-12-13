@@ -38,6 +38,9 @@
     --tone-rare: #5fd4d6;
     --tone-ultra-rare: #7fdc93;
     --tone-legendary: #f0cf5e;
+    --change-alert: #f5c518;           /* bulle « dernier changement » */
+    --change-alert-strong: #f5c518;
+    --change-alert-foreground: #1a1405;
     --tone-beyond: #f291b5;
     --tone-rotation-a: #b9a2f8;
     --tone-rotation-b: #f5a65e;
@@ -107,6 +110,9 @@
     --tone-rare: #0b7478;
     --tone-ultra-rare: #1c7a33;
     --tone-legendary: #8a6500;
+    --change-alert: #f5c518;
+    --change-alert-strong: #9a6c00;
+    --change-alert-foreground: #1a1405;
     --tone-beyond: #a8245a;
     --tone-rotation-a: #5b3fb5;
     --tone-rotation-b: #a3500a;
@@ -1556,6 +1562,61 @@ tr:hover .track:not(.track--on) .track__button,
 
 #changes-button.is-active .icon {
     color: var(--primary);
+}
+
+/* Bulle « Last changes detected » sous le bouton Changes : jaune vif, texte
+   foncé (lisible dans les deux thèmes), posée sous le bouton sans changer
+   la hauteur de l'en-tête. */
+#changes-button {
+    position: relative;
+}
+
+#changes-button.has-alert {
+    border-color: var(--change-alert);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--change-alert) 45%, transparent);
+}
+
+#changes-button.has-alert .icon {
+    color: var(--change-alert-strong);
+}
+
+.changes-alert {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    background: var(--change-alert);
+    color: var(--change-alert-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    pointer-events: none;
+    animation: changes-alert-pulse 2s ease-in-out infinite;
+}
+
+.changes-alert[hidden] {
+    display: none;
+}
+
+/* Pointe de la bulle, vers le bouton. */
+.changes-alert::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 0.375rem solid transparent;
+    border-bottom-color: var(--change-alert);
+}
+
+@keyframes changes-alert-pulse {
+    0%, 100% { box-shadow: var(--shadow), 0 0 0 0 color-mix(in srgb, var(--change-alert) 55%, transparent); }
+    50% { box-shadow: var(--shadow), 0 0 0 6px color-mix(in srgb, var(--change-alert) 0%, transparent); }
 }
 
 /* Fenêtre modale ouverte : la page derrière ne défile plus. */
