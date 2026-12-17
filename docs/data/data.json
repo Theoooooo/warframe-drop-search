@@ -1,7 +1,7 @@
 {
     "Timers": [
         {
-            "Update Data Set Date": "2026-12-17 06:44:43.533853"
+            "Update Data Set Date": "2026-12-17 21:45:11.022054"
         }
     ],
     "Vaulted Relics": [
@@ -781,6 +781,2047 @@
         "Neo Z9 Relic"
     ],
     "Update History": [
+        {
+            "Date": "2026-12-17 21:45:11.022054",
+            "Added": 144,
+            "Removed": 144,
+            "Categories": [
+                {
+                    "Name": "Mod Drops by Source:",
+                    "Added": 72,
+                    "Removed": 72,
+                    "Added Rows": [
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "72.74%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.48%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "72.74%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.48%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "73.90%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.65%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Barrel",
+                            "Rarity": "Rare",
+                            "Percentage": "5.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shot",
+                            "Rarity": "Rare",
+                            "Percentage": "5.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Crack Shot",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Death Sender",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        }
+                    ],
+                    "Removed Rows": [
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Barrel",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Shot",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Crack Shot",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Loot Drop Chance": "3.00%",
+                            "Loot": "Death Sender",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        }
+                    ]
+                },
+                {
+                    "Name": "Mod Drops by Mod:",
+                    "Added": 72,
+                    "Removed": 72,
+                    "Added Rows": [
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.48%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.48%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.08%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Uncommon",
+                            "Percentage": "10.65%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shot",
+                            "Rarity": "Rare",
+                            "Percentage": "5.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Barrel",
+                            "Rarity": "Rare",
+                            "Percentage": "5.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Death Sender",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "5.24%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "6.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Crack Shot",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "72.74%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "72.74%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "74.60%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "73.90%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.57%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.61%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Ultra Rare",
+                            "Percentage": "1.60%"
+                        }
+                    ],
+                    "Removed Rows": [
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Bloodlust",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Induction",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Edge",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Rounds",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "50 Endo",
+                            "Rarity": "Rare",
+                            "Percentage": "7.90%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Fortuity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Focus Fire",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shot",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Barrel",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Death Sender",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Final Mercy",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Exploitation",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Strike",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Overkill",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Point Attraction",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Shell",
+                            "Rarity": "Rare",
+                            "Percentage": "4.31%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Severity",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Ruinate",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Barillet",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Captor",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Grenadier",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Sump Cataphract",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Caustic Span",
+                            "Rarity": "Uncommon",
+                            "Percentage": "14.29%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Crack Shot",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "15 Endo",
+                            "Rarity": "Very Common",
+                            "Percentage": "81.33%"
+                        },
+                        {
+                            "Source": "Drowner Aerofolis",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aeroglabe",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Aerospira",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Alliance Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Clotholyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.54%"
+                        },
+                        {
+                            "Source": "Drowner Stevidact",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        },
+                        {
+                            "Source": "Drowner Raknolyst",
+                            "Mod Drop Chance": "3.00%",
+                            "Loot": "Sensate Claws",
+                            "Rarity": "Legendary",
+                            "Percentage": "0.72%"
+                        }
+                    ]
+                }
+            ]
+        },
         {
             "Date": "2026-12-12 15:09:51.833078",
             "Added": 276,
@@ -386453,49 +388494,49 @@
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -386565,98 +388606,98 @@
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Loot Drop Chance": "3.00%",
+            "Loot Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -386666,147 +388707,147 @@
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerofolis",
             "Loot Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Loot Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Loot Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Alkonost",
@@ -386925,112 +388966,112 @@
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "72.74%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.48%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Strike",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Rounds",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Final Mercy",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Focus Fire",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Exploitation",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "72.74%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.48%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Strike",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Rounds",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Final Mercy",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Focus Fire",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Exploitation",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Hokra-Zef (Level 0 - 100)",
@@ -387212,98 +389253,98 @@
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Stevidact",
             "Loot Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "73.90%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.65%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Barrel",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.33%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Shot",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.33%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Crack Shot",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Loot Drop Chance": "3.00%",
             "Loot": "Death Sender",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "Drowner Soldato",
@@ -393952,21 +395993,21 @@
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Bloodlust",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -394015,21 +396056,21 @@
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Induction",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -397777,28 +399818,28 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Edge",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Arid Butcher",
@@ -399177,14 +401218,14 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Rounds",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Rounds",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Lumbering Fragment",
@@ -407555,22 +409596,22 @@
             "Source": "Drowner Aerofolis",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Alkonost",
@@ -407590,29 +409631,29 @@
             "Source": "Alliance Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.48%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.48%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.08%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "50 Endo",
-            "Rarity": "Rare",
-            "Percentage": "7.90%"
+            "Rarity": "Uncommon",
+            "Percentage": "10.65%"
         },
         {
             "Source": "Drowner Soldato",
@@ -412950,21 +414991,21 @@
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Fortuity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -414310,15 +416351,15 @@
             "Source": "Alliance Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Focus Fire",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Focus Fire",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Necramech (Tier 3)",
@@ -414752,7 +416793,7 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Shot",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.33%"
         },
         {
             "Source": "Crawler",
@@ -415627,7 +417668,7 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Barrel",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.33%"
         },
         {
             "Source": "Orm Gox",
@@ -418412,8 +420453,8 @@
             "Source": "Drowner Raknolyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Death Sender",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "Eidolon Teralyst (Special)",
@@ -419196,15 +421237,15 @@
             "Source": "Alliance Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Final Mercy",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Final Mercy",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Necramech (Tier 3)",
@@ -419224,15 +421265,15 @@
             "Source": "Alliance Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Exploitation",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Exploitation",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Corrupted Crewman",
@@ -419253,14 +421294,14 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Strike",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Strike",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Alkonost",
@@ -419308,29 +421349,29 @@
             "Source": "Drowner Aerofolis",
             "Mod Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "Overkill",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Juno Sapper Moa",
@@ -419357,29 +421398,29 @@
             "Source": "Drowner Aerofolis",
             "Mod Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "Point Attraction",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Tusk Shield Dargyn",
@@ -419568,109 +421609,109 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Shell",
             "Rarity": "Rare",
-            "Percentage": "4.31%"
+            "Percentage": "5.24%"
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Severity",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Ruinate",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Barillet",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Captor",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Grenadier",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
         },
         {
             "Source": "Sump Cataphract",
-            "Mod Drop Chance": "3.00%",
+            "Mod Drop Chance": "6.00%",
             "Loot": "Caustic Span",
             "Rarity": "Uncommon",
             "Percentage": "14.29%"
@@ -419679,8 +421720,8 @@
             "Source": "Drowner Raknolyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Crack Shot",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "The Sergeant",
@@ -423362,21 +425403,21 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Alkonost",
@@ -423397,28 +425438,28 @@
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "72.74%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "72.74%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "74.60%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "15 Endo",
             "Rarity": "Very Common",
-            "Percentage": "81.33%"
+            "Percentage": "73.90%"
         },
         {
             "Source": "Drowner Soldato",
@@ -426910,50 +428951,50 @@
             "Source": "Drowner Aerofolis",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aeroglabe",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Aerospira",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Alliance Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Clotholyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.54%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.57%"
         },
         {
             "Source": "Drowner Stevidact",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.61%"
         },
         {
             "Source": "Drowner Raknolyst",
             "Mod Drop Chance": "3.00%",
             "Loot": "Sensate Claws",
-            "Rarity": "Legendary",
-            "Percentage": "0.72%"
+            "Rarity": "Ultra Rare",
+            "Percentage": "1.60%"
         },
         {
             "Source": "Vapos Prod Crewman",
